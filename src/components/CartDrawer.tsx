@@ -1,28 +1,93 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
-import { X, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
-import { PayPalLogo } from '@/components/PayPalLogo';
+import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { PRODUCTS } from '@/data/products';
+import { calculateDiscounts } from '@/lib/promos';
+
+const STICKER_HANDLES = [
+  'swpa-weatherproof-car-sticker-3-4in',
+  'swpa-stop-the-boats-rectangular-car-sticker',
+  'swpa-whose-streets-our-streets-car-sticker',
+  'swpa-stop-the-boats-round-car-sticker',
+];
 
 export default function CartDrawer() {
   const {
     items,
     isDrawerOpen,
     setIsDrawerOpen,
+    addToCart,
     removeFromCart,
     updateQuantity,
     subtotal,
-    shippingFee,
-    totalPrice,
     freeShippingThreshold,
-    amountNeededForFreeShipping,
   } = useCart();
 
-  if (!isDrawerOpen) return null;
+  const discounts = useMemo(
+    () =>
+      calculateDiscounts(
+        items.map((it) => ({
+          handle: it.handle,
+          sku: it.sku,
+          price: it.price,
+          quantity: it.quantity,
+        }))
+      ),
+    [items]
+  );
 
-  const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  const netSubtotal = discounts.netGoodsSubtotal;
+  const ukShippingFee = netSubtotal >= freeShippingThreshold || netSubtotal <= 0 ? 0 : 4.99;
+  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - netSubtotal);
+  const progressPercent = Math.min(100, (netSubtotal / freeShippingThreshold) * 100);
+  const drawerTotal = netSubtotal + ukShippingFee;
+
+  const cartHandles = useMemo(() => new Set(items.map((i) => i.handle)), [items]);
+  const upsellProducts = useMemo(() => {
+    const candidates = ['swpa-snood', 'swpa-weatherproof-car-sticker-3-4in', 'swpa-bottle-opener-keyring'];
+    return candidates
+      .filter((h) => !cartHandles.has(h))
+      .map((h) => PRODUCTS.find((p) => p.handle === h))
+      .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p))
+      .slice(0, 2);
+  }, [cartHandles]);
+
+  const stickerCountInCart = items.reduce(
+    (sum, it) => (it.handle.includes('sticker') ? sum + it.quantity : sum),
+    0
+  );
+
+  const addQuickItem = (product: (typeof PRODUCTS)[number]) => {
+    const v = product.variants[0];
+    if (!v) return;
+    addToCart(
+      {
+        productId: product.id,
+        variantId: v.id,
+        title: product.title,
+        handle: product.handle,
+        price: parseFloat(v.price),
+        quantity: 1,
+        sku: v.sku || 'SWPA-SKU',
+        size: v.option2 || null,
+        color: v.option1 === 'Default Title' ? null : v.option1,
+        image: v.featured_image?.src || product.featuredImage,
+      },
+      false
+    );
+  };
+
+  const addFourStickerPack = () => {
+    for (const h of STICKER_HANDLES) {
+      const p = PRODUCTS.find((prod) => prod.handle === h);
+      if (p) addQuickItem(p);
+    }
+  };
+
+  if (!isDrawerOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
@@ -150,6 +215,51 @@ export default function CartDrawer() {
                 </div>
               ))
             )}
+
+            {/* 1-Click Impulse Add-Ons (Zero Extra Shipping!) */}
+            {items.length > 0 && (upsellProducts.length > 0 || stickerCountInCart < 4) && (
+              <div className="pt-3 mt-2 border-t border-[#23262a] space-y-2.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans">
+                  <Sparkles className="w-3.5 h-3.5 text-[#ffc439]" />
+                  <span>Complete Your Parcel (No Extra Postage)</span>
+                </div>
+
+                {stickerCountInCart < 4 && (
+                  <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#14171d] border border-[#2d3440]">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white leading-tight">All 4 Car Stickers Pack</p>
+                      <p className="text-[11px] text-emerald-400 font-semibold">£14.99 <span className="line-through text-gray-500 font-normal">£19.96</span> (Save £4.97)</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={addFourStickerPack}
+                      className="px-3 py-1.5 rounded bg-white hover:bg-gray-200 text-black text-[11px] font-black uppercase tracking-wider flex-shrink-0"
+                    >
+                      + Add Pack
+                    </button>
+                  </div>
+                )}
+
+                {upsellProducts.map((p) => (
+                  <div key={p.id} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#141618] border border-[#262a30]">
+                    <div className="w-10 h-10 bg-[#08090a] rounded overflow-hidden flex-shrink-0">
+                      <img src={p.featuredImage} alt={p.title} className="w-full h-full object-contain" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-bold text-white truncate">{p.title}</p>
+                      <p className="text-[11px] text-[#c5c9cf] font-semibold">£{p.startingPrice}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addQuickItem(p)}
+                      className="px-2.5 py-1.5 rounded bg-[#23272f] hover:bg-white hover:text-black text-white text-[11px] font-bold uppercase tracking-wider border border-[#3a3f47] transition-colors flex-shrink-0"
+                    >
+                      + Add
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Footer & Checkout */}
@@ -160,15 +270,21 @@ export default function CartDrawer() {
                   <span>Subtotal</span>
                   <span className="font-bold text-white">£{subtotal.toFixed(2)}</span>
                 </div>
+                {discounts.bundleDiscount > 0 && (
+                  <div className="flex justify-between text-emerald-400 font-semibold">
+                    <span>{discounts.bundleLabels.join(' + ')}</span>
+                    <span>-£{discounts.bundleDiscount.toFixed(2)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-gray-400">
-                  <span>Shipping</span>
+                  <span>UK Shipping <span className="text-[10px]">(USA at checkout)</span></span>
                   <span className="font-bold text-white">
-                    {shippingFee === 0 ? <span className="text-emerald-400 uppercase">FREE</span> : `£${shippingFee.toFixed(2)}`}
+                    {ukShippingFee === 0 ? <span className="text-emerald-400 uppercase">FREE</span> : `£${ukShippingFee.toFixed(2)}`}
                   </span>
                 </div>
                 <div className="border-t border-[#23262a] pt-2 flex justify-between text-sm font-black text-white">
-                  <span>Total</span>
-                  <span className="text-base">£{totalPrice.toFixed(2)}</span>
+                  <span>Estimated Total</span>
+                  <span className="text-base">£{drawerTotal.toFixed(2)}</span>
                 </div>
               </div>
 

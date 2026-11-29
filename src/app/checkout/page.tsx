@@ -2,20 +2,26 @@
 
 export const runtime = 'edge';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { calculateShipping, SupportedCountry } from '@/lib/shipping';
 import {
+  ALLOWED_BOOST_AMOUNTS,
+  calculateDiscounts,
+  lookupPromoCode,
+} from '@/lib/promos';
+import {
   ShieldCheck,
   Truck,
   Lock,
   ArrowLeft,
-  ShoppingBag,
   Loader2,
   AlertCircle,
   Globe,
+  Tag,
+  HeartHandshake,
 } from 'lucide-react';
 import { PayPalLogo } from '@/components/PayPalLogo';
 
@@ -27,6 +33,12 @@ function CheckoutContent() {
   const { items, subtotal } = useCart();
 
   const [countryCode, setCountryCode] = useState<SupportedCountry>('GB');
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [supporterBoost, setSupporterBoost] = useState<number>(0);
+  const [referralCode, setReferralCode] = useState<string | null>(null);
+
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -38,22 +50,69 @@ function CheckoutContent() {
     postcode: '',
   });
 
+  // Auto-apply saved promo / ambassador referral code from VIP signup or ?code= / ?ref= link
+  useEffect(() => {
+    try {
+      const savedCode = localStorage.getItem('swpa_promo_code');
+      const savedRef = localStorage.getItem('swpa_ref');
+      if (savedRef) setReferralCode(savedRef);
+      if (savedCode && lookupPromoCode(savedCode)) {
+        setAppliedPromo(savedCode.toUpperCase());
+        setPromoInput(savedCode.toUpperCase());
+      }
+    } catch {}
+  }, []);
+
+  const discounts = useMemo(
+    () =>
+      calculateDiscounts(
+        items.map((it) => ({
+          handle: it.handle,
+          sku: it.sku,
+          price: it.price,
+          quantity: it.quantity,
+        })),
+        appliedPromo
+      ),
+    [items, appliedPromo]
+  );
+
   const shippingQuote = useMemo(
     () =>
       calculateShipping({
         countryCode,
-        subtotal,
+        subtotal: discounts.netGoodsSubtotal,
         items: items.map((it) => ({
           sku: it.sku,
           handle: it.handle,
           quantity: it.quantity,
         })),
       }),
-    [countryCode, subtotal, items]
+    [countryCode, discounts.netGoodsSubtotal, items]
   );
 
   const activeShippingFee = shippingQuote.cost;
-  const activeTotalPrice = subtotal + activeShippingFee;
+  const activeTotalPrice = Number((discounts.netGoodsSubtotal + supporterBoost + activeShippingFee).toFixed(2));
+
+  const handleApplyPromo = () => {
+    const clean = promoInput.trim().toUpperCase();
+    if (!clean) {
+      setAppliedPromo(null);
+      setPromoError(null);
+      return;
+    }
+    const found = lookupPromoCode(clean);
+    if (!found) {
+      setPromoError('Invalid promo code. Try WELCOME10 or STEEL10.');
+      setAppliedPromo(null);
+      return;
+    }
+    setPromoError(null);
+    setAppliedPromo(found.code);
+    try {
+      localStorage.setItem('swpa_promo_code', found.code);
+    } catch {}
+  };
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(
@@ -82,13 +141,16 @@ function CheckoutContent() {
     setErrorMessage(null);
 
     try {
-      // 1. Save customer info and cart items in both sessionStorage and localStorage (survives mobile PayPal App redirects)
+      // 1. Save customer info, cart items, promo & boost in both sessionStorage and localStorage (survives mobile PayPal App redirects)
       const pendingPayload = JSON.stringify({
         customer: {
           ...formData,
           countryCode,
         },
         items: items,
+        promoCode: discounts.promoCode,
+        supporterBoost,
+        referralCode,
         shippingFee: activeShippingFee,
         totalPrice: activeTotalPrice,
       });
@@ -97,11 +159,16 @@ function CheckoutContent() {
         localStorage.setItem('swpa_pending_order', pendingPayload);
       } catch {}
 
-      // 2. Request verified PayPal order creation from server (server enforces exact UK/US weight-based shipping)
+      // 2. Request verified PayPal order creation from server (server enforces exact UK/US weight-based shipping & discounts)
       const createRes = await fetch('/api/paypal/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items, countryCode }),
+        body: JSON.stringify({
+          items,
+          countryCode,
+          promoCode: discounts.promoCode,
+          supporterBoost,
+        }),
       });
 
       const orderData = await createRes.json();
@@ -345,6 +412,33 @@ function CheckoutContent() {
               Pay securely using your PayPal balance, connected bank account, or debit/credit card. Funds are processed immediately without holds.
             </p>
 
+            {/* Optional Supporter Boost */}
+            <div className="rounded-lg bg-[#0d0f13] border border-[#2d3137] p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-white uppercase tracking-wider font-sans flex items-center gap-1.5">
+                  <HeartHandshake className="w-4 h-4 text-emerald-400" />
+                  <span>Optional Supporter Boost</span>
+                </span>
+                <span className="text-[10px] font-semibold text-[#aeb2b8] font-sans">100% goes to SWPA</span>
+              </div>
+              <div className="grid grid-cols-4 gap-2 font-sans text-xs">
+                {ALLOWED_BOOST_AMOUNTS.map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => setSupporterBoost(amt)}
+                    className={`py-2 rounded border font-bold transition-all ${
+                      supporterBoost === amt
+                        ? 'bg-white text-black border-white'
+                        : 'bg-[#141618] text-[#d1d5db] border-[#373c44] hover:border-white'
+                    }`}
+                  >
+                    {amt === 0 ? 'None' : `+£${amt}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-3 pt-2">
               <button
                 type="button"
@@ -415,12 +509,71 @@ function CheckoutContent() {
               ))}
             </div>
 
+            {/* Promo / Ambassador Code */}
+            <div className="border-t border-[#2d3137] pt-4 space-y-2">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5" />
+                <span>Promo or Supporter Code</span>
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={promoInput}
+                  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                  placeholder="e.g. WELCOME10 or STEEL10"
+                  className="flex-1 bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-xs text-white placeholder-gray-500 font-mono uppercase focus:outline-none focus:border-white"
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyPromo}
+                  className="px-4 py-2 rounded bg-[#23272f] hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider border border-[#454a52] transition-colors font-sans"
+                >
+                  Apply
+                </button>
+              </div>
+              {promoError && <p className="text-[11px] text-red-400 font-sans">{promoError}</p>}
+              {discounts.promoCode && (
+                <div className="flex items-center justify-between text-[11px] text-emerald-400 font-sans font-semibold">
+                  <span>✓ {discounts.promoCode} applied ({discounts.promoLabel})</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppliedPromo(null);
+                      setPromoInput('');
+                      try { localStorage.removeItem('swpa_promo_code'); } catch {}
+                    }}
+                    className="text-gray-400 hover:text-white underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
+            </div>
+
             {/* Calculations */}
             <div className="border-t border-[#2d3137] pt-4 space-y-2 text-xs font-sans">
               <div className="flex justify-between text-[#c5c9cf]">
                 <span>Items Subtotal:</span>
                 <span className="text-white font-bold">£{subtotal.toFixed(2)}</span>
               </div>
+              {discounts.bundleDiscount > 0 && (
+                <div className="flex justify-between text-emerald-400 font-semibold">
+                  <span>{discounts.bundleLabels.join(' + ')}:</span>
+                  <span>-£{discounts.bundleDiscount.toFixed(2)}</span>
+                </div>
+              )}
+              {discounts.promoDiscount > 0 && (
+                <div className="flex justify-between text-emerald-400 font-semibold">
+                  <span>Promo ({discounts.promoCode}):</span>
+                  <span>-£{discounts.promoDiscount.toFixed(2)}</span>
+                </div>
+              )}
+              {supporterBoost > 0 && (
+                <div className="flex justify-between text-emerald-300 font-semibold">
+                  <span>SWPA Supporter Boost:</span>
+                  <span>+£{supporterBoost.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-[#c5c9cf]">
                 <span>{shippingQuote.label}:</span>
                 <span className={`font-bold ${shippingQuote.isFree ? 'text-emerald-400' : 'text-white'}`}>

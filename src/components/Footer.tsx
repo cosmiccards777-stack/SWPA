@@ -86,6 +86,11 @@ export default function Footer() {
                   Accessories
                 </Link>
               </li>
+              <li>
+                <Link href="/bulk-orders" className="hover:text-[#d71920] transition-colors text-emerald-400">
+                  Group &amp; Bulk Orders (10+)
+                </Link>
+              </li>
             </ul>
           </div>
 

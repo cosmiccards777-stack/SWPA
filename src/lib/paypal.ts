@@ -51,6 +51,7 @@ export async function getPayPalAccessToken(): Promise<string> {
 
 export async function createPayPalOrder(orderData: {
   amount: number;
+  discount?: number;
   currency: string;
   items: Array<{
     name: string;
@@ -69,9 +70,28 @@ export async function createPayPalOrder(orderData: {
   const token = await getPayPalAccessToken();
   const origin = orderData.origin || 'https://swpamerch.uk';
 
-  const total = (orderData.amount + orderData.shipping).toFixed(2);
+  const discountVal = Number((orderData.discount || 0).toFixed(2));
+  const total = (orderData.amount - discountVal + orderData.shipping).toFixed(2);
   const itemTotal = orderData.amount.toFixed(2);
   const shippingTotal = orderData.shipping.toFixed(2);
+
+  const breakdown: Record<string, { currency_code: string; value: string }> = {
+    item_total: {
+      currency_code: orderData.currency,
+      value: itemTotal,
+    },
+    shipping: {
+      currency_code: orderData.currency,
+      value: shippingTotal,
+    },
+  };
+
+  if (discountVal > 0) {
+    breakdown.discount = {
+      currency_code: orderData.currency,
+      value: discountVal.toFixed(2),
+    };
+  }
 
   const payload = {
     intent: 'CAPTURE',
@@ -82,16 +102,7 @@ export async function createPayPalOrder(orderData: {
         amount: {
           currency_code: orderData.currency,
           value: total,
-          breakdown: {
-            item_total: {
-              currency_code: orderData.currency,
-              value: itemTotal,
-            },
-            shipping: {
-              currency_code: orderData.currency,
-              value: shippingTotal,
-            },
-          },
+          breakdown,
         },
         items: orderData.items.map((item) => ({
           name: item.name.substring(0, 127),

@@ -6,6 +6,8 @@ import { CartProvider } from '@/context/CartContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
+import VipSignup from '@/components/VipSignup';
+import ReferralCapture from '@/components/ReferralCapture';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -46,9 +48,11 @@ export default function RootLayout({
       </head>
       <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased selection:bg-[#d71920] selection:text-white">
         <CartProvider>
+          <ReferralCapture />
           <Header />
           <CartDrawer />
           <main className="flex-1">{children}</main>
+          <VipSignup />
           <Footer />
         </CartProvider>
         <Script

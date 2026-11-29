@@ -65,6 +65,9 @@ function OrderSuccessContent() {
             orderID: token,
             customerInfo: pending.customer,
             cartItems: pending.items,
+            promoCode: pending.promoCode || null,
+            supporterBoost: pending.supporterBoost || 0,
+            referralCode: pending.referralCode || null,
           }),
         });
 

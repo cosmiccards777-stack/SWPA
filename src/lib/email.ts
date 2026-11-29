@@ -32,6 +32,8 @@ async function sendEmailViaResendRest(params: {
   to: string[];
   subject: string;
   html: string;
+  replyTo?: string;
+  scheduledAt?: string;
 }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || apiKey === 're_test') {
@@ -39,18 +41,22 @@ async function sendEmailViaResendRest(params: {
     return { success: true, simulated: true };
   }
 
+  const body: Record<string, unknown> = {
+    from: 'SWPA Official Store <sales@swpamerch.uk>',
+    to: params.to,
+    subject: params.subject,
+    html: params.html,
+  };
+  if (params.replyTo) body.reply_to = params.replyTo;
+  if (params.scheduledAt) body.scheduled_at = params.scheduledAt;
+
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey.trim()}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      from: 'SWPA Official Store <sales@swpamerch.uk>',
-      to: params.to,
-      subject: params.subject,
-      html: params.html,
-    }),
+    body: JSON.stringify(body),
   });
 
   if (!res.ok) {
@@ -238,6 +244,10 @@ export async function sendAdminOrderAlertEmail(params: {
     price: number | string;
   }>;
   fulfillmentStatus: string;
+  promoCode?: string | null;
+  referralCode?: string | null;
+  discountAmount?: number;
+  supporterBoost?: number;
 }) {
   const rows = params.items
     .map(
@@ -250,12 +260,25 @@ export async function sendAdminOrderAlertEmail(params: {
     )
     .join('');
 
+  const extrasHtml = [
+    params.supporterBoost && params.supporterBoost > 0
+      ? `<p style="margin: 0 0 8px 0; padding: 8px 12px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; font-size: 13px; color: #065f46;"><strong>Supporter Boost Included:</strong> +£${params.supporterBoost.toFixed(2)} (100% pure profit)</p>`
+      : '',
+    params.discountAmount && params.discountAmount > 0
+      ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #374151;"><strong>Discounts Applied:</strong> -£${params.discountAmount.toFixed(2)}${params.promoCode ? ` (Promo: ${params.promoCode})` : ''}</p>`
+      : '',
+    params.referralCode
+      ? `<p style="margin: 0 0 8px 0; font-size: 13px; color: #1d4ed8;"><strong>Ambassador / Referral Attribution:</strong> ${params.referralCode}</p>`
+      : '',
+  ].join('');
+
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #111827;">
       <h2 style="margin: 0 0 8px 0;">New Order Paid: #${params.orderNumber} (£${Number(params.total).toFixed(2)})</h2>
-      <p style="margin: 0 0 16px 0; padding: 10px 14px; background: #f3f4f6; border-radius: 6px; font-size: 13px;">
+      <p style="margin: 0 0 12px 0; padding: 10px 14px; background: #f3f4f6; border-radius: 6px; font-size: 13px;">
         <strong>Fulfillment Status:</strong> ${params.fulfillmentStatus}
       </p>
+      ${extrasHtml}
       <h3 style="margin: 16px 0 8px 0; font-size: 14px; text-transform: uppercase;">Customer &amp; Shipping</h3>
       <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.5;">
         <strong>${params.customerName}</strong><br>
@@ -280,6 +303,149 @@ export async function sendAdminOrderAlertEmail(params: {
   return sendEmailViaResendRest({
     to: ['sales@swpamerch.uk'],
     subject: `[NEW SALE £${Number(params.total).toFixed(2)}] Order #${params.orderNumber} — ${params.customerName}`,
+    html,
+  });
+}
+
+/**
+ * Schedules a 10-day post-purchase Trustpilot Review + STEEL10 (10% off) Referral Email via Resend scheduled_at
+ * (10 days after order = ~1 week after UK delivery, so the customer has worn their gear!)
+ */
+export async function schedulePostPurchaseReviewEmail(params: {
+  to: string;
+  customerName: string;
+  orderNumber: string;
+  daysDelay?: number;
+}) {
+  const delayDays = params.daysDelay ?? 10;
+  const scheduledAt = new Date(Date.now() + delayDays * 24 * 60 * 60 * 1000).toISOString();
+  const trustpilotUrl = 'https://uk.trustpilot.com/review/swpamerch.uk';
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <title>How's your SWPA gear? (+ 10% Off Inside)</title>
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
+        <div style="max-width: 600px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; overflow: hidden; padding: 32px;">
+          <div style="text-align: center; padding-bottom: 20px; border-bottom: 1px solid #282c34;">
+            <h1 style="font-size: 28px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin: 0 0 6px 0; text-transform: uppercase;">SWPA MERCH</h1>
+            <p style="color: #9ca3af; font-size: 12px; margin: 0; text-transform: uppercase; letter-spacing: 1px;">Stand With Steel • swpamerch.uk</p>
+          </div>
+
+          <div style="padding: 24px 0;">
+            <h2 style="font-size: 22px; color: #ffffff; margin: 0 0 12px 0;">Hope you&apos;re loving your SWPA gear, ${params.customerName}!</h2>
+            <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0 0 18px 0;">
+              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> should have landed by now. As an independent UK merch store, every single review helps massively — if you&apos;re happy with the quality, could you spare 30 seconds to leave us a quick review on Trustpilot?
+            </p>
+
+            <div style="text-align: center; margin: 24px 0;">
+              <a href="${trustpilotUrl}" style="display: inline-block; background-color: #00b67a; color: #ffffff; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 9999px; font-size: 14px; letter-spacing: 0.5px;">
+                ★★★★★ Leave a Quick Trustpilot Review
+              </a>
+            </div>
+
+            <div style="background-color: #0d0e11; border: 1px solid #2d3137; border-radius: 10px; padding: 20px; text-align: center; margin: 24px 0;">
+              <p style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 6px 0;">As a Thank You — 10% Off Your Next Order (Or Share With a Mate!)</p>
+              <p style="color: #ffffff; font-size: 26px; font-weight: 900; font-family: monospace; letter-spacing: 3px; margin: 0 0 10px 0;">STEEL10</p>
+              <a href="https://swpamerch.uk/?code=STEEL10" style="color: #38bdf8; font-size: 13px; font-weight: 700; text-decoration: underline;">
+                Shop Again with 10% Off →
+              </a>
+            </div>
+
+            <p style="color: #9ca3af; font-size: 13px; line-height: 1.6; margin: 0;">
+              Got a photo wearing your SWPA hoodie or with a car sticker on? Reply to this email or tag us on socials — we love sharing supporter photos!
+            </p>
+          </div>
+
+          <div style="text-align: center; padding-top: 16px; border-top: 1px solid #282c34; color: #6b7280; font-size: 11px;">
+            <p style="margin: 0 0 4px 0;">Questions? Reply directly to <a href="mailto:sales@swpamerch.uk" style="color: #9ca3af;">sales@swpamerch.uk</a></p>
+            <p style="margin: 0; text-transform: uppercase; letter-spacing: 1px;">Stand With Steel • swpamerch.uk</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
+  return sendEmailViaResendRest({
+    to: [params.to],
+    subject: `How's your SWPA gear, ${params.customerName}? (+ 10% Off Inside)`,
+    html,
+    scheduledAt,
+  });
+}
+
+/**
+ * Sends instant VIP Dispatch List welcome email with WELCOME10 code + notifies sales@swpamerch.uk
+ */
+export async function sendVipSignupEmails(email: string) {
+  const subscriberHtml = `
+    <!DOCTYPE html>
+    <html>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
+        <div style="max-width: 560px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; padding: 32px; text-align: center;">
+          <h1 style="font-size: 26px; font-weight: 900; letter-spacing: 2px; margin: 0 0 8px 0; text-transform: uppercase;">WELCOME TO THE SWPA DISPATCH LIST</h1>
+          <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0 0 22px 0;">
+            You&apos;re in! You&apos;ll be first to know whenever new SWPA gear drops. Use your personal code below at checkout for <strong>10% off your order</strong>:
+          </p>
+          <div style="background-color: #0d0e11; border: 1px solid #2d3137; border-radius: 10px; padding: 18px; margin-bottom: 22px;">
+            <span style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 4px;">Your 10% Off Code</span>
+            <strong style="font-size: 28px; font-family: monospace; letter-spacing: 3px; color: #ffffff;">WELCOME10</strong>
+          </div>
+          <a href="https://swpamerch.uk/?code=WELCOME10" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 9999px; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">
+            Claim 10% Off Now →
+          </a>
+        </div>
+      </body>
+    </html>
+  `;
+
+  await Promise.allSettled([
+    sendEmailViaResendRest({
+      to: [email],
+      subject: 'Your 10% Off Code Inside: WELCOME10 — SWPA Merch',
+      html: subscriberHtml,
+    }),
+    sendEmailViaResendRest({
+      to: ['sales@swpamerch.uk'],
+      subject: `[NEW VIP SUBSCRIBER] ${email}`,
+      html: `<p style="font-family:sans-serif;">New VIP Dispatch List subscriber: <strong>${email}</strong><br>Sent automatic <code>WELCOME10</code> welcome email.</p>`,
+    }),
+  ]);
+}
+
+/**
+ * Forwards Bulk / Group Order (10+ items) inquiries straight to sales@swpamerch.uk
+ */
+export async function sendBulkOrderInquiryEmail(params: {
+  name: string;
+  email: string;
+  phone?: string;
+  quantity: string;
+  items: string;
+  notes?: string;
+}) {
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #111827;">
+      <h2 style="margin: 0 0 12px 0;">New Group / Bulk Order Enquiry (${params.quantity} items)</h2>
+      <p style="font-size: 14px; line-height: 1.6;">
+        <strong>Name:</strong> ${params.name}<br>
+        <strong>Email:</strong> ${params.email}<br>
+        <strong>Phone:</strong> ${params.phone || 'Not provided'}<br>
+        <strong>Estimated Quantity:</strong> ${params.quantity}<br>
+        <strong>Items Interested In:</strong> ${params.items}
+      </p>
+      ${params.notes ? `<div style="background:#f3f4f6;padding:12px 16px;border-radius:8px;font-size:14px;"><strong>Notes:</strong><br>${params.notes}</div>` : ''}
+      <p style="font-size: 12px; color: #6b7280; margin-top: 16px;">Reply directly to this email to quote the customer.</p>
+    </div>
+  `;
+
+  return sendEmailViaResendRest({
+    to: ['sales@swpamerch.uk'],
+    replyTo: params.email,
+    subject: `[BULK QUOTE ${params.quantity} ITEMS] ${params.name} — SWPA Merch`,
     html,
   });
 }

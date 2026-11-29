@@ -2,15 +2,20 @@ import { NextResponse } from 'next/server';
 import { capturePayPalOrder } from '@/lib/paypal';
 import { submitOrderToInkthreadable } from '@/lib/inkthreadable';
 import { PRODUCTS } from '@/data/products';
-import { sendOrderConfirmationEmail, sendAdminOrderAlertEmail } from '@/lib/email';
+import {
+  sendOrderConfirmationEmail,
+  sendAdminOrderAlertEmail,
+  schedulePostPurchaseReviewEmail,
+} from '@/lib/email';
 import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
+import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
 
 export const runtime = 'edge';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { orderID, customerInfo, cartItems } = body;
+    const { orderID, customerInfo, cartItems, promoCode, supporterBoost: rawBoost, referralCode } = body;
 
     if (!orderID || typeof orderID !== 'string' || orderID.trim().length === 0) {
       return NextResponse.json({ error: 'Missing or invalid PayPal Order ID' }, { status: 400 });
@@ -20,10 +25,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Cart items missing from capture payload' }, { status: 400 });
     }
 
-    // 1. Calculate expected server-side subtotal & item weights to prevent amount/country spoofing
-    let expectedSubtotal = 0;
+    const supporterBoost = sanitizeBoostAmount(rawBoost);
+
+    // 1. Calculate expected server-side subtotal, discounts & item weights to prevent amount/country spoofing
     const validatedFulfillmentItems = [];
     const shippableItems: ShippableItem[] = [];
+    const discountableItems: DiscountableItem[] = [];
 
     for (const item of cartItems) {
       const quantity = Math.floor(Number(item.quantity));
@@ -39,7 +46,6 @@ export async function POST(req: Request) {
       }
 
       const canonicalPrice = parseFloat(variant.price);
-      expectedSubtotal += canonicalPrice * quantity;
 
       const rawMockup = variant.featured_image?.src || product.featuredImage || '';
       const absoluteMockup = rawMockup.startsWith('/')
@@ -63,7 +69,17 @@ export async function POST(req: Request) {
         handle: product.handle,
         quantity,
       });
+
+      discountableItems.push({
+        handle: product.handle,
+        productType: product.product_type,
+        sku: variant.sku,
+        price: canonicalPrice,
+        quantity,
+      });
     }
+
+    const discounts = calculateDiscounts(discountableItems, promoCode);
 
     // 2. Capture the payment directly with PayPal Orders v2 API
     const captureResult = await capturePayPalOrder(orderID.trim());
@@ -107,10 +123,10 @@ export async function POST(req: Request) {
 
     const shippingQuote = calculateShipping({
       countryCode: effectiveCountry,
-      subtotal: expectedSubtotal,
+      subtotal: discounts.netGoodsSubtotal,
       items: shippableItems,
     });
-    const expectedTotal = (expectedSubtotal + shippingQuote.cost).toFixed(2);
+    const expectedTotal = (discounts.netGoodsSubtotal + supporterBoost + shippingQuote.cost).toFixed(2);
 
     // Enforce amount match (within 0.02 for penny rounding tolerance)
     if (Math.abs(parseFloat(capturedValue) - parseFloat(expectedTotal)) > 0.02) {
@@ -228,9 +244,27 @@ export async function POST(req: Request) {
           price: ci.price,
         })),
         fulfillmentStatus: statusSummary,
+        promoCode: discounts.promoCode,
+        referralCode: referralCode || discounts.promoAffiliate || null,
+        discountAmount: discounts.totalDiscount,
+        supporterBoost,
       });
     } catch (adminEmailErr) {
       console.error('[Admin Alert Email Error]', adminEmailErr);
+    }
+
+    // 9. Schedule automatic 10-day post-purchase Trustpilot Review + STEEL10 Referral Email (Live orders only!)
+    if (isPayPalLive && shipping.email) {
+      try {
+        await schedulePostPurchaseReviewEmail({
+          to: shipping.email,
+          customerName: shipping.fullName.split(/\s+/)[0] || 'Supporter',
+          orderNumber: generatedOrderNumber,
+          daysDelay: 10,
+        });
+      } catch (reviewErr) {
+        console.error('[Scheduled Trustpilot Review Email Error]', reviewErr);
+      }
     }
 
     return NextResponse.json({

@@ -2,13 +2,14 @@ import { NextResponse } from 'next/server';
 import { createPayPalOrder } from '@/lib/paypal';
 import { PRODUCTS } from '@/data/products';
 import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
+import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
 
 export const runtime = 'edge';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { items, countryCode: rawCountry } = body;
+    const { items, countryCode: rawCountry, promoCode, supporterBoost: rawBoost } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Cart is empty' }, { status: 400 });
@@ -21,11 +22,12 @@ export async function POST(req: Request) {
       );
     }
     const countryCode = normalizeCountry(rawCountry);
+    const supporterBoost = sanitizeBoostAmount(rawBoost);
 
     // SERVER-SIDE PRICE VALIDATION (prevents price tampering exploits)
-    let subtotal = 0;
     const validatedItems = [];
     const shippableItems: ShippableItem[] = [];
+    const discountableItems: DiscountableItem[] = [];
 
     for (const item of items) {
       const quantity = Math.floor(Number(item.quantity));
@@ -49,8 +51,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Invalid product pricing' }, { status: 500 });
       }
 
-      subtotal += canonicalPrice * quantity;
-
       validatedItems.push({
         name: `${product.title} - ${variant.title}`.substring(0, 127),
         unit_amount: canonicalPrice,
@@ -64,12 +64,35 @@ export async function POST(req: Request) {
         handle: product.handle,
         quantity,
       });
+
+      discountableItems.push({
+        handle: product.handle,
+        productType: product.product_type,
+        sku: variant.sku,
+        price: canonicalPrice,
+        quantity,
+      });
     }
 
-    // Server-enforced UK vs USA shipping logic (Free shipping >=£50 is strictly UK-only; US is always weight-based)
+    // Server-enforced bundles & promo discounts (discount merchandise ONLY, never shipping or supporter boost)
+    const discounts = calculateDiscounts(discountableItems, promoCode);
+
+    // Optional Supporter Boost (£3 / £5 / £10) added as separate PayPal item (never sent to Inkthreadable)
+    if (supporterBoost > 0) {
+      validatedItems.push({
+        name: 'SWPA Supporter Boost (100% to SWPA)',
+        unit_amount: supporterBoost,
+        quantity: 1,
+        sku: 'SWPA-BOOST',
+      });
+    }
+
+    const rawPayPalItemTotal = Number((discounts.goodsSubtotal + supporterBoost).toFixed(2));
+
+    // Server-enforced UK vs USA shipping logic (Free shipping >=£50 checks post-discount goods subtotal and is strictly UK-only!)
     const shippingQuote = calculateShipping({
       countryCode,
-      subtotal,
+      subtotal: discounts.netGoodsSubtotal,
       items: shippableItems,
     });
     const shipping = shippingQuote.cost;
@@ -80,7 +103,8 @@ export async function POST(req: Request) {
     const origin = `${proto}://${host}`;
 
     const order = await createPayPalOrder({
-      amount: subtotal,
+      amount: rawPayPalItemTotal,
+      discount: discounts.totalDiscount,
       currency: 'GBP',
       items: validatedItems,
       shipping: shipping,
