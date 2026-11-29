@@ -1,21 +1,31 @@
 import { NextResponse } from 'next/server';
 import { createPayPalOrder } from '@/lib/paypal';
 import { PRODUCTS } from '@/data/products';
+import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
 
 export const runtime = 'edge';
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { items } = body;
+    const { items, countryCode: rawCountry } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Cart is empty' }, { status: 400 });
     }
 
+    if (rawCountry && !isSupportedCountry(rawCountry)) {
+      return NextResponse.json(
+        { error: 'We currently ship to the United Kingdom and United States only.' },
+        { status: 400 }
+      );
+    }
+    const countryCode = normalizeCountry(rawCountry);
+
     // SERVER-SIDE PRICE VALIDATION (prevents price tampering exploits)
     let subtotal = 0;
     const validatedItems = [];
+    const shippableItems: ShippableItem[] = [];
 
     for (const item of items) {
       const quantity = Math.floor(Number(item.quantity));
@@ -47,10 +57,22 @@ export async function POST(req: Request) {
         quantity: quantity,
         sku: variant.sku || 'SWPA-ITEM',
       });
+
+      shippableItems.push({
+        sku: variant.sku,
+        productType: product.product_type,
+        handle: product.handle,
+        quantity,
+      });
     }
 
-    // Server-enforced shipping logic (£50 threshold for free delivery, otherwise £4.99)
-    const shipping = subtotal >= 50.0 ? 0.0 : 4.99;
+    // Server-enforced UK vs USA shipping logic (Free shipping >=£50 is strictly UK-only; US is always weight-based)
+    const shippingQuote = calculateShipping({
+      countryCode,
+      subtotal,
+      items: shippableItems,
+    });
+    const shipping = shippingQuote.cost;
 
     // Detect site origin dynamically
     const host = req.headers.get('host') || 'swpamerch.uk';

@@ -61,10 +61,13 @@ export default function CartDrawer() {
                 {amountNeededForFreeShipping > 0 ? (
                   <span>
                     Add <strong className="text-white">£{amountNeededForFreeShipping.toFixed(2)}</strong> for{' '}
-                    <strong className="text-white">Free UK Delivery</strong>
+                    <strong className="text-white">Free Delivery</strong>{' '}
+                    <span className="text-[10px] text-gray-400">(UK only)</span>
                   </span>
                 ) : (
-                  <span className="text-emerald-400 font-bold">You qualify for FREE UK Delivery!</span>
+                  <span className="text-emerald-400 font-bold">
+                    FREE UK Delivery unlocked! <span className="text-[10px] text-gray-400 font-normal">(UK orders only)</span>
+                  </span>
                 )}
               </span>
               <span className="text-gray-400">{Math.round(progressPercent)}%</span>

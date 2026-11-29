@@ -30,9 +30,9 @@ export default function Header() {
 
       {/* Free shipping promo strip */}
       <div className="bg-[#111318] border-b border-[#1e2229] px-3 py-1.5 text-center">
-        <p className="text-[10px] sm:text-[11px] font-bold tracking-[0.14em] uppercase text-[#e5e7eb] font-sans">
-          Free UK Tracked Delivery on Orders Over <span className="text-white font-black">£50</span>
-          <span className="hidden sm:inline text-[#8f959d]"> &nbsp;•&nbsp; Dispatched Direct Across the UK</span>
+        <p className="text-[10px] sm:text-[11px] font-bold tracking-[0.12em] uppercase text-[#e5e7eb] font-sans">
+          Free Delivery Over <span className="text-white font-black">£50</span> (UK Orders Only)
+          <span className="hidden sm:inline text-[#8f959d]"> &nbsp;•&nbsp; Tracked UK &amp; USA Shipping Available</span>
         </p>
       </div>
 

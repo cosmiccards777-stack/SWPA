@@ -2,10 +2,11 @@
 
 export const runtime = 'edge';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
+import { calculateShipping, SupportedCountry } from '@/lib/shipping';
 import {
   ShieldCheck,
   Truck,
@@ -14,6 +15,7 @@ import {
   ShoppingBag,
   Loader2,
   AlertCircle,
+  Globe,
 } from 'lucide-react';
 import { PayPalLogo } from '@/components/PayPalLogo';
 
@@ -22,8 +24,9 @@ function CheckoutContent() {
   const searchParams = useSearchParams();
   const wasCanceled = searchParams.get('canceled') === 'true';
 
-  const { items, totalPrice, shippingFee } = useCart();
+  const { items, subtotal } = useCart();
 
+  const [countryCode, setCountryCode] = useState<SupportedCountry>('GB');
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -35,6 +38,23 @@ function CheckoutContent() {
     postcode: '',
   });
 
+  const shippingQuote = useMemo(
+    () =>
+      calculateShipping({
+        countryCode,
+        subtotal,
+        items: items.map((it) => ({
+          sku: it.sku,
+          handle: it.handle,
+          quantity: it.quantity,
+        })),
+      }),
+    [countryCode, subtotal, items]
+  );
+
+  const activeShippingFee = shippingQuote.cost;
+  const activeTotalPrice = subtotal + activeShippingFee;
+
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(
     wasCanceled ? 'PayPal payment was canceled. No funds were taken. You can try again below.' : null
@@ -42,8 +62,19 @@ function CheckoutContent() {
 
   const executePayment = async () => {
     if (isProcessing) return; // Prevent double-triggering
-    if (!formData.fullName.trim() || !formData.email.trim() || !formData.address1.trim() || !formData.city.trim() || !formData.postcode.trim()) {
-      setErrorMessage('Please fill in all required shipping address fields before proceeding to payment.');
+    if (
+      !formData.fullName.trim() ||
+      !formData.email.trim() ||
+      !formData.address1.trim() ||
+      !formData.city.trim() ||
+      !formData.postcode.trim() ||
+      (countryCode === 'US' && !formData.county.trim())
+    ) {
+      setErrorMessage(
+        countryCode === 'US'
+          ? 'Please fill in all required US shipping fields (including State and ZIP Code) before proceeding.'
+          : 'Please fill in all required shipping address fields before proceeding to payment.'
+      );
       return;
     }
 
@@ -55,22 +86,22 @@ function CheckoutContent() {
       const pendingPayload = JSON.stringify({
         customer: {
           ...formData,
-          countryCode: 'GB',
+          countryCode,
         },
         items: items,
-        shippingFee: shippingFee,
-        totalPrice: totalPrice,
+        shippingFee: activeShippingFee,
+        totalPrice: activeTotalPrice,
       });
       sessionStorage.setItem('swpa_pending_order', pendingPayload);
       try {
         localStorage.setItem('swpa_pending_order', pendingPayload);
       } catch {}
 
-      // 2. Request verified PayPal order creation from server
+      // 2. Request verified PayPal order creation from server (server enforces exact UK/US weight-based shipping)
       const createRes = await fetch('/api/paypal/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, countryCode }),
       });
 
       const orderData = await createRes.json();
@@ -118,7 +149,7 @@ function CheckoutContent() {
           EXPRESS SECURE CHECKOUT
         </h1>
         <p className="text-xs font-semibold text-[#ffffff] mt-1 font-sans">
-          Complete your order with PayPal or Debit/Credit Card. Orders are prepared immediately for tracked UK dispatch.
+          Complete your order with PayPal or Debit/Credit Card. Tracked dispatch to the UK &amp; USA.
         </p>
       </div>
 
@@ -129,7 +160,7 @@ function CheckoutContent() {
             <div className="flex items-center justify-between border-b border-[#2d3137] pb-4">
               <h2 className="text-2xl font-normal text-white uppercase tracking-wider font-bebas flex items-center gap-2">
                 <Truck className="w-5 h-5 text-white" />
-                <span>1. UK DELIVERY ADDRESS</span>
+                <span>1. DELIVERY ADDRESS ({countryCode === 'GB' ? 'UK' : 'USA'})</span>
               </h2>
               <span className="text-xs font-bold text-[#c5c9cf] uppercase">* Required</span>
             </div>
@@ -142,6 +173,48 @@ function CheckoutContent() {
             )}
 
             <div className="space-y-4 text-xs font-sans">
+              {/* Country Selector */}
+              <div>
+                <label className="block text-white font-bold uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-[#c5c9cf]" />
+                  <span>Delivery Country *</span>
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setCountryCode('GB')}
+                    className={`px-4 py-3 rounded border text-left transition-all ${
+                      countryCode === 'GB'
+                        ? 'bg-white text-black border-white font-black'
+                        : 'bg-[#0a0b0d] text-white border-[#454a52] hover:border-white font-semibold'
+                    }`}
+                  >
+                    <span className="block text-xs uppercase tracking-wider">United Kingdom</span>
+                    <span className={`block text-[10px] mt-0.5 ${countryCode === 'GB' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
+                      FREE over £50 • £4.99 under £50
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setCountryCode('US')}
+                    className={`px-4 py-3 rounded border text-left transition-all ${
+                      countryCode === 'US'
+                        ? 'bg-white text-black border-white font-black'
+                        : 'bg-[#0a0b0d] text-white border-[#454a52] hover:border-white font-semibold'
+                    }`}
+                  >
+                    <span className="block text-xs uppercase tracking-wider">United States</span>
+                    <span className={`block text-[10px] mt-0.5 ${countryCode === 'US' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
+                      Tracked UK→US • From £11.99
+                    </span>
+                  </button>
+                </div>
+                {countryCode === 'US' && (
+                  <p className="mt-2 text-[11px] text-[#c5c9cf] bg-[#0a0b0d] border border-[#2d3137] rounded px-3 py-2">
+                    <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Free delivery over £50 applies to UK orders only. Any US import duties or customs fees are the buyer&apos;s responsibility. PayPal automatically converts GBP to USD at checkout.
+                  </p>
+                )}
+              </div>
               <div>
                 <label className="block text-white font-bold uppercase tracking-wider mb-1">
                   Full Name *
@@ -227,11 +300,12 @@ function CheckoutContent() {
                 </div>
                 <div>
                   <label className="block text-white font-bold uppercase tracking-wider mb-1">
-                    County
+                    {countryCode === 'US' ? 'State *' : 'County'}
                   </label>
                   <input
                     type="text"
-                    placeholder="County"
+                    required={countryCode === 'US'}
+                    placeholder={countryCode === 'US' ? 'e.g. TX, FL, NY' : 'County'}
                     value={formData.county}
                     onChange={(e) => setFormData({ ...formData, county: e.target.value })}
                     className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
@@ -239,12 +313,12 @@ function CheckoutContent() {
                 </div>
                 <div className="col-span-2 sm:col-span-1">
                   <label className="block text-white font-bold uppercase tracking-wider mb-1">
-                    Postcode *
+                    {countryCode === 'US' ? 'ZIP Code *' : 'Postcode *'}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. SW1A 1AA"
+                    placeholder={countryCode === 'US' ? 'e.g. 10001' : 'e.g. SW1A 1AA'}
                     value={formData.postcode}
                     onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
                     className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
@@ -345,18 +419,22 @@ function CheckoutContent() {
             <div className="border-t border-[#2d3137] pt-4 space-y-2 text-xs font-sans">
               <div className="flex justify-between text-[#c5c9cf]">
                 <span>Items Subtotal:</span>
-                <span className="text-white font-bold">£{(totalPrice - shippingFee).toFixed(2)}</span>
+                <span className="text-white font-bold">£{subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-[#c5c9cf]">
-                <span>Tracked UK Shipping:</span>
-                <span className="text-white font-bold">
-                  {shippingFee === 0 ? 'FREE' : `£${shippingFee.toFixed(2)}`}
+                <span>{shippingQuote.label}:</span>
+                <span className={`font-bold ${shippingQuote.isFree ? 'text-emerald-400' : 'text-white'}`}>
+                  {shippingQuote.isFree ? 'FREE' : `£${activeShippingFee.toFixed(2)}`}
                 </span>
               </div>
+              <div className="text-[11px] text-[#8f959d] flex justify-between">
+                <span>Estimated delivery:</span>
+                <span>{shippingQuote.eta}</span>
+              </div>
               <div className="border-t border-[#2d3137] pt-3 flex justify-between items-baseline">
-                <span className="text-sm font-bold text-white uppercase">Total Due:</span>
+                <span className="text-sm font-bold text-white uppercase">Total Due (GBP):</span>
                 <span className="text-3xl font-normal text-white font-bebas">
-                  £{totalPrice.toFixed(2)}
+                  £{activeTotalPrice.toFixed(2)}
                 </span>
               </div>
             </div>
@@ -364,7 +442,11 @@ function CheckoutContent() {
             {/* Stand with Steel pledge */}
             <div className="rounded-lg bg-[#0c0d10] border border-[#2d3137] p-3 text-[11px] text-[#c5c9cf] space-y-1">
               <span className="text-white font-bold block uppercase font-sans">Stand With Steel</span>
-              <p>Your order is printed, hand-finished, and dispatched tracked across the UK.</p>
+              <p>
+                {countryCode === 'US'
+                  ? 'Your order is printed in the UK and dispatched tracked to the United States.'
+                  : 'Your order is printed, hand-finished, and dispatched tracked across the UK.'}
+              </p>
             </div>
           </div>
         </div>

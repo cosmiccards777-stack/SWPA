@@ -3,6 +3,7 @@ import { capturePayPalOrder } from '@/lib/paypal';
 import { submitOrderToInkthreadable } from '@/lib/inkthreadable';
 import { PRODUCTS } from '@/data/products';
 import { sendOrderConfirmationEmail, sendAdminOrderAlertEmail } from '@/lib/email';
+import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
 
 export const runtime = 'edge';
 
@@ -19,9 +20,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Cart items missing from capture payload' }, { status: 400 });
     }
 
-    // 1. Calculate expected server-side total to prevent amount spoofing
+    // 1. Calculate expected server-side subtotal & item weights to prevent amount/country spoofing
     let expectedSubtotal = 0;
     const validatedFulfillmentItems = [];
+    const shippableItems: ShippableItem[] = [];
 
     for (const item of cartItems) {
       const quantity = Math.floor(Number(item.quantity));
@@ -54,10 +56,14 @@ export async function POST(req: Request) {
         price: canonicalPrice,
         mockup: absoluteMockup,
       });
-    }
 
-    const expectedShipping = expectedSubtotal >= 50.0 ? 0.0 : 4.99;
-    const expectedTotal = (expectedSubtotal + expectedShipping).toFixed(2);
+      shippableItems.push({
+        sku: variant.sku,
+        productType: product.product_type,
+        handle: product.handle,
+        quantity,
+      });
+    }
 
     // 2. Capture the payment directly with PayPal Orders v2 API
     const captureResult = await capturePayPalOrder(orderID.trim());
@@ -70,7 +76,7 @@ export async function POST(req: Request) {
       );
     }
 
-    // 4. Verify captured amount and currency
+    // 4. Verify captured amount, currency, AND destination country (prevents UK free-shipping spoof for US delivery!)
     const purchaseUnit = captureResult.purchase_units?.[0];
     const captureDetails = purchaseUnit?.payments?.captures?.[0];
     const capturedValue = captureDetails?.amount?.value || purchaseUnit?.amount?.value;
@@ -83,19 +89,41 @@ export async function POST(req: Request) {
       );
     }
 
+    const paypalShipping = purchaseUnit?.shipping;
+    const rawFormCountry = customerInfo?.countryCode || 'GB';
+    const rawPaypalCountry = paypalShipping?.address?.country_code || rawFormCountry;
+
+    if (!isSupportedCountry(rawFormCountry)) {
+      return NextResponse.json(
+        { error: 'Unsupported shipping country. We currently ship to UK and USA only.' },
+        { status: 400 }
+      );
+    }
+
+    // Anti-spoof rule: if EITHER the checkout form OR PayPal address is US, enforce full US weight-based shipping!
+    const formCountry = normalizeCountry(rawFormCountry);
+    const paypalCountry = isSupportedCountry(rawPaypalCountry) ? normalizeCountry(rawPaypalCountry) : formCountry;
+    const effectiveCountry = formCountry === 'US' || paypalCountry === 'US' ? 'US' : 'GB';
+
+    const shippingQuote = calculateShipping({
+      countryCode: effectiveCountry,
+      subtotal: expectedSubtotal,
+      items: shippableItems,
+    });
+    const expectedTotal = (expectedSubtotal + shippingQuote.cost).toFixed(2);
+
     // Enforce amount match (within 0.02 for penny rounding tolerance)
     if (Math.abs(parseFloat(capturedValue) - parseFloat(expectedTotal)) > 0.02) {
       console.error(
-        `[SECURITY WARNING] Captured amount mismatch! PayPal captured £${capturedValue}, expected £${expectedTotal}`
+        `[SECURITY WARNING] Captured amount mismatch! PayPal captured £${capturedValue}, expected £${expectedTotal} (country=${effectiveCountry})`
       );
       return NextResponse.json(
-        { error: 'Payment amount mismatch. Order flagged for review.' },
+        { error: 'Payment amount mismatch for shipping destination. Order flagged for review.' },
         { status: 400 }
       );
     }
 
     // 5. Extract customer shipping info (from customer form with PayPal fallback)
-    const paypalShipping = purchaseUnit?.shipping;
     const shipping = {
       fullName: (customerInfo?.fullName || paypalShipping?.name?.full_name || 'Valued Customer').trim(),
       address1: (customerInfo?.address1 || paypalShipping?.address?.address_line_1 || '').trim(),
@@ -103,7 +131,7 @@ export async function POST(req: Request) {
       city: (customerInfo?.city || paypalShipping?.address?.admin_area_2 || '').trim(),
       county: (customerInfo?.county || paypalShipping?.address?.admin_area_1 || '').trim(),
       postcode: (customerInfo?.postcode || paypalShipping?.address?.postal_code || '').trim(),
-      countryCode: (customerInfo?.countryCode || paypalShipping?.address?.country_code || 'GB').trim(),
+      countryCode: effectiveCountry,
       phone: (customerInfo?.phone || '').trim(),
       email: (customerInfo?.email || captureResult.payer?.email_address || '').trim(),
     };
@@ -124,6 +152,7 @@ export async function POST(req: Request) {
         fulfillmentResult = await submitOrderToInkthreadable({
           orderId: `SWPA-${orderID}`,
           shipping,
+          shippingMethod: shippingQuote.inkthreadableMethod,
           items: validatedFulfillmentItems,
         });
         console.log('[Auto-Fulfillment Success]', fulfillmentResult);

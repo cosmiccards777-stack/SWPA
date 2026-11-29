@@ -120,6 +120,7 @@ export interface InkthreadableOrderItem {
 export interface SubmitOrderParams {
   orderId: string;
   shipping: InkthreadableCustomerShipping;
+  shippingMethod?: 'regular' | 'recorded' | 'courier';
   items: InkthreadableOrderItem[];
 }
 
@@ -197,6 +198,15 @@ export async function submitOrderToInkthreadable(params: SubmitOrderParams) {
   const firstName = nameParts[0] || 'Customer';
   const lastName = nameParts.slice(1).join(' ') || '-';
 
+  // Map ISO country code cleanly for Inkthreadable
+  const upperCountry = (params.shipping.countryCode || 'GB').trim().toUpperCase();
+  const inkCountry =
+    upperCountry === 'GB' || upperCountry === 'UK'
+      ? 'United Kingdom'
+      : upperCountry === 'US' || upperCountry === 'USA'
+        ? 'United States'
+        : params.shipping.countryCode;
+
   // Official Inkthreadable POST /api/orders.php JSON payload
   const payload = {
     brandName: 'SWPA Merch',
@@ -208,13 +218,13 @@ export async function submitOrderToInkthreadable(params: SubmitOrderParams) {
       address2: params.shipping.address2 || '',
       city: params.shipping.city,
       county: params.shipping.county || '',
-      country: params.shipping.countryCode === 'GB' ? 'United Kingdom' : params.shipping.countryCode,
+      country: inkCountry,
       postcode: params.shipping.postcode,
       phone1: params.shipping.phone || '',
       email: params.shipping.email,
     },
     shipping: {
-      shippingMethod: 'recorded',
+      shippingMethod: params.shippingMethod || 'recorded',
     },
     items: inkItems.map((item) => {
       const resolvedDesigns = item.designs || (item.handle ? PRODUCT_DESIGN_MAP[item.handle] : undefined);
