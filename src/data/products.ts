@@ -5555,7 +5555,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "MUG-CER-WHI",
-        "price": "12.99",
+        "price": "9.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5563,7 +5563,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "/images/products/mug-classic-crest.jpg",
-    "startingPrice": "12.99"
+    "startingPrice": "9.99"
   },
   {
     "id": 15980001000011,
@@ -5585,7 +5585,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "MUG-CER-WHI",
-        "price": "12.99",
+        "price": "9.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5593,7 +5593,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "/images/products/mug-womens-lioness.jpg",
-    "startingPrice": "12.99"
+    "startingPrice": "9.99"
   },
   {
     "id": 15980001000012,
@@ -5615,7 +5615,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "MUG-CER-WHI",
-        "price": "12.99",
+        "price": "9.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5623,7 +5623,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "/images/products/mug-one-nation.jpg",
-    "startingPrice": "12.99"
+    "startingPrice": "9.99"
   }
 ];
 
