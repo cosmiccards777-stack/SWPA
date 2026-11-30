@@ -11,8 +11,9 @@ const GENDER_CARDS = [
 ];
 
 const CATEGORY_CARDS = [
-  { slug: 'tees', title: 'T-SHIRTS', sub: 'Classic & fitted crest tees' },
-  { slug: 'hoodies', title: 'HOODIES', sub: 'Night Patrol & classic hoodies' },
+  { slug: 'tees', title: 'TEES & POLOS', sub: 'Crest tees & heavyweight polos' },
+  { slug: 'hoodies', title: 'HOODIES', sub: 'Pullover & zip-up hoodies' },
+  { slug: 'bottoms', title: 'JOGGERS & CARGO', sub: 'Printed joggers & stretch cargos' },
   { slug: 'accessories', title: 'ACCESSORIES', sub: 'Snoods, stickers, bags & keyrings' },
 ];
 
@@ -176,7 +177,7 @@ export default function HomePage() {
         </div>
 
         {/* Product categories */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {CATEGORY_CARDS.map((c) => (
             <Link
               key={c.slug}

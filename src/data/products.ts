@@ -58,22 +58,16 @@ export interface Product {
 }
 
 /**
- * Temporarily paused items pending Inkthreadable human support confirmation of exact DTF / Left-Leg API placement keys.
- * All data, variants, prices, studio photos & R2 print masters remain intact below — remove a handle from this set to reinstate instantly.
+ * All 20 products active — exact DTF / Left Leg / Front Right Leg API titles confirmed directly by Inkthreadable Support.
  */
-export const PAUSED_HANDLES = new Set<string>([
-  'swpa-printed-zip-up-hoodie',
-  'swpa-classic-polo-shirt',
-  'swpa-leg-joggers',
-  'swpa-printed-cuffed-joggers',
-  'womens-plain-black-stretch-cargo-trousers',
-  'mens-plain-black-stretch-cargo-trousers',
-]);
+export const PAUSED_HANDLES = new Set<string>([]);
 
 export const CATEGORIES = [
   'All',
   'T-Shirts',
   'Hoodies',
+  'Cargo Trousers',
+  'Joggers',
   'Accessories'
 ];
 
@@ -3839,7 +3833,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
-        "price": "46.99",
+        "price": "52.99",
         "grams": 0,
         "compare_at_price": null,
         "position": 5,
@@ -3860,7 +3854,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
-        "price": "46.99",
+        "price": "52.99",
         "grams": 0,
         "compare_at_price": null,
         "position": 6,

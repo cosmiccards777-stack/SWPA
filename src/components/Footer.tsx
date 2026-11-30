@@ -74,12 +74,17 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/collections/tees" className="hover:text-[#d71920] transition-colors">
-                  T-Shirts
+                  Tees &amp; Polos
                 </Link>
               </li>
               <li>
                 <Link href="/collections/hoodies" className="hover:text-[#d71920] transition-colors">
                   Hoodies
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/bottoms" className="hover:text-[#d71920] transition-colors">
+                  Joggers &amp; Cargo
                 </Link>
               </li>
               <li>

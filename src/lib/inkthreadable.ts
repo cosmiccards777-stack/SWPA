@@ -6,63 +6,78 @@
 
 const R2_BASE = 'https://assets.swpamerch.uk';
 
-export const PRODUCT_DESIGN_MAP: Record<string, { front?: string; back?: string }> = {
-  // Hoodies
-  'original-swpa-night-patrol-hoodie': {
-    front: `${R2_BASE}/7033-7983-front.png`,
-    back: `${R2_BASE}/7033-7983-back.png`,
-  },
-  'awdis-college-hoodie-7691-7691': {
-    front: `${R2_BASE}/7691-7691-front.png`,
-    back: `${R2_BASE}/7691-7691-back.png`,
-  },
-  'awdis-college-hoodie-swpa-womens-night-patrol-hoodie': {
-    front: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png`,
-    back: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png`,
-  },
-  'awdis-college-hoodie-black-night-patrol-hoodie-mens': {
-    front: `${R2_BASE}/black-night-patrol-hoodie-mens-front.png`,
-    back: `${R2_BASE}/black-night-patrol-hoodie-mens-back.png`,
-  },
-  'swpa-classic-pullover-hoodie': {
-    front: `${R2_BASE}/7033-7039-front.png`,
-  },
-  'swpa-printed-zip-up-hoodie': {
-    front: `${R2_BASE}/mens-cargo-crest-100x100mm.png`,
-  },
+export interface InkthreadableDesignEntry {
+  title: string;
+  src: string;
+}
 
-  // Tees & Polos (1-sided front chest crest matching product photos)
-  'swpa-classic-t-shirt': {
-    front: `${R2_BASE}/7033-7033-front.png`,
-  },
-  'swpa-womens-fitted-t-shirt': {
-    front: `${R2_BASE}/7691-7691-front.png`,
-  },
-  'swpa-classic-polo-shirt': {
-    front: `${R2_BASE}/mens-cargo-crest-100x100mm.png`,
-  },
+export type InkthreadableDesignSpec = InkthreadableDesignEntry[] | { front?: string; back?: string };
 
-  // Joggers & Cargo
-  'womens-plain-black-stretch-cargo-trousers': {
-    front: `${R2_BASE}/womens-cargo-crest-100x100mm.png`,
-  },
-  'mens-plain-black-stretch-cargo-trousers': {
-    front: `${R2_BASE}/mens-cargo-crest-100x100mm.png`,
-  },
-  'swpa-printed-cuffed-joggers': {
-    front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
-  },
-  'swpa-leg-joggers': {
-    front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
-  },
+/**
+ * Official Inkthreadable design array format confirmed directly by Inkthreadable Technical Support:
+ * "designs": [{ "title": "<Decoration> <Exact Editor Position>", "src": "https://..." }]
+ * "mockups" use the exact same titles.
+ */
+export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
+  // Hoodies (JH001 — Front + Back on 4 Night Patrol / Lioness designs; Front only on Classic Pullover)
+  'original-swpa-night-patrol-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/7033-7983-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7983-back.png` },
+  ],
+  'awdis-college-hoodie-7691-7691': [
+    { title: 'Printing Front', src: `${R2_BASE}/7691-7691-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7691-7691-back.png` },
+  ],
+  'awdis-college-hoodie-swpa-womens-night-patrol-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
+  ],
+  'awdis-college-hoodie-black-night-patrol-hoodie-mens': [
+    { title: 'Printing Front', src: `${R2_BASE}/black-night-patrol-hoodie-mens-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/black-night-patrol-hoodie-mens-back.png` },
+  ],
+  'swpa-classic-pullover-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
+  ],
+  // STSU207-BLK-* (Connector 2.0 Zip-Up Hoodie — confirmed by Inkthreadable: "Printing Left Chest - DTF", no back print)
+  'swpa-printed-zip-up-hoodie': [
+    { title: 'Printing Left Chest - DTF', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+  ],
+
+  // Tees & Polos
+  'swpa-classic-t-shirt': [
+    { title: 'Printing Front', src: `${R2_BASE}/7033-7033-front.png` },
+  ],
+  'swpa-womens-fitted-t-shirt': [
+    { title: 'Printing Front', src: `${R2_BASE}/7691-7691-front.png` },
+  ],
+  // EMB-STPU222-BLK-* (Prepster Polo 2.0 — confirmed by Inkthreadable: "Printing DTF - Left Chest")
+  'swpa-classic-polo-shirt': [
+    { title: 'Printing DTF - Left Chest', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+  ],
+
+  // Joggers & Cargo (all 4 titles confirmed verbatim by Inkthreadable Support)
+  'womens-plain-black-stretch-cargo-trousers': [
+    { title: 'Printing Left Leg', src: `${R2_BASE}/womens-cargo-crest-100x100mm.png` },
+  ],
+  'mens-plain-black-stretch-cargo-trousers': [
+    { title: 'Printing Left Leg', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+  ],
+  'swpa-printed-cuffed-joggers': [
+    { title: 'Printing Front Right Leg', src: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png` },
+  ],
+  'swpa-leg-joggers': [
+    { title: 'Printing DTF - Front Right Leg', src: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png` },
+  ],
 
   // Accessories & Stickers
-  'swpa-snood': {
-    front: `${R2_BASE}/swpa-snood-30x55cm-300dpi.png`,
-  },
-  'swpa-bag-for-life-long-handles': {
-    front: `${R2_BASE}/embroidered-logo-tracksuit-bottoms-back.png`,
-  },
+  // BB900-WHI (Morf — confirmed by Inkthreadable: "Printing Front", 30x55cm @ 300ppi RGB PNG)
+  'swpa-snood': [
+    { title: 'Printing Front', src: `${R2_BASE}/swpa-snood-30x55cm-300dpi.png` },
+  ],
+  'swpa-bag-for-life-long-handles': [
+    { title: 'Printing Front', src: `${R2_BASE}/embroidered-logo-tracksuit-bottoms-back.png` },
+  ],
   'swpa-bottle-opener-keyring': {
     front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
   },
@@ -111,16 +126,14 @@ export interface InkthreadableOrderItem {
   color?: string | null;
   price?: number | string;
   mockup?: string;
-  designs?: {
-    front?: string;
-    back?: string;
-  };
+  designs?: InkthreadableDesignSpec;
 }
 
 export interface SubmitOrderParams {
   orderId: string;
   shipping: InkthreadableCustomerShipping;
   shippingMethod?: 'regular' | 'recorded' | 'courier';
+  disableAutoPay?: boolean;
   items: InkthreadableOrderItem[];
 }
 
@@ -211,6 +224,7 @@ export async function submitOrderToInkthreadable(params: SubmitOrderParams) {
   const payload = {
     brandName: 'SWPA Merch',
     external_id: params.orderId,
+    ...(params.disableAutoPay ? { disableAutoPay: true } : {}),
     shipping_address: {
       firstName,
       lastName,
@@ -229,13 +243,20 @@ export async function submitOrderToInkthreadable(params: SubmitOrderParams) {
     items: inkItems.map((item) => {
       const resolvedDesigns = item.designs || (item.handle ? PRODUCT_DESIGN_MAP[item.handle] : undefined);
       const printInstructions = item.handle ? PRINT_INSTRUCTIONS_MAP[item.handle] : undefined;
+      // Match mockups structure to designs structure (array with exact same title when designs is an array!)
+      const resolvedMockups = item.mockup
+        ? Array.isArray(resolvedDesigns) && resolvedDesigns.length > 0
+          ? [{ title: resolvedDesigns[0].title, src: item.mockup }]
+          : { front: item.mockup }
+        : undefined;
+
       return {
         pn: item.sku,
         quantity: item.quantity,
         ...(item.price ? { retailPrice: Number(item.price).toFixed(2) } : {}),
         description: printInstructions || 'DECORATION: PRINTING ONLY (DTG/DTF — DO NOT EMBROIDER).',
         ...(resolvedDesigns ? { designs: resolvedDesigns } : {}),
-        ...(item.mockup ? { mockups: { front: item.mockup } } : {}),
+        ...(resolvedMockups ? { mockups: resolvedMockups } : {}),
       };
     }),
   };

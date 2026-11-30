@@ -46,7 +46,7 @@ export const COLLECTIONS: Collection[] = [
     slug: 'mens',
     title: "Men's",
     navLabel: "Men's",
-    description: "Men's and unisex SWPA apparel — Night Patrol hoodies, classic hoodies and crest tees.",
+    description: "Men's and unisex SWPA apparel — Night Patrol hoodies, tees, polos, joggers and stretch cargos.",
     // Men's = men's-cut + unisex apparel. Never women's-cut garments.
     filter: (p) => getCategory(p) !== 'accessories' && getGender(p) !== 'womens',
   },
@@ -54,25 +54,31 @@ export const COLLECTIONS: Collection[] = [
     slug: 'womens',
     title: "Women's",
     navLabel: "Women's",
-    description: "Women's-fit SWPA apparel — Lioness Edition hoodies and fitted crest tees.",
+    description: "Women's-fit SWPA apparel — Lioness Edition hoodies, fitted tees and stretch cargo trousers.",
     // Women's = women's-cut garments only.
     filter: (p) => getGender(p) === 'womens',
   },
   {
     slug: 'tees',
-    title: 'T-Shirts',
-    navLabel: 'T-Shirts',
-    description: 'Crest T-shirts in men\'s, unisex and women\'s fitted cuts.',
+    title: 'Tees & Polos',
+    navLabel: 'Tees & Polos',
+    description: 'Crest T-shirts and heavyweight organic polo shirts.',
     filter: (p) => getCategory(p) === 'tees',
   },
   {
     slug: 'hoodies',
     title: 'Hoodies',
     navLabel: 'Hoodies',
-    description: 'Heavyweight pullover hoodies featuring the SWPA crest.',
+    description: 'Heavyweight pullover and full-zip hoodies featuring the SWPA crest.',
     filter: (p) => getCategory(p) === 'hoodies',
   },
-  // Bottoms (Joggers & Cargo) temporarily paused pending Inkthreadable DTF placement key confirmation
+  {
+    slug: 'bottoms',
+    title: 'Joggers & Cargo',
+    navLabel: 'Joggers & Cargo',
+    description: 'Printed leg joggers, cuffed joggers and stretch cargo trousers featuring the SWPA crest.',
+    filter: (p) => getCategory(p) === 'bottoms',
+  },
   {
     slug: 'accessories',
     title: 'Accessories',
@@ -83,7 +89,7 @@ export const COLLECTIONS: Collection[] = [
 ];
 
 /** Order of links in the main navigation. */
-export const NAV_SLUGS = ['mens', 'womens', 'tees', 'hoodies', 'accessories'];
+export const NAV_SLUGS = ['mens', 'womens', 'tees', 'hoodies', 'bottoms', 'accessories'];
 
 export const ALIASES: Record<string, string> = {
   't-shirts': 'tees',
@@ -91,12 +97,11 @@ export const ALIASES: Record<string, string> = {
   'tee': 'tees',
   'men': 'mens',
   'women': 'womens',
-  'bottoms': 'all',
-  'joggers': 'all',
-  'jogger': 'all',
-  'cargo': 'all',
-  'cargos': 'all',
-  'cargo-trousers': 'all',
+  'joggers': 'bottoms',
+  'jogger': 'bottoms',
+  'cargo': 'bottoms',
+  'cargos': 'bottoms',
+  'cargo-trousers': 'bottoms',
 };
 
 export function getCollection(slug: string): Collection | undefined {
@@ -110,7 +115,7 @@ export function getCollectionProducts(slug: string): Product[] {
 }
 
 export const CATEGORY_LABELS: Record<CategoryKey, string> = {
-  tees: 'T-Shirts',
+  tees: 'Tees & Polos',
   hoodies: 'Hoodies',
   bottoms: 'Joggers & Cargo',
   accessories: 'Accessories',
