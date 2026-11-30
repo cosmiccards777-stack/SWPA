@@ -4693,7 +4693,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000003,
     "title": "SWPA Classic T-Shirt",
     "handle": "swpa-classic-t-shirt",
-    "body_html": "<p>Everyday premium 100% ringspun cotton t-shirt with high-definition Southwest Patriots Alliance crest on the chest.</p><ul><li>100% ringspun combed cotton</li><li>Classic crew neck fit</li><li>Taped neck and shoulders for durability</li><li>Soft-touch feel and breathable finish</li></ul><p><b>Weight:</b> 180 gsm</p>",
+    "body_html": "<p>Premium heavyweight 2-sided ringspun cotton t-shirt featuring the high-definition Southwest Patriots Alliance crest on the chest and an oversized full-dimension crest on the back.</p><ul><li>Double-sided print (Chest crest + oversized back crest)</li><li>100% ringspun combed cotton</li><li>Classic crew neck fit</li><li>Taped neck and shoulders for durability</li><li>Soft-touch feel and breathable finish</li></ul><p><b>Weight:</b> 180 gsm</p>",
     "vendor": "SWPA Merch",
     "product_type": "T-Shirts",
     "tags": [
@@ -4726,6 +4726,14 @@ const ALL_PRODUCTS: Product[] = [
         "width": 1024,
         "height": 1200,
         "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+      },
+      {
+        "id": 86982214582657,
+        "position": 2,
+        "alt": "SWPA Classic T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/classic-t-shirt-back.png"
       }
     ],
     "variants": [
@@ -4736,7 +4744,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-S",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4758,7 +4766,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-M",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4780,7 +4788,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-L",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4802,7 +4810,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-XL",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4824,7 +4832,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-2XL",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4846,7 +4854,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "STTU964-BLK-3XL",
-        "price": "17.99",
+        "price": "21.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4863,13 +4871,13 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666",
-    "startingPrice": "17.99"
+    "startingPrice": "21.99"
   },
   {
     "id": 15980001000004,
     "title": "SWPA Women's Fitted T-Shirt",
     "handle": "swpa-womens-fitted-t-shirt",
-    "body_html": "<p>Tailored women's fitted ringspun cotton t-shirt featuring the Southwest Patriots Alliance crest on the left chest.</p><ul><li>100% semi-combed ringspun cotton</li><li>Fitted silhouette with side seams</li><li>Flattering ribbed collar and cap sleeves</li><li>Ultra soft and lightweight feel</li></ul><p><b>Weight:</b> 150 gsm</p>",
+    "body_html": "<p>Tailored 2-sided women's fitted ringspun cotton t-shirt featuring the Southwest Patriots Alliance crest on the left chest and a large full-dimension crest across the back.</p><ul><li>Double-sided print (Chest crest + oversized back crest)</li><li>100% semi-combed ringspun cotton</li><li>Fitted silhouette with side seams</li><li>Flattering ribbed collar and cap sleeves</li><li>Ultra soft and lightweight feel</li></ul><p><b>Weight:</b> 150 gsm</p>",
     "vendor": "SWPA Merch",
     "product_type": "T-Shirts",
     "tags": [
@@ -4900,6 +4908,14 @@ const ALL_PRODUCTS: Product[] = [
         "width": 1024,
         "height": 1200,
         "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+      },
+      {
+        "id": 86982425182593,
+        "position": 2,
+        "alt": "SWPA Women's Fitted T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-fitted-t-shirt-back.png"
       }
     ],
     "variants": [
@@ -4910,7 +4926,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "GD72-BLK-S",
-        "price": "20.99",
+        "price": "24.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4932,7 +4948,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "GD72-BLK-M",
-        "price": "20.99",
+        "price": "24.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4954,7 +4970,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "GD72-BLK-L",
-        "price": "20.99",
+        "price": "24.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4976,7 +4992,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "GD72-BLK-XL",
-        "price": "20.99",
+        "price": "24.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -4998,7 +5014,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "GD72-BLK-2XL",
-        "price": "20.99",
+        "price": "24.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5015,13 +5031,164 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343",
-    "startingPrice": "20.99"
+    "startingPrice": "24.99"
+  },
+  {
+    "id": 15980001000015,
+    "title": "SWPA Women's Lioness Fitted T-Shirt",
+    "handle": "swpa-womens-lioness-t-shirt",
+    "body_html": "<p>Tailored 2-sided women's fitted ringspun cotton t-shirt featuring the official SW Patriots Women Lioness crest on the chest and an oversized lioness crest printed large across the back.</p><ul><li>Double-sided print (Left chest Lioness crest + oversized back Lioness crest)</li><li>100% semi-combed ringspun cotton</li><li>Fitted silhouette with side seams</li><li>Flattering ribbed collar and cap sleeves</li><li>Ultra soft and lightweight feel</li></ul><p><b>Weight:</b> 150 gsm</p>",
+    "vendor": "SWPA Merch",
+    "product_type": "T-Shirts",
+    "tags": [
+      "T-Shirt",
+      "Tees",
+      "Women's",
+      "SWPA",
+      "Lioness",
+      "Fitted"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 870619950001,
+        "position": 1,
+        "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-lioness-tee-front.png"
+      },
+      {
+        "id": 870619950002,
+        "position": 2,
+        "alt": "SWPA Women's Lioness Fitted T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-lioness-tee-back.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610001501,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "SO11370-BLK-S",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 870619950001,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-lioness-tee-front.png"
+        }
+      },
+      {
+        "id": 610001502,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "SO11370-BLK-M",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 870619950001,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-lioness-tee-front.png"
+        }
+      },
+      {
+        "id": 610001503,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "SO11370-BLK-L",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 870619950001,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-lioness-tee-front.png"
+        }
+      },
+      {
+        "id": 610001504,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "SO11370-BLK-XL",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 870619950001,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-lioness-tee-front.png"
+        }
+      },
+      {
+        "id": 610001505,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "SO11370-BLK-2XL",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 870619950001,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-lioness-tee-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/womens-lioness-tee-front.png",
+    "startingPrice": "24.99"
   },
   {
     "id": 15980001000005,
     "title": "SWPA Classic Polo Shirt",
     "handle": "swpa-classic-polo-shirt",
-    "body_html": "<p>Heavyweight organic pique polo shirt featuring the printed Southwest Patriots Alliance crest on the left chest.</p><ul><li>100% organic combed ringspun cotton pique</li><li>Two-button placket with dyed-to-match buttons</li><li>Flat knit ribbed collar and cuffs</li><li>Side seam vents for unrestricted movement</li></ul><p><b>Weight:</b> 240 gsm</p>",
+    "body_html": "<p>Heavyweight 2-sided organic pique polo shirt featuring the printed Southwest Patriots Alliance crest on the left chest and a large full-dimension crest across the back.</p><ul><li>Double-sided print (Left chest DTF crest + oversized back crest)</li><li>100% organic combed ringspun cotton pique</li><li>Two-button placket with dyed-to-match buttons</li><li>Flat knit ribbed collar and cuffs</li><li>Side seam vents for unrestricted movement</li></ul><p><b>Weight:</b> 240 gsm</p>",
     "vendor": "SWPA Merch",
     "product_type": "Polo Shirts",
     "tags": [
@@ -5053,6 +5220,14 @@ const ALL_PRODUCTS: Product[] = [
         "width": 1024,
         "height": 1200,
         "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+      },
+      {
+        "id": 87060619166081,
+        "position": 2,
+        "alt": "SWPA Classic Polo Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/classic-polo-back.png"
       }
     ],
     "variants": [
@@ -5063,7 +5238,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-S",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5085,7 +5260,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-M",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5107,7 +5282,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-L",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5129,7 +5304,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-XL",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5151,7 +5326,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-2XL",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5173,7 +5348,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "EMB-STPU222-BLK-3XL",
-        "price": "30.99",
+        "price": "34.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5190,7 +5365,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444",
-    "startingPrice": "30.99"
+    "startingPrice": "34.99"
   },
   {
     "id": 15980001000007,

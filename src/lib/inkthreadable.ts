@@ -45,16 +45,23 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Left Chest - DTF', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
   ],
 
-  // Tees & Polos
+  // Tees & Polos (Double-Sided: Chest Crest + Oversized Back Crest)
   'swpa-classic-t-shirt': [
     { title: 'Printing Front', src: `${R2_BASE}/7033-7033-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
   'swpa-womens-fitted-t-shirt': [
     { title: 'Printing Front', src: `${R2_BASE}/7691-7691-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
-  // EMB-STPU222-BLK-* (Prepster Polo 2.0 — confirmed by Inkthreadable: "Printing DTF - Left Chest")
+  'swpa-womens-lioness-t-shirt': [
+    { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
+  ],
+  // EMB-STPU222-BLK-* (Prepster Polo 2.0 — DTF Left Chest + Back)
   'swpa-classic-polo-shirt': [
     { title: 'Printing DTF - Left Chest', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
 
   // Joggers & Cargo (all 4 titles confirmed verbatim by Inkthreadable Support)
