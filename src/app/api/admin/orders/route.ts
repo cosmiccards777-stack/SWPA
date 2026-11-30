@@ -19,7 +19,10 @@ export async function GET(req: Request) {
     );
   }
 
-  const provided = (req.headers.get('x-admin-password') || '').trim();
+  const headerPw = (req.headers.get('x-admin-password') || '').trim();
+  const urlPw = new URL(req.url).searchParams.get('p') || '';
+  const provided = (headerPw || urlPw).trim();
+
   if (!provided || provided !== configuredPassword) {
     return NextResponse.json({ error: 'Invalid admin password.' }, { status: 401 });
   }

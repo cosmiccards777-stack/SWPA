@@ -53,7 +53,7 @@ export default function PrivateAdminDashboard() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/admin/orders', {
+      const res = await fetch(`/api/admin/orders?p=${encodeURIComponent(pw)}`, {
         headers: { 'x-admin-password': pw },
       });
       const text = await res.text();
@@ -61,7 +61,7 @@ export default function PrivateAdminDashboard() {
       try {
         data = JSON.parse(text);
       } catch {
-        throw new Error(`Deployment is still updating (received HTML). Please wait 30 seconds and try again.`);
+        throw new Error(`Deployment in progress (HTTP ${res.status}). Please wait a few seconds and try again.`);
       }
 
       if (!res.ok || !data.success) {
