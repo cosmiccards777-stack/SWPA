@@ -1,5 +1,7 @@
 'use client';
 
+export const dynamic = 'force-dynamic';
+
 import React, { useState, useMemo } from 'react';
 import { Lock, RefreshCw, Download, Copy, Check, PoundSterling, AlertCircle, LogOut } from 'lucide-react';
 

@@ -24,12 +24,7 @@ export const PROMO_CODES: Record<string, PromoDefinition> = {
   WELCOME10: {
     code: 'WELCOME10',
     percentOff: 10,
-    label: '10% Off (VIP Dispatch List)',
-  },
-  SWPA10: {
-    code: 'SWPA10',
-    percentOff: 10,
-    label: '10% Off (SWPA Special)',
+    label: '10% Off (VIP First Order)',
   },
 };
 
