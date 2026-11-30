@@ -5534,6 +5534,96 @@ const ALL_PRODUCTS: Product[] = [
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680",
     "startingPrice": "44.99"
+  },
+  {
+    "id": 15980001000010,
+    "title": "SWPA Classic Crest 11oz Mug",
+    "handle": "swpa-classic-crest-mug",
+    "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the official Southwest Patriots Alliance lion crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": ["Accessories", "Mug", "Homeware", "SWPA"],
+    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "images": [
+      { "id": 87061990001, "position": 1, "alt": "SWPA Classic Crest 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-classic-crest.jpg" }
+    ],
+    "variants": [
+      {
+        "id": 610001001,
+        "title": "11oz",
+        "option1": "11oz",
+        "option2": null,
+        "option3": null,
+        "sku": "MUG-CER-WHI",
+        "price": "12.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": { "id": 87061990001, "position": 1, "alt": "SWPA Classic Crest 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-classic-crest.jpg" }
+      }
+    ],
+    "featuredImage": "/images/products/mug-classic-crest.jpg",
+    "startingPrice": "12.99"
+  },
+  {
+    "id": 15980001000011,
+    "title": "SWPA Women's Lioness 11oz Mug",
+    "handle": "swpa-womens-lioness-mug",
+    "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the official SW Patriots Women Lioness crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": ["Accessories", "Mug", "Women's", "Lioness", "Homeware", "SWPA"],
+    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "images": [
+      { "id": 87061990002, "position": 1, "alt": "SWPA Women's Lioness 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-womens-lioness.jpg" }
+    ],
+    "variants": [
+      {
+        "id": 610001101,
+        "title": "11oz",
+        "option1": "11oz",
+        "option2": null,
+        "option3": null,
+        "sku": "MUG-CER-WHI",
+        "price": "12.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": { "id": 87061990002, "position": 1, "alt": "SWPA Women's Lioness 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-womens-lioness.jpg" }
+      }
+    ],
+    "featuredImage": "/images/products/mug-womens-lioness.jpg",
+    "startingPrice": "12.99"
+  },
+  {
+    "id": 15980001000012,
+    "title": "SWPA \"One Faith, One Nation\" 11oz Mug",
+    "handle": "swpa-one-nation-mug",
+    "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the full Southwest Patriots Alliance — One Faith, One Nation, One People crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": ["Accessories", "Mug", "Homeware", "SWPA"],
+    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "images": [
+      { "id": 87061990003, "position": 1, "alt": "SWPA One Faith One Nation 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-one-nation.jpg" }
+    ],
+    "variants": [
+      {
+        "id": 610001201,
+        "title": "11oz",
+        "option1": "11oz",
+        "option2": null,
+        "option3": null,
+        "sku": "MUG-CER-WHI",
+        "price": "12.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": { "id": 87061990003, "position": 1, "alt": "SWPA One Faith One Nation 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-one-nation.jpg" }
+      }
+    ],
+    "featuredImage": "/images/products/mug-one-nation.jpg",
+    "startingPrice": "12.99"
   }
 ];
 

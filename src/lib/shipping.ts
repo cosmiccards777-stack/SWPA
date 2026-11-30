@@ -54,6 +54,7 @@ export function estimateItemWeightGrams(item: ShippableItem): number {
   if (sku.startsWith('BOTTLE') || handle.includes('keyring')) return 50;
   if (sku.startsWith('BB900') || handle.includes('snood')) return 60;
   if (sku.startsWith('W101') || handle.includes('bag-for-life')) return 180;
+  if (sku.startsWith('MUG') || handle.includes('mug')) return 380;
   if (sku.startsWith('STTU964') || sku.startsWith('GD72') || type.includes('t-shirt') || handle.includes('t-shirt')) return 240;
   if (sku.startsWith('EMB-STPU222') || sku.startsWith('STPU222') || type.includes('polo') || handle.includes('polo')) return 320;
   if (sku.startsWith('NN500') || sku.startsWith('NN600') || sku.startsWith('JH128') || sku.startsWith('STBU185') || type.includes('jogger') || type.includes('cargo')) return 550;

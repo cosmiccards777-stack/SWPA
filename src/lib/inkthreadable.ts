@@ -78,6 +78,15 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   'swpa-bag-for-life-long-handles': [
     { title: 'Printing Front', src: `${R2_BASE}/embroidered-logo-tracksuit-bottoms-back.png` },
   ],
+  'swpa-classic-crest-mug': [
+    { title: 'Printing Mug', src: `${R2_BASE}/mug-classic-crest-200x90mm.png` },
+  ],
+  'swpa-womens-lioness-mug': [
+    { title: 'Printing Mug', src: `${R2_BASE}/mug-womens-lioness-200x90mm.png` },
+  ],
+  'swpa-one-nation-mug': [
+    { title: 'Printing Mug', src: `${R2_BASE}/mug-one-nation-200x90mm.png` },
+  ],
   'swpa-bottle-opener-keyring': {
     front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
   },
@@ -148,6 +157,7 @@ const INKTHREADABLE_SKU_PREFIXES = [
   'STPU222',     // Stanley/Stella Prepster Polo 2.0 fallback prefix
   'STBU185',     // Stanley/Stella Mover 2.0 Cuffed Joggers
   'W101',        // Westford Mill Bag for Life
+  'MUG',         // Inkthreadable 11oz Ceramic Mug (MUG-CER-WHI)
   'BOTTLE',      // Bottle Opener Keyring
   'BB900',       // Beechfield Morf Snood
   'NN500',       // Onna Men's Relentless Stretch Cargo Pants

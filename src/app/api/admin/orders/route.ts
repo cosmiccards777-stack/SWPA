@@ -1,0 +1,116 @@
+import { NextResponse } from 'next/server';
+
+export const runtime = 'edge';
+
+async function sha1Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  const hashBuffer = await crypto.subtle.digest('SHA-1', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export async function GET(req: Request) {
+  const configuredPassword = (process.env.ADMIN_DASHBOARD_PASSWORD || '').trim();
+  if (!configuredPassword) {
+    return NextResponse.json(
+      { error: 'ADMIN_DASHBOARD_PASSWORD is not set in Cloudflare environment variables yet.' },
+      { status: 503 }
+    );
+  }
+
+  const provided = (req.headers.get('x-admin-password') || '').trim();
+  if (!provided || provided !== configuredPassword) {
+    return NextResponse.json({ error: 'Invalid admin password.' }, { status: 401 });
+  }
+
+  const appId = (process.env.INKTHREADABLE_APP_ID || '').trim();
+  const apiKey = (process.env.INKTHREADABLE_API_KEY || '').trim();
+  if (!appId || !apiKey) {
+    return NextResponse.json({ error: 'Inkthreadable API credentials are not configured.' }, { status: 500 });
+  }
+
+  try {
+    // Inkthreadable GET /api/orders.php signature = SHA1(queryParamsWithoutAppIdAndSignature + secretKey)
+    const queryStr = 'limit=250';
+    const signature = await sha1Hex(queryStr + apiKey);
+    const url = `https://www.inkthreadable.co.uk/api/orders.php?AppId=${encodeURIComponent(appId)}&Signature=${signature}&${queryStr}`;
+
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+
+    const text = await res.text();
+    let data: any;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      return NextResponse.json({ error: `Unexpected Inkthreadable response (HTTP ${res.status})` }, { status: 502 });
+    }
+
+    if (!res.ok || data?.error) {
+      return NextResponse.json(
+        { error: data?.error || `Inkthreadable returned HTTP ${res.status}` },
+        { status: 502 }
+      );
+    }
+
+    const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
+
+    const orders = rawOrders
+      .filter((o) => String(o?.deleted).toLowerCase() !== 'true')
+      .map((o) => {
+        const items = Array.isArray(o?.items) ? o.items : [];
+        const retailSubtotal = items.reduce((sum: number, it: any) => {
+          const rp = parseFloat(it?.retailPrice || '0') || 0;
+          const qty = parseInt(it?.quantity || '1', 10) || 1;
+          return sum + rp * qty;
+        }, 0);
+        const inkTotal = parseFloat(o?.summary?.total || '0') || 0;
+        const inkShipping = parseFloat(o?.summary?.shippingPrice || '0') || 0;
+        const paidAt = o?.payment?.paid_at || null;
+        const status = String(o?.status || 'unknown');
+        const buyer = [o?.shipping_address?.firstName, o?.shipping_address?.lastName].filter(Boolean).join(' ') || 'Customer';
+        const country = o?.shipping_address?.country || 'United Kingdom';
+
+        // Estimate customer-paid shipping (UK under £50 = £4.99; £50+ = £0; US = match Inkthreadable shipping rounded up)
+        const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
+        const estCustomerShipping = isUK
+          ? retailSubtotal >= 50
+            ? 0
+            : 4.99
+          : inkShipping;
+
+        const estGrossPaid = Number((retailSubtotal + estCustomerShipping).toFixed(2));
+        const estPayPalFee = estGrossPaid > 0 ? Number((estGrossPaid * 0.029 + 0.3).toFixed(2)) : 0;
+        const estNetProfit = Number((estGrossPaid - inkTotal - estPayPalFee).toFixed(2));
+
+        return {
+          id: String(o?.id || ''),
+          externalId: String(o?.external_id || ''),
+          createdAt: String(o?.created_at || ''),
+          status,
+          isPaid: Boolean(paidAt) || ['paid', 'stock allocation', 'printing', 'quality control', 'dispatched', 'shipped', 'completed'].includes(status.toLowerCase()),
+          buyer,
+          country,
+          itemCount: items.reduce((s: number, it: any) => s + (parseInt(it?.quantity || '1', 10) || 1), 0),
+          retailSubtotal: Number(retailSubtotal.toFixed(2)),
+          estCustomerShipping: Number(estCustomerShipping.toFixed(2)),
+          estGrossPaid,
+          inkTotal: Number(inkTotal.toFixed(2)),
+          estPayPalFee,
+          estNetProfit,
+        };
+      });
+
+    return NextResponse.json({
+      success: true,
+      count: orders.length,
+      orders,
+    });
+  } catch (err: any) {
+    console.error('[Admin Orders API Error]', err);
+    return NextResponse.json({ error: err.message || 'Failed to fetch orders' }, { status: 500 });
+  }
+}
