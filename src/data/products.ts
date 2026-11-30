@@ -6642,6 +6642,1855 @@ const ALL_PRODUCTS: Product[] = [
     ],
     "featuredImage": "/images/products/mug-one-nation.jpg",
     "startingPrice": "9.99"
+  },
+  {
+    "id": 15980001000021,
+    "title": "SWPA Classic Crest Trucker Cap",
+    "handle": "swpa-classic-trucker-cap",
+    "body_html": "<p>High-profile foam front trucker cap featuring the crisp DTF-printed Southwest Patriots Alliance Classic Crest.</p><ul><li>High-profile polyester foam front with curved peak</li><li>Breathable 100% recycled polyester mesh back</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": [
+      "Cap",
+      "Accessories",
+      "Men's",
+      "Unisex",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Black",
+          "Ecru"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002101,
+        "product_id": 15980001000021,
+        "position": 1,
+        "alt": "SWPA Classic Crest Trucker Cap Black",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/cap-classic-black.png"
+      },
+      {
+        "id": 8720002102,
+        "product_id": 15980001000021,
+        "position": 2,
+        "alt": "SWPA Classic Crest Trucker Cap Ecru",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/cap-classic-ecru.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002101,
+        "product_id": 15980001000021,
+        "title": "Black",
+        "option1": "Black",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1161-BLK",
+        "price": "22.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002101,
+          "product_id": 15980001000021,
+          "position": 1,
+          "alt": "SWPA Classic Crest Trucker Cap Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/cap-classic-black.png"
+        }
+      },
+      {
+        "id": 610002102,
+        "product_id": 15980001000021,
+        "title": "Ecru",
+        "option1": "Ecru",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1161-ECR",
+        "price": "22.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002102,
+          "product_id": 15980001000021,
+          "position": 2,
+          "alt": "SWPA Classic Crest Trucker Cap Ecru",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/cap-classic-ecru.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/cap-classic-black.png",
+    "startingPrice": "22.99"
+  },
+  {
+    "id": 15980001000022,
+    "title": "SWPA Women's Lioness Trucker Cap",
+    "handle": "swpa-womens-lioness-trucker-cap",
+    "body_html": "<p>High-profile foam front trucker cap featuring the crisp DTF-printed SW Patriots Women Lioness Crest.</p><ul><li>High-profile polyester foam front with curved peak</li><li>Breathable 100% recycled polyester mesh back</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": [
+      "Cap",
+      "Accessories",
+      "Women's",
+      "Lioness",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Black",
+          "Ecru"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002201,
+        "product_id": 15980001000022,
+        "position": 1,
+        "alt": "SWPA Women's Lioness Trucker Cap Black",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/cap-lioness-black.png"
+      },
+      {
+        "id": 8720002202,
+        "product_id": 15980001000022,
+        "position": 2,
+        "alt": "SWPA Women's Lioness Trucker Cap Ecru",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/cap-lioness-ecru.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002201,
+        "product_id": 15980001000022,
+        "title": "Black",
+        "option1": "Black",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1161-BLK",
+        "price": "22.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002201,
+          "product_id": 15980001000022,
+          "position": 1,
+          "alt": "SWPA Women's Lioness Trucker Cap Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/cap-lioness-black.png"
+        }
+      },
+      {
+        "id": 610002202,
+        "product_id": 15980001000022,
+        "title": "Ecru",
+        "option1": "Ecru",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1161-ECR",
+        "price": "22.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002202,
+          "product_id": 15980001000022,
+          "position": 2,
+          "alt": "SWPA Women's Lioness Trucker Cap Ecru",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/cap-lioness-ecru.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/cap-lioness-black.png",
+    "startingPrice": "22.99"
+  },
+  {
+    "id": 15980001000023,
+    "title": "SWPA 14oz Stainless Steel Travel Mug",
+    "handle": "swpa-stainless-travel-mug",
+    "body_html": "<p>Insulated 14oz matte-white stainless steel travel mug featuring the full-colour Southwest Patriots Alliance crest printed on both sides.</p><ul><li>14oz durable stainless steel construction</li><li>Matte white finish with ergonomic black handle &amp; secure sip lid</li><li>Tapered base fits standard car cup holders</li><li>Hand wash recommended (not microwave safe)</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Accessories",
+    "tags": [
+      "Mug",
+      "Travel Mug",
+      "Accessories",
+      "SWPA",
+      "Gift"
+    ],
+    "options": [
+      {
+        "name": "Style",
+        "position": 1,
+        "values": [
+          "14oz Matte White"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002301,
+        "product_id": 15980001000023,
+        "position": 1,
+        "alt": "SWPA 14oz Stainless Steel Travel Mug",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/travel-mug-classic-crest.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002301,
+        "product_id": 15980001000023,
+        "title": "14oz Matte White",
+        "option1": "14oz Matte White",
+        "option2": null,
+        "option3": null,
+        "sku": "TRA-STL-WHI",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002301,
+          "product_id": 15980001000023,
+          "position": 1,
+          "alt": "SWPA 14oz Stainless Steel Travel Mug",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/travel-mug-classic-crest.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/travel-mug-classic-crest.png",
+    "startingPrice": "24.99"
+  },
+  {
+    "id": 15980001000024,
+    "title": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie",
+    "handle": "swpa-heavyweight-440gsm-hoodie",
+    "body_html": "<p><strong>Our thickest, heaviest winter hoodie — built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SWPA Classic Crest on the chest and an oversized full-dimension crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Chest crest + oversized back crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Heavyweight",
+      "440gsm",
+      "Men's",
+      "Unisex",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002401,
+        "product_id": 15980001000024,
+        "position": 1,
+        "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/heavy-440gsm-hoodie-front.png"
+      },
+      {
+        "id": 8720002402,
+        "product_id": 15980001000024,
+        "position": 2,
+        "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/heavy-440gsm-hoodie-back.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002401,
+        "product_id": 15980001000024,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-S",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002401,
+          "product_id": 15980001000024,
+          "position": 1,
+          "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610002402,
+        "product_id": 15980001000024,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-M",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002401,
+          "product_id": 15980001000024,
+          "position": 1,
+          "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610002403,
+        "product_id": 15980001000024,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-L",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002401,
+          "product_id": 15980001000024,
+          "position": 1,
+          "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610002404,
+        "product_id": 15980001000024,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-XL",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002401,
+          "product_id": 15980001000024,
+          "position": 1,
+          "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610002405,
+        "product_id": 15980001000024,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-2XL",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002401,
+          "product_id": 15980001000024,
+          "position": 1,
+          "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/heavy-440gsm-hoodie-front.png",
+    "startingPrice": "62.99"
+  },
+  {
+    "id": 15980001000025,
+    "title": "SWPA Kids Classic Crest Hoodie",
+    "handle": "swpa-kids-classic-hoodie",
+    "body_html": "<p>Warm 280gsm kids pullover hoodie featuring the official SWPA Classic Crest on the chest and large across the back — matching the adult range.</p><ul><li>Double-sided print (Front chest crest + large back crest)</li><li>80% Ringspun Cotton / 20% Polyester soft cotton-faced fabric (280gsm)</li><li>No drawcords (complies with UK/EU child safety regulations)</li><li>Double fabric hood, front kangaroo pouch pocket, ribbed cuffs &amp; hem</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Kids",
+      "SWPA",
+      "Classic"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Deep Black",
+          "Candyfloss Pink",
+          "Digital Lavender"
+        ]
+      },
+      {
+        "name": "Size",
+        "position": 2,
+        "values": [
+          "Age 3–4",
+          "Age 5–6",
+          "Age 7–8",
+          "Age 9–11",
+          "Age 12–13"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002501,
+        "product_id": 15980001000025,
+        "position": 1,
+        "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-hoodie-black-front.png"
+      },
+      {
+        "id": 8720002502,
+        "product_id": 15980001000025,
+        "position": 2,
+        "alt": "SWPA Kids Classic Crest Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-hoodie-black-back.png"
+      },
+      {
+        "id": 8720002503,
+        "product_id": 15980001000025,
+        "position": 3,
+        "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-hoodie-pink-front.png"
+      },
+      {
+        "id": 8720002504,
+        "product_id": 15980001000025,
+        "position": 4,
+        "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-hoodie-lavender-front.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002501,
+        "product_id": 15980001000025,
+        "title": "Deep Black / Age 3–4",
+        "option1": "Deep Black",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH001B-DBL-3-4",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002501,
+          "product_id": 15980001000025,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-black-front.png"
+        }
+      },
+      {
+        "id": 610002502,
+        "product_id": 15980001000025,
+        "title": "Deep Black / Age 5–6",
+        "option1": "Deep Black",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH001B-DBL-5-6",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002501,
+          "product_id": 15980001000025,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-black-front.png"
+        }
+      },
+      {
+        "id": 610002503,
+        "product_id": 15980001000025,
+        "title": "Deep Black / Age 7–8",
+        "option1": "Deep Black",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH001B-DBL-7-8",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002501,
+          "product_id": 15980001000025,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-black-front.png"
+        }
+      },
+      {
+        "id": 610002504,
+        "product_id": 15980001000025,
+        "title": "Deep Black / Age 9–11",
+        "option1": "Deep Black",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH001B-DBL-9-11",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002501,
+          "product_id": 15980001000025,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-black-front.png"
+        }
+      },
+      {
+        "id": 610002505,
+        "product_id": 15980001000025,
+        "title": "Deep Black / Age 12–13",
+        "option1": "Deep Black",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH001B-DBL-12-13",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002501,
+          "product_id": 15980001000025,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-black-front.png"
+        }
+      },
+      {
+        "id": 610002506,
+        "product_id": 15980001000025,
+        "title": "Candyfloss Pink / Age 3–4",
+        "option1": "Candyfloss Pink",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH001B-CFP-3-4",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002503,
+          "product_id": 15980001000025,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-pink-front.png"
+        }
+      },
+      {
+        "id": 610002507,
+        "product_id": 15980001000025,
+        "title": "Candyfloss Pink / Age 5–6",
+        "option1": "Candyfloss Pink",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH001B-CFP-5-6",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002503,
+          "product_id": 15980001000025,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-pink-front.png"
+        }
+      },
+      {
+        "id": 610002508,
+        "product_id": 15980001000025,
+        "title": "Candyfloss Pink / Age 7–8",
+        "option1": "Candyfloss Pink",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH001B-CFP-7-8",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002503,
+          "product_id": 15980001000025,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-pink-front.png"
+        }
+      },
+      {
+        "id": 610002509,
+        "product_id": 15980001000025,
+        "title": "Candyfloss Pink / Age 9–11",
+        "option1": "Candyfloss Pink",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH001B-CFP-9-11",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002503,
+          "product_id": 15980001000025,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-pink-front.png"
+        }
+      },
+      {
+        "id": 610002510,
+        "product_id": 15980001000025,
+        "title": "Candyfloss Pink / Age 12–13",
+        "option1": "Candyfloss Pink",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH001B-CFP-12-13",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002503,
+          "product_id": 15980001000025,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-pink-front.png"
+        }
+      },
+      {
+        "id": 610002511,
+        "product_id": 15980001000025,
+        "title": "Digital Lavender / Age 3–4",
+        "option1": "Digital Lavender",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH001B-DTL-3-4",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002504,
+          "product_id": 15980001000025,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002512,
+        "product_id": 15980001000025,
+        "title": "Digital Lavender / Age 5–6",
+        "option1": "Digital Lavender",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH001B-DTL-5-6",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002504,
+          "product_id": 15980001000025,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002513,
+        "product_id": 15980001000025,
+        "title": "Digital Lavender / Age 7–8",
+        "option1": "Digital Lavender",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH001B-DTL-7-8",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002504,
+          "product_id": 15980001000025,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002514,
+        "product_id": 15980001000025,
+        "title": "Digital Lavender / Age 9–11",
+        "option1": "Digital Lavender",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH001B-DTL-9-11",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002504,
+          "product_id": 15980001000025,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002515,
+        "product_id": 15980001000025,
+        "title": "Digital Lavender / Age 12–13",
+        "option1": "Digital Lavender",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH001B-DTL-12-13",
+        "price": "31.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002504,
+          "product_id": 15980001000025,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-hoodie-lavender-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/kids-hoodie-black-front.png",
+    "startingPrice": "31.99"
+  },
+  {
+    "id": 15980001000026,
+    "title": "SWPA Kids Classic Crest Sweatshirt",
+    "handle": "swpa-kids-classic-sweatshirt",
+    "body_html": "<p>Cosy 280gsm kids crewneck sweatshirt featuring the official SWPA Classic Crest on the chest and large across the back.</p><ul><li>Double-sided print (Front chest crest + large back crest)</li><li>80% Ringspun Cotton / 20% Polyester soft cotton-faced fabric (280gsm)</li><li>Classic drop-shoulder crewneck fit with ribbed collar, cuffs &amp; hem</li><li>WRAP-certified production</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Sweatshirt",
+      "Hoodie",
+      "Kids",
+      "SWPA",
+      "Classic"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Deep Black",
+          "Baby Pink",
+          "Digital Lavender"
+        ]
+      },
+      {
+        "name": "Size",
+        "position": 2,
+        "values": [
+          "Age 3–4",
+          "Age 5–6",
+          "Age 7–8",
+          "Age 9–11",
+          "Age 12–13"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002601,
+        "product_id": 15980001000026,
+        "position": 1,
+        "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-sweat-black-front.png"
+      },
+      {
+        "id": 8720002602,
+        "product_id": 15980001000026,
+        "position": 2,
+        "alt": "SWPA Kids Classic Crest Sweatshirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-sweat-black-back.png"
+      },
+      {
+        "id": 8720002603,
+        "product_id": 15980001000026,
+        "position": 3,
+        "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-sweat-pink-front.png"
+      },
+      {
+        "id": 8720002604,
+        "product_id": 15980001000026,
+        "position": 4,
+        "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-sweat-lavender-front.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002601,
+        "product_id": 15980001000026,
+        "title": "Deep Black / Age 3–4",
+        "option1": "Deep Black",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH030B-DBL-3-4",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002601,
+          "product_id": 15980001000026,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-black-front.png"
+        }
+      },
+      {
+        "id": 610002602,
+        "product_id": 15980001000026,
+        "title": "Deep Black / Age 5–6",
+        "option1": "Deep Black",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH030B-DBL-5-6",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002601,
+          "product_id": 15980001000026,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-black-front.png"
+        }
+      },
+      {
+        "id": 610002603,
+        "product_id": 15980001000026,
+        "title": "Deep Black / Age 7–8",
+        "option1": "Deep Black",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH030B-DBL-7-8",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002601,
+          "product_id": 15980001000026,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-black-front.png"
+        }
+      },
+      {
+        "id": 610002604,
+        "product_id": 15980001000026,
+        "title": "Deep Black / Age 9–11",
+        "option1": "Deep Black",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH030B-DBL-9-11",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002601,
+          "product_id": 15980001000026,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-black-front.png"
+        }
+      },
+      {
+        "id": 610002605,
+        "product_id": 15980001000026,
+        "title": "Deep Black / Age 12–13",
+        "option1": "Deep Black",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH030B-DBL-12-13",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002601,
+          "product_id": 15980001000026,
+          "position": 1,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-black-front.png"
+        }
+      },
+      {
+        "id": 610002606,
+        "product_id": 15980001000026,
+        "title": "Baby Pink / Age 3–4",
+        "option1": "Baby Pink",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH030B-BPI-3-4",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002603,
+          "product_id": 15980001000026,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-pink-front.png"
+        }
+      },
+      {
+        "id": 610002607,
+        "product_id": 15980001000026,
+        "title": "Baby Pink / Age 5–6",
+        "option1": "Baby Pink",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH030B-BPI-5-6",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002603,
+          "product_id": 15980001000026,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-pink-front.png"
+        }
+      },
+      {
+        "id": 610002608,
+        "product_id": 15980001000026,
+        "title": "Baby Pink / Age 7–8",
+        "option1": "Baby Pink",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH030B-BPI-7-8",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002603,
+          "product_id": 15980001000026,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-pink-front.png"
+        }
+      },
+      {
+        "id": 610002609,
+        "product_id": 15980001000026,
+        "title": "Baby Pink / Age 9–11",
+        "option1": "Baby Pink",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH030B-BPI-9-11",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002603,
+          "product_id": 15980001000026,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-pink-front.png"
+        }
+      },
+      {
+        "id": 610002610,
+        "product_id": 15980001000026,
+        "title": "Baby Pink / Age 12–13",
+        "option1": "Baby Pink",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH030B-BPI-12-13",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002603,
+          "product_id": 15980001000026,
+          "position": 3,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-pink-front.png"
+        }
+      },
+      {
+        "id": 610002611,
+        "product_id": 15980001000026,
+        "title": "Digital Lavender / Age 3–4",
+        "option1": "Digital Lavender",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "JH030B-DTL-3-4",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002604,
+          "product_id": 15980001000026,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002612,
+        "product_id": 15980001000026,
+        "title": "Digital Lavender / Age 5–6",
+        "option1": "Digital Lavender",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "JH030B-DTL-5-6",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002604,
+          "product_id": 15980001000026,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002613,
+        "product_id": 15980001000026,
+        "title": "Digital Lavender / Age 7–8",
+        "option1": "Digital Lavender",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "JH030B-DTL-7-8",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002604,
+          "product_id": 15980001000026,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002614,
+        "product_id": 15980001000026,
+        "title": "Digital Lavender / Age 9–11",
+        "option1": "Digital Lavender",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "JH030B-DTL-9-11",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002604,
+          "product_id": 15980001000026,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-lavender-front.png"
+        }
+      },
+      {
+        "id": 610002615,
+        "product_id": 15980001000026,
+        "title": "Digital Lavender / Age 12–13",
+        "option1": "Digital Lavender",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "JH030B-DTL-12-13",
+        "price": "27.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002604,
+          "product_id": 15980001000026,
+          "position": 4,
+          "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-sweat-lavender-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/kids-sweat-black-front.png",
+    "startingPrice": "27.99"
+  },
+  {
+    "id": 15980001000027,
+    "title": "SWPA Kids Classic T-Shirt",
+    "handle": "swpa-kids-classic-t-shirt",
+    "body_html": "<p>Midweight 180gsm 100% cotton kids t-shirt featuring the official SWPA Classic Crest on the chest and large across the back.</p><ul><li>Double-sided print (Front chest crest + large back crest)</li><li>100% Cotton midweight 180gsm relaxed fit</li><li>Ribbed crew neck with taped back neck &amp; side seams</li><li>Matching style to the adult SWPA Classic T-Shirt</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "T-Shirts",
+    "tags": [
+      "T-Shirt",
+      "Tees",
+      "Kids",
+      "SWPA",
+      "Classic"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Solid Charcoal",
+          "Arctic White"
+        ]
+      },
+      {
+        "name": "Size",
+        "position": 2,
+        "values": [
+          "Age 3–4",
+          "Age 5–6",
+          "Age 7–8",
+          "Age 9–11",
+          "Age 12–13"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002701,
+        "product_id": 15980001000027,
+        "position": 1,
+        "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-tee-charcoal-front.png"
+      },
+      {
+        "id": 8720002702,
+        "product_id": 15980001000027,
+        "position": 2,
+        "alt": "SWPA Kids Classic T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-tee-charcoal-back.png"
+      },
+      {
+        "id": 8720002703,
+        "product_id": 15980001000027,
+        "position": 3,
+        "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/kids-tee-white-front.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002701,
+        "product_id": 15980001000027,
+        "title": "Solid Charcoal / Age 3–4",
+        "option1": "Solid Charcoal",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "AT002J-SOC-3-4",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002701,
+          "product_id": 15980001000027,
+          "position": 1,
+          "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-charcoal-front.png"
+        }
+      },
+      {
+        "id": 610002702,
+        "product_id": 15980001000027,
+        "title": "Solid Charcoal / Age 5–6",
+        "option1": "Solid Charcoal",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "AT002J-SOC-5-6",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002701,
+          "product_id": 15980001000027,
+          "position": 1,
+          "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-charcoal-front.png"
+        }
+      },
+      {
+        "id": 610002703,
+        "product_id": 15980001000027,
+        "title": "Solid Charcoal / Age 7–8",
+        "option1": "Solid Charcoal",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "AT002J-SOC-7-8",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002701,
+          "product_id": 15980001000027,
+          "position": 1,
+          "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-charcoal-front.png"
+        }
+      },
+      {
+        "id": 610002704,
+        "product_id": 15980001000027,
+        "title": "Solid Charcoal / Age 9–11",
+        "option1": "Solid Charcoal",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "AT002J-SOC-9-11",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002701,
+          "product_id": 15980001000027,
+          "position": 1,
+          "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-charcoal-front.png"
+        }
+      },
+      {
+        "id": 610002705,
+        "product_id": 15980001000027,
+        "title": "Solid Charcoal / Age 12–13",
+        "option1": "Solid Charcoal",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "AT002J-SOC-12-13",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002701,
+          "product_id": 15980001000027,
+          "position": 1,
+          "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-charcoal-front.png"
+        }
+      },
+      {
+        "id": 610002706,
+        "product_id": 15980001000027,
+        "title": "Arctic White / Age 3–4",
+        "option1": "Arctic White",
+        "option2": "Age 3–4",
+        "option3": null,
+        "sku": "AT002J-ACW-3-4",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002703,
+          "product_id": 15980001000027,
+          "position": 3,
+          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-white-front.png"
+        }
+      },
+      {
+        "id": 610002707,
+        "product_id": 15980001000027,
+        "title": "Arctic White / Age 5–6",
+        "option1": "Arctic White",
+        "option2": "Age 5–6",
+        "option3": null,
+        "sku": "AT002J-ACW-5-6",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002703,
+          "product_id": 15980001000027,
+          "position": 3,
+          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-white-front.png"
+        }
+      },
+      {
+        "id": 610002708,
+        "product_id": 15980001000027,
+        "title": "Arctic White / Age 7–8",
+        "option1": "Arctic White",
+        "option2": "Age 7–8",
+        "option3": null,
+        "sku": "AT002J-ACW-7-8",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002703,
+          "product_id": 15980001000027,
+          "position": 3,
+          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-white-front.png"
+        }
+      },
+      {
+        "id": 610002709,
+        "product_id": 15980001000027,
+        "title": "Arctic White / Age 9–11",
+        "option1": "Arctic White",
+        "option2": "Age 9–11",
+        "option3": null,
+        "sku": "AT002J-ACW-9-11",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002703,
+          "product_id": 15980001000027,
+          "position": 3,
+          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-white-front.png"
+        }
+      },
+      {
+        "id": 610002710,
+        "product_id": 15980001000027,
+        "title": "Arctic White / Age 12–13",
+        "option1": "Arctic White",
+        "option2": "Age 12–13",
+        "option3": null,
+        "sku": "AT002J-ACW-12-13",
+        "price": "18.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002703,
+          "product_id": 15980001000027,
+          "position": 3,
+          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/kids-tee-white-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/kids-tee-charcoal-front.png",
+    "startingPrice": "18.99"
+  },
+  {
+    "id": 15980001000028,
+    "title": "SWPA Organic Baby Bodysuit",
+    "handle": "swpa-baby-bodysuit",
+    "body_html": "<p>Ultra-soft 100% organic ringspun combed cotton babygrow featuring the official Southwest Patriots Alliance crest printed on the front.</p><ul><li>Front DTF print (gentle, crisp, baby-safe finish — no back print)</li><li>100% Organic Ringspun Combed Cotton (210gsm)</li><li>Easy snap placket at the shoulder &amp; snap closure at the bottom</li><li>1×1 rib binding at neck collar and leg openings</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "T-Shirts",
+    "tags": [
+      "Baby",
+      "Kids",
+      "Bodysuit",
+      "SWPA",
+      "Organic"
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Black",
+          "Blue Soul",
+          "Cotton Pink"
+        ]
+      },
+      {
+        "name": "Size",
+        "position": 2,
+        "values": [
+          "0–3 Months",
+          "3–6 Months",
+          "6–12 Months",
+          "12–18 Months"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002801,
+        "product_id": 15980001000028,
+        "position": 1,
+        "alt": "SWPA Baby Bodysuit Black",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/baby-bodysuit-black.png"
+      },
+      {
+        "id": 8720002802,
+        "product_id": 15980001000028,
+        "position": 2,
+        "alt": "SWPA Baby Bodysuit Blue Soul",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/baby-bodysuit-blue.png"
+      },
+      {
+        "id": 8720002803,
+        "product_id": 15980001000028,
+        "position": 3,
+        "alt": "SWPA Baby Bodysuit Cotton Pink",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/baby-bodysuit-pink.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002801,
+        "product_id": 15980001000028,
+        "title": "Black / 0–3 Months",
+        "option1": "Black",
+        "option2": "0–3 Months",
+        "option3": null,
+        "sku": "STUB103-BLK-0-3",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002801,
+          "product_id": 15980001000028,
+          "position": 1,
+          "alt": "SWPA Baby Bodysuit Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-black.png"
+        }
+      },
+      {
+        "id": 610002802,
+        "product_id": 15980001000028,
+        "title": "Black / 3–6 Months",
+        "option1": "Black",
+        "option2": "3–6 Months",
+        "option3": null,
+        "sku": "STUB103-BLK-3-6",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002801,
+          "product_id": 15980001000028,
+          "position": 1,
+          "alt": "SWPA Baby Bodysuit Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-black.png"
+        }
+      },
+      {
+        "id": 610002803,
+        "product_id": 15980001000028,
+        "title": "Black / 6–12 Months",
+        "option1": "Black",
+        "option2": "6–12 Months",
+        "option3": null,
+        "sku": "STUB103-BLK-6-12",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002801,
+          "product_id": 15980001000028,
+          "position": 1,
+          "alt": "SWPA Baby Bodysuit Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-black.png"
+        }
+      },
+      {
+        "id": 610002804,
+        "product_id": 15980001000028,
+        "title": "Black / 12–18 Months",
+        "option1": "Black",
+        "option2": "12–18 Months",
+        "option3": null,
+        "sku": "STUB103-BLK-12-18",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002801,
+          "product_id": 15980001000028,
+          "position": 1,
+          "alt": "SWPA Baby Bodysuit Black",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-black.png"
+        }
+      },
+      {
+        "id": 610002805,
+        "product_id": 15980001000028,
+        "title": "Blue Soul / 0–3 Months",
+        "option1": "Blue Soul",
+        "option2": "0–3 Months",
+        "option3": null,
+        "sku": "STUB103-BLS-0-3",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002802,
+          "product_id": 15980001000028,
+          "position": 2,
+          "alt": "SWPA Baby Bodysuit Blue Soul",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-blue.png"
+        }
+      },
+      {
+        "id": 610002806,
+        "product_id": 15980001000028,
+        "title": "Blue Soul / 3–6 Months",
+        "option1": "Blue Soul",
+        "option2": "3–6 Months",
+        "option3": null,
+        "sku": "STUB103-BLS-3-6",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002802,
+          "product_id": 15980001000028,
+          "position": 2,
+          "alt": "SWPA Baby Bodysuit Blue Soul",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-blue.png"
+        }
+      },
+      {
+        "id": 610002807,
+        "product_id": 15980001000028,
+        "title": "Blue Soul / 6–12 Months",
+        "option1": "Blue Soul",
+        "option2": "6–12 Months",
+        "option3": null,
+        "sku": "STUB103-BLS-6-12",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002802,
+          "product_id": 15980001000028,
+          "position": 2,
+          "alt": "SWPA Baby Bodysuit Blue Soul",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-blue.png"
+        }
+      },
+      {
+        "id": 610002808,
+        "product_id": 15980001000028,
+        "title": "Blue Soul / 12–18 Months",
+        "option1": "Blue Soul",
+        "option2": "12–18 Months",
+        "option3": null,
+        "sku": "STUB103-BLS-12-18",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002802,
+          "product_id": 15980001000028,
+          "position": 2,
+          "alt": "SWPA Baby Bodysuit Blue Soul",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-blue.png"
+        }
+      },
+      {
+        "id": 610002809,
+        "product_id": 15980001000028,
+        "title": "Cotton Pink / 0–3 Months",
+        "option1": "Cotton Pink",
+        "option2": "0–3 Months",
+        "option3": null,
+        "sku": "STUB103-CPK-0-3",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002803,
+          "product_id": 15980001000028,
+          "position": 3,
+          "alt": "SWPA Baby Bodysuit Cotton Pink",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-pink.png"
+        }
+      },
+      {
+        "id": 610002810,
+        "product_id": 15980001000028,
+        "title": "Cotton Pink / 3–6 Months",
+        "option1": "Cotton Pink",
+        "option2": "3–6 Months",
+        "option3": null,
+        "sku": "STUB103-CPK-3-6",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002803,
+          "product_id": 15980001000028,
+          "position": 3,
+          "alt": "SWPA Baby Bodysuit Cotton Pink",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-pink.png"
+        }
+      },
+      {
+        "id": 610002811,
+        "product_id": 15980001000028,
+        "title": "Cotton Pink / 6–12 Months",
+        "option1": "Cotton Pink",
+        "option2": "6–12 Months",
+        "option3": null,
+        "sku": "STUB103-CPK-6-12",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002803,
+          "product_id": 15980001000028,
+          "position": 3,
+          "alt": "SWPA Baby Bodysuit Cotton Pink",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-pink.png"
+        }
+      },
+      {
+        "id": 610002812,
+        "product_id": 15980001000028,
+        "title": "Cotton Pink / 12–18 Months",
+        "option1": "Cotton Pink",
+        "option2": "12–18 Months",
+        "option3": null,
+        "sku": "STUB103-CPK-12-18",
+        "price": "17.99",
+        "requires_shipping": true,
+        "taxable": false,
+        "available": true,
+        "featured_image": {
+          "id": 8720002803,
+          "product_id": 15980001000028,
+          "position": 3,
+          "alt": "SWPA Baby Bodysuit Cotton Pink",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/baby-bodysuit-pink.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/baby-bodysuit-black.png",
+    "startingPrice": "17.99"
   }
 ];
 

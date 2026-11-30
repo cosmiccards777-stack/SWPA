@@ -44,6 +44,25 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
+  'swpa-heavyweight-440gsm-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
+  ],
+  'swpa-kids-classic-hoodie': [
+    { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
+    { title: 'Printing Back DTG', src: `${R2_BASE}/7033-7033-back.png` },
+  ],
+  'swpa-kids-classic-sweatshirt': [
+    { title: 'Printing Front - DTG', src: `${R2_BASE}/7033-7033-front.png` },
+    { title: 'Printing Back - DTG', src: `${R2_BASE}/7033-7033-back.png` },
+  ],
+  'swpa-kids-classic-t-shirt': [
+    { title: 'Printing Front - DTG', src: `${R2_BASE}/7033-7033-front.png` },
+    { title: 'Printing Back - DTG', src: `${R2_BASE}/7033-7033-back.png` },
+  ],
+  'swpa-baby-bodysuit': [
+    { title: 'Printing Front - DTF', src: `${R2_BASE}/7033-7033-front.png` },
+  ],
   // STSU207-BLK-* (Connector 2.0 Zip-Up Hoodie — confirmed by Inkthreadable: "Printing Left Chest - DTF", no back print)
   'swpa-printed-zip-up-hoodie': [
     { title: 'Printing Left Chest - DTF', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
@@ -98,6 +117,15 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   ],
   'swpa-one-nation-mug': [
     { title: 'Printing Mug', src: `${R2_BASE}/mug-one-nation-200x90mm.png` },
+  ],
+  'swpa-stainless-travel-mug': [
+    { title: 'Printing Front', src: `${R2_BASE}/travel-mug-classic-crest-220x80mm.png` },
+  ],
+  'swpa-classic-trucker-cap': [
+    { title: 'Printing Front', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+  ],
+  'swpa-womens-lioness-trucker-cap': [
+    { title: 'Printing Front', src: `${R2_BASE}/womens-cargo-crest-100x100mm.png` },
   ],
   'swpa-bottle-opener-keyring': {
     front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
@@ -160,8 +188,14 @@ export interface SubmitOrderParams {
 
 // Known Inkthreadable blank garment / accessory SKU prefixes
 const INKTHREADABLE_SKU_PREFIXES = [
-  'JH001',       // AWDis College Hoodie
+  'JH001',       // AWDis College Hoodie & Kids Hoodie (JH001B)
+  'JH030',       // AWDis Kids Sweatshirt (JH030B)
+  'JH120',       // AWDis 440gsm Heavyweight Hoodie
   'JH128',       // AWDis Heavyweight Joggers
+  'AS-1161',     // AS Colour Frame Foam Trucker Cap (DTF)
+  'AT002J',      // AWDis Kids 180 T-Shirt (Zero VAT)
+  'STUB103',     // Stanley/Stella Organic Baby Bodysuit (Zero VAT, Front DTF only)
+  'TRA-STL',     // 14oz Stainless Steel Travel Mug (Dye Sublimation)
   'STSU207',     // Stanley/Stella Connector 2.0 Zip-Up Hoodie
   'STTU964',     // Stanley/Stella Breezer Classic T-Shirt
   'GD72',        // Gildan SoftStyle Ladies Fitted T-Shirt

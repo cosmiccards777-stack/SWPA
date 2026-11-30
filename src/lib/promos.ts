@@ -72,17 +72,29 @@ export function calculateDiscounts(
 
   let hoodieQty = 0;
   let stickerQty = 0;
+  let winterAccessoryQty = 0; // Cap, Snood, or Travel Mug
+  let mugQty = 0;
+  let keyringQty = 0;
 
   for (const it of items) {
     const qty = Math.max(0, Math.floor(Number(it.quantity) || 0));
     const h = String(it.handle || '').toLowerCase();
     const t = String(it.productType || '').toLowerCase();
     const s = String(it.sku || '').toUpperCase();
-    if (h.includes('hoodie') || t.includes('hoodie') || s.startsWith('JH001') || s.startsWith('STSU207')) {
+    if (h.includes('hoodie') || t.includes('hoodie') || s.startsWith('JH001') || s.startsWith('JH120') || s.startsWith('STSU207')) {
       hoodieQty += qty;
     }
     if (h.includes('sticker') || s.startsWith('STICKER')) {
       stickerQty += qty;
+    }
+    if (h.includes('cap') || h.includes('snood') || h.includes('travel-mug') || s.startsWith('AS-1161') || s.startsWith('BB900') || s.startsWith('TRA-STL')) {
+      winterAccessoryQty += qty;
+    }
+    if (h.includes('mug') || s.startsWith('MUG') || s.startsWith('TRA-STL')) {
+      mugQty += qty;
+    }
+    if (h.includes('keyring') || s.startsWith('BOTTLE')) {
+      keyringQty += qty;
     }
   }
 
@@ -93,6 +105,18 @@ export function calculateDiscounts(
   if (hoodieQty >= 2) {
     bundleDiscount += 5.0;
     bundleLabels.push('2+ Hoodies Multi-Buy (-£5.00)');
+  }
+
+  // Winter Patrol Bundle: Any Hoodie + Cap/Snood/Travel Mug saves £5.00 automatically
+  if (hoodieQty >= 1 && winterAccessoryQty >= 1) {
+    bundleDiscount += 5.0;
+    bundleLabels.push('Winter Patrol Bundle: Hoodie + Accessory (-£5.00)');
+  }
+
+  // Supporter Gift Bundle: Any Mug/Travel Mug + Keyring + Sticker saves £3.00 automatically
+  if (mugQty >= 1 && keyringQty >= 1 && stickerQty >= 1) {
+    bundleDiscount += 3.0;
+    bundleLabels.push('Supporter Gift Bundle (-£3.00)');
   }
 
   // 4-Sticker Supporter Pack: 4 stickers for £14.99 (save £4.97 per pack of 4)

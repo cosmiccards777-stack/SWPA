@@ -53,10 +53,14 @@ export function estimateItemWeightGrams(item: ShippableItem): number {
   if (sku.startsWith('STICKER') || handle.includes('sticker')) return 20;
   if (sku.startsWith('BOTTLE') || handle.includes('keyring')) return 50;
   if (sku.startsWith('BB900') || handle.includes('snood')) return 60;
+  if (sku.startsWith('AS-1161') || handle.includes('cap')) return 110;
   if (sku.startsWith('W101') || handle.includes('bag-for-life')) return 180;
-  if (sku.startsWith('MUG') || handle.includes('mug')) return 380;
+  if (sku.startsWith('MUG') || sku.startsWith('TRA-STL') || handle.includes('mug')) return 380;
   if (sku.startsWith('STTU964') || sku.startsWith('GD72') || type.includes('t-shirt') || handle.includes('t-shirt')) return 240;
   if (sku.startsWith('EMB-STPU222') || sku.startsWith('STPU222') || type.includes('polo') || handle.includes('polo')) return 320;
+  if (sku.startsWith('JH030B') || handle.includes('kids-classic-sweatshirt')) return 360;
+  if (sku.startsWith('JH001B') || handle.includes('kids-classic-hoodie')) return 420;
+  if (sku.startsWith('JH120') || handle.includes('440gsm')) return 820;
   if (sku.startsWith('NN500') || sku.startsWith('NN600') || sku.startsWith('JH128') || sku.startsWith('STBU185') || type.includes('jogger') || type.includes('cargo')) return 550;
   if (sku.startsWith('JH001') || sku.startsWith('STSU207') || type.includes('hoodie') || handle.includes('hoodie')) return 580;
 
