@@ -28,6 +28,10 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/7691-7691-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/7691-7691-back.png` },
   ],
+  'swpa-womens-classic-crest-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
+  ],
   'awdis-college-hoodie-swpa-womens-night-patrol-hoodie': [
     { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },

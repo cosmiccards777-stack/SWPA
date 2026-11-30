@@ -1577,6 +1577,758 @@ const ALL_PRODUCTS: Product[] = [
     "startingPrice": "36.99"
   },
   {
+    "id": 15980001000016,
+    "title": "SWPA Women's Classic Crest Hoodie",
+    "handle": "swpa-womens-classic-crest-hoodie",
+    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "published_at": "2026-09-28T00:47:48+01:00",
+    "created_at": "2026-09-28T00:47:48+01:00",
+    "updated_at": "2026-11-13T23:30:50+00:00",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Women's",
+      "SWPA",
+      "Classic"
+    ],
+    "variants": [
+      {
+        "id": 610001601,
+        "title": "Candyfloss Pink / X-Small",
+        "option1": "Candyfloss Pink",
+        "option2": "X-Small",
+        "option3": null,
+        "sku": "JH001-CFP-XS",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 1,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001602,
+        "title": "Candyfloss Pink / Small",
+        "option1": "Candyfloss Pink",
+        "option2": "Small",
+        "option3": null,
+        "sku": "JH001-CFP-S",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 2,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001603,
+        "title": "Candyfloss Pink / Medium",
+        "option1": "Candyfloss Pink",
+        "option2": "Medium",
+        "option3": null,
+        "sku": "JH001-CFP-M",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 3,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001604,
+        "title": "Candyfloss Pink / Large",
+        "option1": "Candyfloss Pink",
+        "option2": "Large",
+        "option3": null,
+        "sku": "JH001-CFP-L",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 4,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001605,
+        "title": "Candyfloss Pink / X-Large",
+        "option1": "Candyfloss Pink",
+        "option2": "X-Large",
+        "option3": null,
+        "sku": "JH001-CFP-XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 5,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001606,
+        "title": "Candyfloss Pink / 2X-Large",
+        "option1": "Candyfloss Pink",
+        "option2": "2X-Large",
+        "option3": null,
+        "sku": "JH001-CFP-2XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 6,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001607,
+        "title": "Candyfloss Pink / 3X-Large",
+        "option1": "Candyfloss Pink",
+        "option2": "3X-Large",
+        "option3": null,
+        "sku": "JH001-CFP-3XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900001,
+          "product_id": 15980001000016,
+          "position": 1,
+          "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        },
+        "available": true,
+        "price": "39.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 7,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001608,
+        "title": "Deep Black / X-Small",
+        "option1": "Deep Black",
+        "option2": "X-Small",
+        "option3": null,
+        "sku": "JH001-DBL-XS",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 8,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001609,
+        "title": "Deep Black / Small",
+        "option1": "Deep Black",
+        "option2": "Small",
+        "option3": null,
+        "sku": "JH001-DBL-S",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 9,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001610,
+        "title": "Deep Black / Medium",
+        "option1": "Deep Black",
+        "option2": "Medium",
+        "option3": null,
+        "sku": "JH001-DBL-M",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 10,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001611,
+        "title": "Deep Black / Large",
+        "option1": "Deep Black",
+        "option2": "Large",
+        "option3": null,
+        "sku": "JH001-DBL-L",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 11,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001612,
+        "title": "Deep Black / X-Large",
+        "option1": "Deep Black",
+        "option2": "X-Large",
+        "option3": null,
+        "sku": "JH001-DBL-XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 12,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001613,
+        "title": "Deep Black / 2X-Large",
+        "option1": "Deep Black",
+        "option2": "2X-Large",
+        "option3": null,
+        "sku": "JH001-DBL-2XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 13,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001614,
+        "title": "Deep Black / 3X-Large",
+        "option1": "Deep Black",
+        "option2": "3X-Large",
+        "option3": null,
+        "sku": "JH001-DBL-3XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "39.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 14,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001615,
+        "title": "Deep Black / 4X-Large",
+        "option1": "Deep Black",
+        "option2": "4X-Large",
+        "option3": null,
+        "sku": "JH001-DBL-4XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "39.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 15,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001616,
+        "title": "Deep Black / 5X-Large",
+        "option1": "Deep Black",
+        "option2": "5X-Large",
+        "option3": null,
+        "sku": "JH001-DBL-5XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900003,
+          "product_id": 15980001000016,
+          "position": 3,
+          "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-black-front.png"
+        },
+        "available": true,
+        "price": "39.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 16,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001617,
+        "title": "Digital Lavender / X-Small",
+        "option1": "Digital Lavender",
+        "option2": "X-Small",
+        "option3": null,
+        "sku": "JH001-DTL-XS",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 17,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001618,
+        "title": "Digital Lavender / Small",
+        "option1": "Digital Lavender",
+        "option2": "Small",
+        "option3": null,
+        "sku": "JH001-DTL-S",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 18,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001619,
+        "title": "Digital Lavender / Medium",
+        "option1": "Digital Lavender",
+        "option2": "Medium",
+        "option3": null,
+        "sku": "JH001-DTL-M",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 19,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001620,
+        "title": "Digital Lavender / Large",
+        "option1": "Digital Lavender",
+        "option2": "Large",
+        "option3": null,
+        "sku": "JH001-DTL-L",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 20,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001621,
+        "title": "Digital Lavender / X-Large",
+        "option1": "Digital Lavender",
+        "option2": "X-Large",
+        "option3": null,
+        "sku": "JH001-DTL-XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 21,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001622,
+        "title": "Digital Lavender / 2X-Large",
+        "option1": "Digital Lavender",
+        "option2": "2X-Large",
+        "option3": null,
+        "sku": "JH001-DTL-2XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "36.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 22,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      },
+      {
+        "id": 610001623,
+        "title": "Digital Lavender / 3X-Large",
+        "option1": "Digital Lavender",
+        "option2": "3X-Large",
+        "option3": null,
+        "sku": "JH001-DTL-3XL",
+        "requires_shipping": true,
+        "taxable": true,
+        "featured_image": {
+          "id": 87189339900004,
+          "product_id": 15980001000016,
+          "position": 4,
+          "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        },
+        "available": true,
+        "price": "39.99",
+        "grams": 200,
+        "compare_at_price": null,
+        "position": 23,
+        "product_id": 15980001000016,
+        "created_at": "2026-09-28T00:47:49+01:00",
+        "updated_at": "2026-11-13T23:30:50+00:00",
+        "old_price": "23.99",
+        "exact_new_price": "28.11"
+      }
+    ],
+    "images": [
+      {
+        "id": 87189339900001,
+        "product_id": 15980001000016,
+        "position": 1,
+        "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-classic-hoodie-pink-front.png"
+      },
+      {
+        "id": 87189339900002,
+        "product_id": 15980001000016,
+        "position": 2,
+        "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-classic-hoodie-pink-back.png"
+      },
+      {
+        "id": 87189339900003,
+        "product_id": 15980001000016,
+        "position": 3,
+        "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-classic-hoodie-black-front.png"
+      },
+      {
+        "id": 87189339900004,
+        "product_id": 15980001000016,
+        "position": 4,
+        "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+      }
+    ],
+    "options": [
+      {
+        "name": "Colour",
+        "position": 1,
+        "values": [
+          "Candyfloss Pink",
+          "Deep Black",
+          "Digital Lavender"
+        ]
+      },
+      {
+        "name": "Size",
+        "position": 2,
+        "values": [
+          "X-Small",
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large",
+          "4X-Large",
+          "5X-Large"
+        ]
+      }
+    ],
+    "featuredImage": "/images/products/womens-classic-hoodie-pink-front.png",
+    "startingPrice": "36.99"
+  },
+  {
     "id": 15969930150272,
     "title": "SWPA Women’s Night Patrol Hoodie – Lioness Edition",
     "handle": "awdis-college-hoodie-swpa-womens-night-patrol-hoodie",
@@ -5725,10 +6477,30 @@ const ALL_PRODUCTS: Product[] = [
     "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the official Southwest Patriots Alliance lion crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
-    "tags": ["Accessories", "Mug", "Homeware", "SWPA"],
-    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Homeware",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
     "images": [
-      { "id": 87061990001, "position": 1, "alt": "SWPA Classic Crest 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-classic-crest.jpg" }
+      {
+        "id": 87061990001,
+        "position": 1,
+        "alt": "SWPA Classic Crest 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/mug-classic-crest.jpg"
+      }
     ],
     "variants": [
       {
@@ -5742,7 +6514,14 @@ const ALL_PRODUCTS: Product[] = [
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "featured_image": { "id": 87061990001, "position": 1, "alt": "SWPA Classic Crest 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-classic-crest.jpg" }
+        "featured_image": {
+          "id": 87061990001,
+          "position": 1,
+          "alt": "SWPA Classic Crest 11oz Ceramic Mug",
+          "width": 1200,
+          "height": 1200,
+          "src": "/images/products/mug-classic-crest.jpg"
+        }
       }
     ],
     "featuredImage": "/images/products/mug-classic-crest.jpg",
@@ -5755,10 +6534,32 @@ const ALL_PRODUCTS: Product[] = [
     "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the official SW Patriots Women Lioness crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
-    "tags": ["Accessories", "Mug", "Women's", "Lioness", "Homeware", "SWPA"],
-    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Women's",
+      "Lioness",
+      "Homeware",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
     "images": [
-      { "id": 87061990002, "position": 1, "alt": "SWPA Women's Lioness 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-womens-lioness.jpg" }
+      {
+        "id": 87061990002,
+        "position": 1,
+        "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/mug-womens-lioness.jpg"
+      }
     ],
     "variants": [
       {
@@ -5772,7 +6573,14 @@ const ALL_PRODUCTS: Product[] = [
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "featured_image": { "id": 87061990002, "position": 1, "alt": "SWPA Women's Lioness 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-womens-lioness.jpg" }
+        "featured_image": {
+          "id": 87061990002,
+          "position": 1,
+          "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
+          "width": 1200,
+          "height": 1200,
+          "src": "/images/products/mug-womens-lioness.jpg"
+        }
       }
     ],
     "featuredImage": "/images/products/mug-womens-lioness.jpg",
@@ -5785,10 +6593,30 @@ const ALL_PRODUCTS: Product[] = [
     "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the full Southwest Patriots Alliance — One Faith, One Nation, One People crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
-    "tags": ["Accessories", "Mug", "Homeware", "SWPA"],
-    "options": [{ "name": "Size", "position": 1, "values": ["11oz"] }],
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Homeware",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
     "images": [
-      { "id": 87061990003, "position": 1, "alt": "SWPA One Faith One Nation 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-one-nation.jpg" }
+      {
+        "id": 87061990003,
+        "position": 1,
+        "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/mug-one-nation.jpg"
+      }
     ],
     "variants": [
       {
@@ -5802,7 +6630,14 @@ const ALL_PRODUCTS: Product[] = [
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "featured_image": { "id": 87061990003, "position": 1, "alt": "SWPA One Faith One Nation 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/mug-one-nation.jpg" }
+        "featured_image": {
+          "id": 87061990003,
+          "position": 1,
+          "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
+          "width": 1200,
+          "height": 1200,
+          "src": "/images/products/mug-one-nation.jpg"
+        }
       }
     ],
     "featuredImage": "/images/products/mug-one-nation.jpg",
