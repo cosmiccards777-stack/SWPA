@@ -374,7 +374,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 7,
@@ -416,7 +416,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 8,
@@ -458,7 +458,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 9,
@@ -812,7 +812,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 7,
@@ -1106,7 +1106,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 14,
@@ -1148,7 +1148,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 15,
@@ -1190,7 +1190,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 16,
@@ -1470,7 +1470,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 23,
@@ -1864,7 +1864,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 7,
@@ -2158,7 +2158,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 14,
@@ -2200,7 +2200,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 15,
@@ -2242,7 +2242,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 16,
@@ -2522,7 +2522,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 23,
@@ -2930,7 +2930,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 7,
@@ -2972,7 +2972,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 8,
@@ -3014,7 +3014,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 9,
@@ -4494,7 +4494,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-3XL",
-        "price": "32.99",
+        "price": "35.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
