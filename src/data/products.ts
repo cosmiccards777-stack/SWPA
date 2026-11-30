@@ -7073,7 +7073,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-hoodie-black-back.png"
+        "src": "/images/products/kids-hoodie-black-back.png?v=2"
       },
       {
         "id": 8720002503,
@@ -7857,8 +7857,7 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Colour",
         "position": 1,
         "values": [
-          "Solid Charcoal",
-          "Arctic White"
+          "Solid Charcoal"
         ]
       },
       {
@@ -7891,15 +7890,6 @@ const ALL_PRODUCTS: Product[] = [
         "width": 1024,
         "height": 1200,
         "src": "/images/products/kids-tee-charcoal-back.png"
-      },
-      {
-        "id": 8720002703,
-        "product_id": 15980001000027,
-        "position": 3,
-        "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-        "width": 1024,
-        "height": 1200,
-        "src": "/images/products/kids-tee-white-front.png"
       }
     ],
     "variants": [
@@ -8011,116 +8001,6 @@ const ALL_PRODUCTS: Product[] = [
           "width": 1024,
           "height": 1200,
           "src": "/images/products/kids-tee-charcoal-front.png"
-        }
-      },
-      {
-        "id": 610002706,
-        "product_id": 15980001000027,
-        "title": "Arctic White / Age 3–4",
-        "option1": "Arctic White",
-        "option2": "Age 3–4",
-        "option3": null,
-        "sku": "AT002J-ACW-3-4",
-        "price": "18.99",
-        "requires_shipping": true,
-        "taxable": false,
-        "available": true,
-        "featured_image": {
-          "id": 8720002703,
-          "product_id": 15980001000027,
-          "position": 3,
-          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/kids-tee-white-front.png"
-        }
-      },
-      {
-        "id": 610002707,
-        "product_id": 15980001000027,
-        "title": "Arctic White / Age 5–6",
-        "option1": "Arctic White",
-        "option2": "Age 5–6",
-        "option3": null,
-        "sku": "AT002J-ACW-5-6",
-        "price": "18.99",
-        "requires_shipping": true,
-        "taxable": false,
-        "available": true,
-        "featured_image": {
-          "id": 8720002703,
-          "product_id": 15980001000027,
-          "position": 3,
-          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/kids-tee-white-front.png"
-        }
-      },
-      {
-        "id": 610002708,
-        "product_id": 15980001000027,
-        "title": "Arctic White / Age 7–8",
-        "option1": "Arctic White",
-        "option2": "Age 7–8",
-        "option3": null,
-        "sku": "AT002J-ACW-7-8",
-        "price": "18.99",
-        "requires_shipping": true,
-        "taxable": false,
-        "available": true,
-        "featured_image": {
-          "id": 8720002703,
-          "product_id": 15980001000027,
-          "position": 3,
-          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/kids-tee-white-front.png"
-        }
-      },
-      {
-        "id": 610002709,
-        "product_id": 15980001000027,
-        "title": "Arctic White / Age 9–11",
-        "option1": "Arctic White",
-        "option2": "Age 9–11",
-        "option3": null,
-        "sku": "AT002J-ACW-9-11",
-        "price": "18.99",
-        "requires_shipping": true,
-        "taxable": false,
-        "available": true,
-        "featured_image": {
-          "id": 8720002703,
-          "product_id": 15980001000027,
-          "position": 3,
-          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/kids-tee-white-front.png"
-        }
-      },
-      {
-        "id": 610002710,
-        "product_id": 15980001000027,
-        "title": "Arctic White / Age 12–13",
-        "option1": "Arctic White",
-        "option2": "Age 12–13",
-        "option3": null,
-        "sku": "AT002J-ACW-12-13",
-        "price": "18.99",
-        "requires_shipping": true,
-        "taxable": false,
-        "available": true,
-        "featured_image": {
-          "id": 8720002703,
-          "product_id": 15980001000027,
-          "position": 3,
-          "alt": "SWPA Kids Classic T-Shirt Arctic White Front",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/kids-tee-white-front.png"
         }
       }
     ],
@@ -8459,6 +8339,169 @@ const ALL_PRODUCTS: Product[] = [
     ],
     "featuredImage": "/images/products/baby-bodysuit-black.png?v=2",
     "startingPrice": "17.99"
+  },
+  {
+    "id": 15980001000029,
+    "title": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie",
+    "handle": "swpa-womens-heavyweight-440gsm-hoodie",
+    "body_html": "<p><strong>Our thickest, heaviest winter hoodie — built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SW Patriots Women Lioness crest on the chest and an oversized full-dimension Lioness crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Left chest Lioness crest + oversized back Lioness crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Heavyweight",
+      "440gsm",
+      "Women's",
+      "Lioness",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720002901,
+        "product_id": 15980001000029,
+        "position": 1,
+        "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/heavy-440gsm-lioness-front.png"
+      },
+      {
+        "id": 8720002902,
+        "product_id": 15980001000029,
+        "position": 2,
+        "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/heavy-440gsm-lioness-back.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610002901,
+        "product_id": 15980001000029,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-S",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002901,
+          "product_id": 15980001000029,
+          "position": 1,
+          "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-lioness-front.png"
+        }
+      },
+      {
+        "id": 610002902,
+        "product_id": 15980001000029,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-M",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002901,
+          "product_id": 15980001000029,
+          "position": 1,
+          "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-lioness-front.png"
+        }
+      },
+      {
+        "id": 610002903,
+        "product_id": 15980001000029,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-L",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002901,
+          "product_id": 15980001000029,
+          "position": 1,
+          "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-lioness-front.png"
+        }
+      },
+      {
+        "id": 610002904,
+        "product_id": 15980001000029,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-XL",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002901,
+          "product_id": 15980001000029,
+          "position": 1,
+          "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-lioness-front.png"
+        }
+      },
+      {
+        "id": 610002905,
+        "product_id": 15980001000029,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH120-DBL-2XL",
+        "price": "62.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720002901,
+          "product_id": 15980001000029,
+          "position": 1,
+          "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/heavy-440gsm-lioness-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/heavy-440gsm-lioness-front.png",
+    "startingPrice": "62.99"
   }
 ];
 
