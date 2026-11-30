@@ -8050,7 +8050,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-black.png?v=2"
+        "src": "/images/products/baby-bodysuit-black.png?v=3"
       },
       {
         "id": 8720002802,
@@ -8059,7 +8059,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Blue Soul",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-blue.png?v=2"
+        "src": "/images/products/baby-bodysuit-blue.png?v=3"
       },
       {
         "id": 8720002803,
@@ -8068,7 +8068,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Cotton Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-pink.png?v=2"
+        "src": "/images/products/baby-bodysuit-pink.png?v=3"
       }
     ],
     "variants": [
@@ -8091,7 +8091,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=2"
+          "src": "/images/products/baby-bodysuit-black.png?v=3"
         }
       },
       {
@@ -8113,7 +8113,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=2"
+          "src": "/images/products/baby-bodysuit-black.png?v=3"
         }
       },
       {
@@ -8135,7 +8135,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=2"
+          "src": "/images/products/baby-bodysuit-black.png?v=3"
         }
       },
       {
@@ -8157,7 +8157,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=2"
+          "src": "/images/products/baby-bodysuit-black.png?v=3"
         }
       },
       {
@@ -8179,7 +8179,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=2"
+          "src": "/images/products/baby-bodysuit-blue.png?v=3"
         }
       },
       {
@@ -8201,7 +8201,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=2"
+          "src": "/images/products/baby-bodysuit-blue.png?v=3"
         }
       },
       {
@@ -8223,7 +8223,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=2"
+          "src": "/images/products/baby-bodysuit-blue.png?v=3"
         }
       },
       {
@@ -8245,7 +8245,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=2"
+          "src": "/images/products/baby-bodysuit-blue.png?v=3"
         }
       },
       {
@@ -8267,7 +8267,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=2"
+          "src": "/images/products/baby-bodysuit-pink.png?v=3"
         }
       },
       {
@@ -8289,7 +8289,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=2"
+          "src": "/images/products/baby-bodysuit-pink.png?v=3"
         }
       },
       {
@@ -8311,7 +8311,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=2"
+          "src": "/images/products/baby-bodysuit-pink.png?v=3"
         }
       },
       {
@@ -8333,11 +8333,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=2"
+          "src": "/images/products/baby-bodysuit-pink.png?v=3"
         }
       }
     ],
-    "featuredImage": "/images/products/baby-bodysuit-black.png?v=2",
+    "featuredImage": "/images/products/baby-bodysuit-black.png?v=3",
     "startingPrice": "17.99"
   },
   {
