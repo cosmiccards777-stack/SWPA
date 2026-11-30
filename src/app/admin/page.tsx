@@ -56,7 +56,14 @@ export default function PrivateAdminDashboard() {
       const res = await fetch('/api/admin/orders', {
         headers: { 'x-admin-password': pw },
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data: any;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error(`Deployment is still updating (received HTML). Please wait 30 seconds and try again.`);
+      }
+
       if (!res.ok || !data.success) {
         throw new Error(data.error || 'Authentication failed');
       }
