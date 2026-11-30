@@ -61,6 +61,10 @@ export default function RootLayout({
           type="module"
           data-cf-beacon='{"token": "17a93041d94e438e8346ffc2f0f55d74"}'
         />
+        <Script
+          src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

@@ -322,8 +322,8 @@ export async function sendAdminOrderAlertEmail(params: {
 }
 
 /**
- * Schedules a 10-day post-purchase Trustpilot Review + STEEL10 (10% off) Referral Email via Resend scheduled_at
- * (10 days after order = ~1 week after UK delivery, so the customer has worn their gear!)
+ * Schedules a 14-day (2-week) post-purchase thank-you & STEEL10 (10% off) referral email via Resend scheduled_at.
+ * Complements Trustpilot AFS (which sends the official Verified Review invite automatically).
  */
 export async function schedulePostPurchaseReviewEmail(params: {
   to: string;
@@ -331,16 +331,15 @@ export async function schedulePostPurchaseReviewEmail(params: {
   orderNumber: string;
   daysDelay?: number;
 }) {
-  const delayDays = params.daysDelay ?? 10;
+  const delayDays = params.daysDelay ?? 14;
   const scheduledAt = new Date(Date.now() + delayDays * 24 * 60 * 60 * 1000).toISOString();
-  const trustpilotUrl = 'https://uk.trustpilot.com/review/swpamerch.uk';
 
   const html = `
     <!DOCTYPE html>
     <html>
       <head>
         <meta charset="utf-8">
-        <title>How's your SWPA gear? (+ 10% Off Inside)</title>
+        <title>Hope you're loving your SWPA gear — 10% Off Inside!</title>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; overflow: hidden; padding: 32px;">
@@ -352,20 +351,14 @@ export async function schedulePostPurchaseReviewEmail(params: {
           <div style="padding: 24px 0;">
             <h2 style="font-size: 22px; color: #ffffff; margin: 0 0 12px 0;">Hope you&apos;re loving your SWPA gear, ${params.customerName}!</h2>
             <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0 0 18px 0;">
-              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> should have landed by now. As an independent UK merch store, every single review helps massively — if you&apos;re happy with the quality, could you spare 30 seconds to leave us a quick review on Trustpilot?
+              Thank you again for backing us with order <strong style="color: #ffffff;">#${params.orderNumber}</strong>! As a thank you for supporting SWPA Merch, here&apos;s <strong style="color: #ffffff;">10% off</strong> your next order — or feel free to pass the code to a mate:
             </p>
 
-            <div style="text-align: center; margin: 24px 0;">
-              <a href="${trustpilotUrl}" style="display: inline-block; background-color: #00b67a; color: #ffffff; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 9999px; font-size: 14px; letter-spacing: 0.5px;">
-                ★★★★★ Leave a Quick Trustpilot Review
-              </a>
-            </div>
-
             <div style="background-color: #0d0e11; border: 1px solid #2d3137; border-radius: 10px; padding: 20px; text-align: center; margin: 24px 0;">
-              <p style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 6px 0;">As a Thank You — 10% Off Your Next Order (Or Share With a Mate!)</p>
+              <p style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 6px 0;">10% Off Your Next Order (Or Share With a Mate!)</p>
               <p style="color: #ffffff; font-size: 26px; font-weight: 900; font-family: monospace; letter-spacing: 3px; margin: 0 0 10px 0;">STEEL10</p>
-              <a href="https://swpamerch.uk/?code=STEEL10" style="color: #38bdf8; font-size: 13px; font-weight: 700; text-decoration: underline;">
-                Shop Again with 10% Off →
+              <a href="https://swpamerch.uk/?code=STEEL10" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 800; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">
+                Shop With 10% Off →
               </a>
             </div>
 
@@ -385,7 +378,7 @@ export async function schedulePostPurchaseReviewEmail(params: {
 
   return sendEmailViaResendRest({
     to: [params.to],
-    subject: `How's your SWPA gear, ${params.customerName}? (+ 10% Off Inside)`,
+    subject: `Thank you ${params.customerName} — 10% Off Your Next SWPA Order Inside!`,
     html,
     scheduledAt,
   });

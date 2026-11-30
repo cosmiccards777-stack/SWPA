@@ -254,17 +254,18 @@ export async function POST(req: Request) {
       console.error('[Admin Alert Email Error]', adminEmailErr);
     }
 
-    // 9. Schedule automatic 10-day post-purchase Trustpilot Review + STEEL10 Referral Email (Live orders only!)
+    // 9. Schedule automatic 14-day (2-week) post-purchase STEEL10 referral & photo-share email (Live orders only!)
+    // Trustpilot AFS BCC handles the official Verified Trustpilot review invite separately.
     if (isPayPalLive && shipping.email) {
       try {
         await schedulePostPurchaseReviewEmail({
           to: shipping.email,
           customerName: shipping.fullName.split(/\s+/)[0] || 'Supporter',
           orderNumber: generatedOrderNumber,
-          daysDelay: 10,
+          daysDelay: 14,
         });
       } catch (reviewErr) {
-        console.error('[Scheduled Trustpilot Review Email Error]', reviewErr);
+        console.error('[Scheduled Post-Purchase Email Error]', reviewErr);
       }
     }
 

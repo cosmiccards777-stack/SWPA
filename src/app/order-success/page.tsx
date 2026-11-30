@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Loader2, AlertCircle, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import TrustpilotWidget from '@/components/TrustpilotWidget';
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
@@ -209,7 +210,7 @@ function OrderSuccessContent() {
           </div>
         )}
 
-        <div className="pt-4">
+        <div className="pt-4 space-y-4">
           <Link
             href="/"
             className="inline-flex items-center gap-2 bg-white text-black font-bebas text-2xl tracking-wider uppercase px-8 py-3 rounded hover:bg-gray-200 transition-colors shadow-lg"
@@ -217,6 +218,9 @@ function OrderSuccessContent() {
             <span>CONTINUE SHOPPING</span>
             <ArrowRight className="w-5 h-5" />
           </Link>
+          <div className="pt-2">
+            <TrustpilotWidget />
+          </div>
         </div>
       </div>
     </div>

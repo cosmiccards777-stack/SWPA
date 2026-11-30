@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Truck, Lock } from 'lucide-react';
+import TrustpilotWidget from '@/components/TrustpilotWidget';
 
 export default function Footer() {
   return (
@@ -110,6 +111,9 @@ export default function Footer() {
             <div className="inline-flex items-center gap-2 bg-[#181a1b] border-2 border-[#373c44] px-3.5 py-2 rounded text-xs text-white font-bold">
               <span className="italic font-bold font-serif text-sm">PayPal</span>
               <span>• Debit & Credit Cards</span>
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#1c1e22]">
+              <TrustpilotWidget />
             </div>
           </div>
         </div>
