@@ -2,14 +2,14 @@
  * Single source of truth for UK & USA shipping calculations across Client, PayPal API, and Inkthreadable Fulfillment.
  *
  * CRITICAL BUSINESS RULE:
- * - Free shipping over £50 applies strictly to UNITED KINGDOM ('GB') orders ONLY.
+ * - Free shipping over £60 applies strictly to UNITED KINGDOM ('GB') orders ONLY.
  * - UNITED STATES ('US') orders NEVER qualify for free shipping — weight-based tracked UK→US rates apply
  *   matching Inkthreadable's live USPS Tracked (<=699g) and DPD Courier (700g+, repeat per 6kg) brackets + PayPal fee buffer.
  */
 
 export type SupportedCountry = 'GB' | 'US';
 
-export const UK_FREE_SHIPPING_THRESHOLD = 50.0;
+export const UK_FREE_SHIPPING_THRESHOLD = 60.0;
 export const UK_STANDARD_SHIPPING_FEE = 4.99;
 
 export interface ShippableItem {

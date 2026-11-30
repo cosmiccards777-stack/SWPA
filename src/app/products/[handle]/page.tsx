@@ -273,7 +273,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             <div className="flex items-center gap-2.5">
               <Truck className="w-4 h-4 text-white flex-shrink-0" />
               <span>
-                Fast Tracked Delivery — <strong className="text-emerald-400">FREE over £50 (UK orders only)</strong> • Tracked USA shipping at checkout
+                Fast Tracked Delivery — <strong className="text-emerald-400">FREE over £60 (UK orders only)</strong> • Tracked USA shipping at checkout
               </span>
             </div>
             <div className="flex items-center gap-2.5">

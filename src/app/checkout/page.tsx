@@ -258,7 +258,7 @@ function CheckoutContent() {
                   >
                     <span className="block text-xs uppercase tracking-wider">United Kingdom</span>
                     <span className={`block text-[10px] mt-0.5 ${countryCode === 'GB' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
-                      FREE over £50 • £4.99 under £50
+                      FREE over £60 • £4.99 under £60
                     </span>
                   </button>
                   <button

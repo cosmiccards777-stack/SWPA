@@ -70,7 +70,7 @@ export default function AmbassadorsPage() {
           <Sparkles className="w-5 h-5 text-[#ffc439]" />
           <strong className="text-white block uppercase tracking-wider">2. Followers Shop Easy</strong>
           <p className="text-[#aeb2b8] leading-relaxed">
-            Your audience gets Free UK Delivery over £50, automatic multi-buy deals (2+ Hoodies Save £5 &amp; 4-Sticker Packs), and UK &amp; USA tracked shipping.
+            Your audience gets Free UK Delivery over £60, automatic multi-buy deals (2+ Hoodies Save £5 &amp; 4-Sticker Packs), and UK &amp; USA tracked shipping.
           </p>
         </div>
         <div className="rounded-lg bg-[#141618] border border-[#2d3137] p-5 space-y-2">
