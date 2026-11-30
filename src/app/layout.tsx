@@ -45,6 +45,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://www.paypal.com" />
         <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
+        <script defer src="https://clearrank.uk/t.js" data-site="swpamerch.uk" />
       </head>
       <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased selection:bg-[#d71920] selection:text-white">
         <CartProvider>
