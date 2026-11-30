@@ -6674,7 +6674,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Crest Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-classic-black.png"
+        "src": "/images/products/cap-surf-classic-black.png?v=2"
       }
     ],
     "variants": [
@@ -6697,11 +6697,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Crest Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-classic-black.png"
+          "src": "/images/products/cap-surf-classic-black.png?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-surf-classic-black.png",
+    "featuredImage": "/images/products/cap-surf-classic-black.png?v=2",
     "startingPrice": "25.99"
   },
   {
@@ -6736,7 +6736,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-lioness-pink.png"
+        "src": "/images/products/cap-surf-lioness-pink.png?v=2"
       },
       {
         "id": 8720002212,
@@ -6745,7 +6745,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-lioness-black.png"
+        "src": "/images/products/cap-surf-lioness-black.png?v=2"
       }
     ],
     "variants": [
@@ -6768,7 +6768,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-lioness-pink.png"
+          "src": "/images/products/cap-surf-lioness-pink.png?v=2"
         }
       },
       {
@@ -6790,11 +6790,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-lioness-black.png"
+          "src": "/images/products/cap-surf-lioness-black.png?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-surf-lioness-pink.png",
+    "featuredImage": "/images/products/cap-surf-lioness-pink.png?v=2",
     "startingPrice": "25.99"
   },
   {
@@ -6828,7 +6828,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA 14oz Stainless Steel Travel Mug",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/travel-mug-classic-crest.png"
+        "src": "/images/products/travel-mug-classic-crest.png?v=2"
       }
     ],
     "variants": [
@@ -6851,11 +6851,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA 14oz Stainless Steel Travel Mug",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/travel-mug-classic-crest.png"
+          "src": "/images/products/travel-mug-classic-crest.png?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/travel-mug-classic-crest.png",
+    "featuredImage": "/images/products/travel-mug-classic-crest.png?v=2",
     "startingPrice": "24.99"
   },
   {
