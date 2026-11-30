@@ -15,6 +15,8 @@ import {
   Ruler,
   ShoppingBag,
   ChevronRight,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 import { PayPalLogo } from '@/components/PayPalLogo';
 
@@ -36,6 +38,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [addedAnimation, setAddedAnimation] = useState(false);
+
+  // Exclusive Attendee-Only Access Gate (Dover 400 — "We Were There")
+  const isDoverExclusive = product.handle === 'swpa-dover-400-exclusive-hoodie';
+  const [accessInput, setAccessInput] = useState('');
+  const [accessUnlocked, setAccessUnlocked] = useState(false);
+  const [accessError, setAccessError] = useState('');
+
+  const handleUnlockAccess = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (accessInput.trim().toLowerCase() === 'doverswpa') {
+      setAccessUnlocked(true);
+      setAccessError('');
+    } else {
+      setAccessError('Invalid attendee code. This hoodie is strictly reserved for Dover 400 attendees.');
+    }
+  };
 
   // Extract unique options
   const colorOption = product.options.find((o) => o.name.toLowerCase().includes('colo'));
@@ -242,30 +260,91 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           </div>
 
+          {/* Exclusive Attendee-Only Access Gate */}
+          {isDoverExclusive && (
+            <div className="border-2 border-[#c8102e] bg-[#16080b] rounded-lg p-4 space-y-3 font-sans">
+              <div className="flex items-center gap-2 text-[#ff4d6d] font-bold text-xs uppercase tracking-wider">
+                {accessUnlocked ? <Unlock className="w-4 h-4 text-emerald-400" /> : <Lock className="w-4 h-4" />}
+                <span>
+                  {accessUnlocked
+                    ? '✓ Verified Dover 400 Attendee — Unlocked'
+                    : 'Exclusive Attendee-Only Release — You Had To Be There'}
+                </span>
+              </div>
+              {!accessUnlocked ? (
+                <>
+                  <p className="text-xs text-[#e2e5ea] leading-relaxed">
+                    This limited-edition <strong>Dover 400 (&ldquo;We Were There — 05.09.26&rdquo;)</strong> hoodie is{' '}
+                    <strong>ONLY</strong> available to people who were physically there and received the private attendee code.
+                  </p>
+                  <form onSubmit={handleUnlockAccess} className="flex gap-2">
+                    <input
+                      type="text"
+                      value={accessInput}
+                      onChange={(e) => {
+                        setAccessInput(e.target.value);
+                        setAccessError('');
+                      }}
+                      placeholder="Enter Attendee Code..."
+                      className="flex-1 bg-[#0b0d11] border border-[#454a52] focus:border-white rounded px-3 py-2 text-xs text-white placeholder-[#7c838d] outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 bg-[#c8102e] hover:bg-[#a60d26] text-white text-xs font-bold uppercase tracking-wider rounded transition-colors"
+                    >
+                      Unlock
+                    </button>
+                  </form>
+                  {accessError && <p className="text-[11px] text-[#ff4d6d] font-semibold">{accessError}</p>}
+                </>
+              ) : (
+                <p className="text-xs text-emerald-400 font-semibold">
+                  Attendee access granted — select your size and add to cart below.
+                </p>
+              )}
+            </div>
+          )}
+
           {/* Action Buttons */}
           <div className="space-y-3 pt-4">
             <button
               onClick={() => handleAddToCart(true)}
-              className="w-full bg-[#272b32] hover:bg-[#343942] border-2 border-white text-white font-bebas text-2xl tracking-wider uppercase py-3.5 rounded transition-all flex items-center justify-center gap-2"
+              disabled={isDoverExclusive && !accessUnlocked}
+              className={`w-full border-2 text-white font-bebas text-2xl tracking-wider uppercase py-3.5 rounded transition-all flex items-center justify-center gap-2 ${
+                isDoverExclusive && !accessUnlocked
+                  ? 'bg-[#1a1d21] border-[#373c44] text-[#6b7280] cursor-not-allowed'
+                  : 'bg-[#272b32] hover:bg-[#343942] border-white'
+              }`}
             >
-              <ShoppingBag className="w-5 h-5" />
-              <span>{addedAnimation ? 'ADDED TO CART ✓' : 'ADD TO CART'}</span>
+              {isDoverExclusive && !accessUnlocked ? (
+                <>
+                  <Lock className="w-5 h-5" />
+                  <span>ENTER ATTENDEE CODE TO UNLOCK</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-5 h-5" />
+                  <span>{addedAnimation ? 'ADDED TO CART ✓' : 'ADD TO CART'}</span>
+                </>
+              )}
             </button>
 
-            <Link
-              href="/checkout"
-              onClick={() => handleAddToCart(false)}
-              className="w-full h-[50px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] font-sans"
-            >
-              <span className="text-sm font-semibold tracking-wide">
-                Pay with
-              </span>
-              <img
-                src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
-                alt="PayPal"
-                className="h-5 w-auto brightness-0 invert"
-              />
-            </Link>
+            {(!isDoverExclusive || accessUnlocked) && (
+              <Link
+                href="/checkout"
+                onClick={() => handleAddToCart(false)}
+                className="w-full h-[50px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] font-sans"
+              >
+                <span className="text-sm font-semibold tracking-wide">
+                  Pay with
+                </span>
+                <img
+                  src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
+                  alt="PayPal"
+                  className="h-5 w-auto brightness-0 invert"
+                />
+              </Link>
+            )}
           </div>
 
           {/* Reassurance */}

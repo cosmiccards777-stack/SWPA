@@ -73,6 +73,260 @@ export const CATEGORIES = [
 
 const ALL_PRODUCTS: Product[] = [
   {
+    "id": 15980001000030,
+    "title": "SWPA Dover 400 Exclusive Hoodie — \"We Were There\"",
+    "handle": "swpa-dover-400-exclusive-hoodie",
+    "body_html": "<p><strong>STRICTLY ATTENDEE-ONLY EXCLUSIVE RELEASE (05.09.26).</strong> This limited-edition commemorative hoodie is ONLY available to those who were physically there at Dover 400 and received the private attendee access code.</p><ul><li><strong>3-Location Custom Print:</strong> Small Dover 400 crest on left chest, oversized full-dimension Dover 400 graphic across the back, and the official SWPA Classic Crest on the left sleeve</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; kangaroo pouch pocket</li><li>Requires private attendee code to unlock checkout</li></ul>",
+    "vendor": "SWPA Merch",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Exclusive",
+      "Dover 400",
+      "Limited Edition",
+      "SWPA"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "X-Small",
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large",
+          "4X-Large",
+          "5X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720003001,
+        "product_id": 15980001000030,
+        "position": 1,
+        "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/dover-400-hoodie-front.png"
+      },
+      {
+        "id": 8720003002,
+        "product_id": 15980001000030,
+        "position": 2,
+        "alt": "SWPA Dover 400 Exclusive Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/dover-400-hoodie-back.png"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610003001,
+        "product_id": 15980001000030,
+        "title": "X-Small",
+        "option1": "X-Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XS",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003002,
+        "product_id": 15980001000030,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-S",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003003,
+        "product_id": 15980001000030,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-M",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003004,
+        "product_id": 15980001000030,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-L",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003005,
+        "product_id": 15980001000030,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003006,
+        "product_id": 15980001000030,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-2XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003007,
+        "product_id": 15980001000030,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-3XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003008,
+        "product_id": 15980001000030,
+        "title": "4X-Large",
+        "option1": "4X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-4XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      },
+      {
+        "id": 610003009,
+        "product_id": 15980001000030,
+        "title": "5X-Large",
+        "option1": "5X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-5XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 8720003001,
+          "product_id": 15980001000030,
+          "position": 1,
+          "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/dover-400-hoodie-front.png"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/dover-400-hoodie-front.png",
+    "startingPrice": "44.99"
+  },
+  {
     "id": 15975639318912,
     "title": "Original SWPA NIGHT PATROL HOODIE.",
     "handle": "original-swpa-night-patrol-hoodie",

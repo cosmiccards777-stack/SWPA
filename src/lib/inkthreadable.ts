@@ -52,6 +52,11 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
   ],
+  'swpa-dover-400-exclusive-hoodie': [
+    { title: 'Printing Front', src: `${R2_BASE}/dover-400-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/dover-400-back.png` },
+    { title: 'Printing Left Sleeve', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+  ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
     { title: 'Printing Back DTG', src: `${R2_BASE}/7033-7033-back.png` },
