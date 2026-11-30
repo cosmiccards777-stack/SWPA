@@ -393,17 +393,20 @@ export async function sendVipSignupEmails(email: string) {
     <html>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
         <div style="max-width: 560px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; padding: 32px; text-align: center;">
-          <h1 style="font-size: 26px; font-weight: 900; letter-spacing: 2px; margin: 0 0 8px 0; text-transform: uppercase;">WELCOME TO THE SWPA DISPATCH LIST</h1>
+          <h1 style="font-size: 24px; font-weight: 800; letter-spacing: 1.5px; margin: 0 0 10px 0; text-transform: uppercase;">WELCOME TO THE SWPA DISPATCH LIST</h1>
           <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0 0 22px 0;">
-            You&apos;re in! You&apos;ll be first to know whenever new SWPA gear drops. Use your personal code below at checkout for <strong>10% off your order</strong>:
+            You're in! You will be the first to know whenever new SWPA gear, night patrol drops, and restocks arrive. Here is your welcome code for <strong>10% off your first order</strong>:
           </p>
           <div style="background-color: #0d0e11; border: 1px solid #2d3137; border-radius: 10px; padding: 18px; margin-bottom: 22px;">
-            <span style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 4px;">Your 10% Off Code</span>
+            <span style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 4px;">Welcome Code</span>
             <strong style="font-size: 28px; font-family: monospace; letter-spacing: 3px; color: #ffffff;">WELCOME10</strong>
           </div>
-          <a href="https://swpamerch.uk/?code=WELCOME10" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 9999px; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">
+          <a href="https://swpamerch.uk/?code=WELCOME10" style="display: inline-block; background-color: #ffffff; color: #000000; font-weight: 800; text-decoration: none; padding: 14px 28px; border-radius: 9999px; text-transform: uppercase; font-size: 13px; letter-spacing: 1px; margin-bottom: 20px;">
             Claim 10% Off Now →
           </a>
+          <p style="color: #6b7280; font-size: 11px; line-height: 1.5; margin: 0;">
+            Tip: Move this email to your Primary tab or add sales@swpamerch.uk to your contacts so you never miss limited member announcements.
+          </p>
         </div>
       </body>
     </html>
@@ -412,13 +415,13 @@ export async function sendVipSignupEmails(email: string) {
   await Promise.allSettled([
     sendEmailViaResendRest({
       to: [email],
-      subject: 'Your 10% Off Code Inside: WELCOME10 — SWPA Merch',
+      subject: 'Your SWPA Welcome Code',
       html: subscriberHtml,
     }),
     sendEmailViaResendRest({
       to: ['sales@swpamerch.uk'],
-      subject: `[NEW VIP SUBSCRIBER] ${email}`,
-      html: `<p style="font-family:sans-serif;">New VIP Dispatch List subscriber: <strong>${email}</strong><br>Sent automatic <code>WELCOME10</code> welcome email.</p>`,
+      subject: `[VIP SUBSCRIBER] ${email}`,
+      html: `<p style="font-family:sans-serif;">New VIP subscriber saved for future drop broadcasts: <strong>${email}</strong><br>Code dispatched: <code>WELCOME10</code></p>`,
     }),
   ]);
 }
