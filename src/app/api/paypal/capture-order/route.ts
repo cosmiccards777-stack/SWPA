@@ -195,6 +195,7 @@ export async function POST(req: Request) {
         customerName: shipping.fullName,
         orderNumber: generatedOrderNumber,
         total: capturedValue,
+        bccTrustpilot: isPayPalLive,
         shippingAddress: {
           address1: shipping.address1,
           city: shipping.city,

@@ -5,6 +5,7 @@ interface OrderConfirmationEmailParams {
   customerName: string;
   orderNumber: string;
   total: number | string;
+  bccTrustpilot?: boolean;
   shippingAddress: {
     address1: string;
     city: string;
@@ -19,6 +20,8 @@ interface OrderConfirmationEmailParams {
   }>;
 }
 
+const TRUSTPILOT_AFS_BCC = 'swpamerch.uk+7c095f660e@invite.trustpilot.com';
+
 interface DispatchEmailParams {
   to: string;
   customerName: string;
@@ -30,6 +33,7 @@ interface DispatchEmailParams {
 
 async function sendEmailViaResendRest(params: {
   to: string[];
+  bcc?: string[];
   subject: string;
   html: string;
   replyTo?: string;
@@ -47,6 +51,7 @@ async function sendEmailViaResendRest(params: {
     subject: params.subject,
     html: params.html,
   };
+  if (params.bcc && params.bcc.length > 0) body.bcc = params.bcc;
   if (params.replyTo) body.reply_to = params.replyTo;
   if (params.scheduledAt) body.scheduled_at = params.scheduledAt;
 
@@ -92,12 +97,20 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
     )
     .join('');
 
+  // Official Trustpilot AFS structured data snippet so Trustpilot parses exact customer name, email & order ref
+  const trustpilotJson = JSON.stringify({
+    recipientName: params.customerName,
+    recipientEmail: params.to,
+    referenceId: params.orderNumber,
+  });
+
   const html = `
     <!DOCTYPE html>
     <html>
       <head>
         <meta charset="utf-8">
         <title>Order Confirmation #${params.orderNumber}</title>
+        <script type="application/json+trustpilot">${trustpilotJson}</script>
       </head>
       <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; overflow: hidden; padding: 32px;">
@@ -155,6 +168,7 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
 
   return sendEmailViaResendRest({
     to: [params.to],
+    bcc: params.bccTrustpilot ? [TRUSTPILOT_AFS_BCC] : undefined,
     subject: `Order Confirmed: #${params.orderNumber}`,
     html: html,
   });
