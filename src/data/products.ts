@@ -6645,9 +6645,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15980001000021,
-    "title": "SWPA Classic Crest Trucker Cap",
+    "title": "SWPA Classic Crest Cap",
     "handle": "swpa-classic-trucker-cap",
-    "body_html": "<p>High-profile foam front trucker cap featuring the crisp DTF-printed Southwest Patriots Alliance Classic Crest.</p><ul><li>High-profile polyester foam front with curved peak</li><li>Breathable 100% recycled polyester mesh back</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
+    "body_html": "<p>Premium lightweight outdoor cap made from 100% recycled quick-dry nylon, featuring the crisp DTF-printed Southwest Patriots Alliance Classic Crest on the front panel.</p><ul><li>Unstructured mid-profile single front panel</li><li>100% recycled quick-dry nylon with tonal under-peak lining</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "tags": [
@@ -6662,29 +6662,19 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Colour",
         "position": 1,
         "values": [
-          "Black",
-          "Ecru"
+          "Black"
         ]
       }
     ],
     "images": [
       {
-        "id": 8720002101,
+        "id": 8720002111,
         "product_id": 15980001000021,
         "position": 1,
-        "alt": "SWPA Classic Crest Trucker Cap Black",
+        "alt": "SWPA Classic Crest Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-classic-black.png"
-      },
-      {
-        "id": 8720002102,
-        "product_id": 15980001000021,
-        "position": 2,
-        "alt": "SWPA Classic Crest Trucker Cap Ecru",
-        "width": 1024,
-        "height": 1200,
-        "src": "/images/products/cap-classic-ecru.png"
+        "src": "/images/products/cap-surf-classic-black.png"
       }
     ],
     "variants": [
@@ -6695,52 +6685,30 @@ const ALL_PRODUCTS: Product[] = [
         "option1": "Black",
         "option2": null,
         "option3": null,
-        "sku": "AS-1161-BLK",
-        "price": "22.99",
+        "sku": "AS-1114-BLK",
+        "price": "25.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
         "featured_image": {
-          "id": 8720002101,
+          "id": 8720002111,
           "product_id": 15980001000021,
           "position": 1,
-          "alt": "SWPA Classic Crest Trucker Cap Black",
+          "alt": "SWPA Classic Crest Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-classic-black.png"
-        }
-      },
-      {
-        "id": 610002102,
-        "product_id": 15980001000021,
-        "title": "Ecru",
-        "option1": "Ecru",
-        "option2": null,
-        "option3": null,
-        "sku": "AS-1161-ECR",
-        "price": "22.99",
-        "requires_shipping": true,
-        "taxable": true,
-        "available": true,
-        "featured_image": {
-          "id": 8720002102,
-          "product_id": 15980001000021,
-          "position": 2,
-          "alt": "SWPA Classic Crest Trucker Cap Ecru",
-          "width": 1024,
-          "height": 1200,
-          "src": "/images/products/cap-classic-ecru.png"
+          "src": "/images/products/cap-surf-classic-black.png"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-classic-black.png",
-    "startingPrice": "22.99"
+    "featuredImage": "/images/products/cap-surf-classic-black.png",
+    "startingPrice": "25.99"
   },
   {
     "id": 15980001000022,
-    "title": "SWPA Women's Lioness Trucker Cap",
+    "title": "SWPA Women's Lioness Cap",
     "handle": "swpa-womens-lioness-trucker-cap",
-    "body_html": "<p>High-profile foam front trucker cap featuring the crisp DTF-printed SW Patriots Women Lioness Crest.</p><ul><li>High-profile polyester foam front with curved peak</li><li>Breathable 100% recycled polyester mesh back</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
+    "body_html": "<p>Premium lightweight outdoor cap made from 100% recycled quick-dry nylon, featuring the crisp DTF-printed SW Patriots Women Lioness Crest on the front panel.</p><ul><li>Available in Bubblegum Pink &amp; Black</li><li>Unstructured mid-profile single front panel</li><li>100% recycled quick-dry nylon with tonal under-peak lining</li><li>Adjustable plastic snapback closure (One Size Fits All)</li><li>Crisp high-definition DTF front print</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "tags": [
@@ -6755,79 +6723,79 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Colour",
         "position": 1,
         "values": [
-          "Black",
-          "Ecru"
+          "Bubblegum Pink",
+          "Black"
         ]
       }
     ],
     "images": [
       {
-        "id": 8720002201,
+        "id": 8720002211,
         "product_id": 15980001000022,
         "position": 1,
-        "alt": "SWPA Women's Lioness Trucker Cap Black",
+        "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-lioness-black.png"
+        "src": "/images/products/cap-surf-lioness-pink.png"
       },
       {
-        "id": 8720002202,
+        "id": 8720002212,
         "product_id": 15980001000022,
         "position": 2,
-        "alt": "SWPA Women's Lioness Trucker Cap Ecru",
+        "alt": "SWPA Women's Lioness Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-lioness-ecru.png"
+        "src": "/images/products/cap-surf-lioness-black.png"
       }
     ],
     "variants": [
       {
         "id": 610002201,
         "product_id": 15980001000022,
-        "title": "Black",
-        "option1": "Black",
+        "title": "Bubblegum Pink",
+        "option1": "Bubblegum Pink",
         "option2": null,
         "option3": null,
-        "sku": "AS-1161-BLK",
-        "price": "22.99",
+        "sku": "AS-1114-BUB",
+        "price": "25.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
         "featured_image": {
-          "id": 8720002201,
+          "id": 8720002211,
           "product_id": 15980001000022,
           "position": 1,
-          "alt": "SWPA Women's Lioness Trucker Cap Black",
+          "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-lioness-black.png"
+          "src": "/images/products/cap-surf-lioness-pink.png"
         }
       },
       {
         "id": 610002202,
         "product_id": 15980001000022,
-        "title": "Ecru",
-        "option1": "Ecru",
+        "title": "Black",
+        "option1": "Black",
         "option2": null,
         "option3": null,
-        "sku": "AS-1161-ECR",
-        "price": "22.99",
+        "sku": "AS-1114-BLK",
+        "price": "25.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
         "featured_image": {
-          "id": 8720002202,
+          "id": 8720002212,
           "product_id": 15980001000022,
           "position": 2,
-          "alt": "SWPA Women's Lioness Trucker Cap Ecru",
+          "alt": "SWPA Women's Lioness Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-lioness-ecru.png"
+          "src": "/images/products/cap-surf-lioness-black.png"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-lioness-black.png",
-    "startingPrice": "22.99"
+    "featuredImage": "/images/products/cap-surf-lioness-pink.png",
+    "startingPrice": "25.99"
   },
   {
     "id": 15980001000023,
@@ -8202,7 +8170,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-black.png"
+        "src": "/images/products/baby-bodysuit-black.png?v=2"
       },
       {
         "id": 8720002802,
@@ -8211,7 +8179,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Blue Soul",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-blue.png"
+        "src": "/images/products/baby-bodysuit-blue.png?v=2"
       },
       {
         "id": 8720002803,
@@ -8220,7 +8188,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Cotton Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-pink.png"
+        "src": "/images/products/baby-bodysuit-pink.png?v=2"
       }
     ],
     "variants": [
@@ -8243,7 +8211,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png"
+          "src": "/images/products/baby-bodysuit-black.png?v=2"
         }
       },
       {
@@ -8265,7 +8233,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png"
+          "src": "/images/products/baby-bodysuit-black.png?v=2"
         }
       },
       {
@@ -8287,7 +8255,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png"
+          "src": "/images/products/baby-bodysuit-black.png?v=2"
         }
       },
       {
@@ -8309,7 +8277,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png"
+          "src": "/images/products/baby-bodysuit-black.png?v=2"
         }
       },
       {
@@ -8331,7 +8299,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png"
+          "src": "/images/products/baby-bodysuit-blue.png?v=2"
         }
       },
       {
@@ -8353,7 +8321,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png"
+          "src": "/images/products/baby-bodysuit-blue.png?v=2"
         }
       },
       {
@@ -8375,7 +8343,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png"
+          "src": "/images/products/baby-bodysuit-blue.png?v=2"
         }
       },
       {
@@ -8397,7 +8365,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png"
+          "src": "/images/products/baby-bodysuit-blue.png?v=2"
         }
       },
       {
@@ -8419,7 +8387,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png"
+          "src": "/images/products/baby-bodysuit-pink.png?v=2"
         }
       },
       {
@@ -8441,7 +8409,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png"
+          "src": "/images/products/baby-bodysuit-pink.png?v=2"
         }
       },
       {
@@ -8463,7 +8431,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png"
+          "src": "/images/products/baby-bodysuit-pink.png?v=2"
         }
       },
       {
@@ -8485,11 +8453,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png"
+          "src": "/images/products/baby-bodysuit-pink.png?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/baby-bodysuit-black.png",
+    "featuredImage": "/images/products/baby-bodysuit-black.png?v=2",
     "startingPrice": "17.99"
   }
 ];

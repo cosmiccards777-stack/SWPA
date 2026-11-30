@@ -34,12 +34,26 @@ export interface Collection {
   filter: (p: Product) => boolean;
 }
 
+export function isKidsOrBaby(p: Product): boolean {
+  const title = p.title.toLowerCase();
+  const handle = p.handle.toLowerCase();
+  const tags = (p.tags || []).map((t) => t.toLowerCase());
+  return (
+    title.includes('kids') ||
+    title.includes('baby') ||
+    handle.includes('kids') ||
+    handle.includes('baby') ||
+    tags.includes('kids') ||
+    tags.includes('baby')
+  );
+}
+
 export const COLLECTIONS: Collection[] = [
   {
     slug: 'all',
     title: 'All Products',
     navLabel: 'Shop All',
-    description: 'The full SWPA range — apparel, accessories and car stickers.',
+    description: 'The full SWPA range — apparel, kids & baby, accessories and car stickers.',
     filter: () => true,
   },
   {
@@ -47,16 +61,23 @@ export const COLLECTIONS: Collection[] = [
     title: "Men's",
     navLabel: "Men's",
     description: "Men's and unisex SWPA apparel — Night Patrol hoodies, tees, polos, joggers and stretch cargos.",
-    // Men's = men's-cut + unisex apparel. Never women's-cut garments.
-    filter: (p) => getCategory(p) !== 'accessories' && getGender(p) !== 'womens',
+    // Men's = men's-cut + unisex adult apparel. Never women's or kids/baby items.
+    filter: (p) => !isKidsOrBaby(p) && getCategory(p) !== 'accessories' && getGender(p) !== 'womens',
   },
   {
     slug: 'womens',
     title: "Women's",
     navLabel: "Women's",
-    description: "Women's-fit SWPA apparel — Lioness Edition hoodies, fitted tees and stretch cargo trousers.",
-    // Women's = women's-cut garments only.
-    filter: (p) => getGender(p) === 'womens',
+    description: "Women's-fit SWPA apparel — Lioness Edition hoodies, fitted tees, caps and stretch cargo trousers.",
+    // Women's = women's-cut adult garments only. Never kids/baby items.
+    filter: (p) => !isKidsOrBaby(p) && getGender(p) === 'womens',
+  },
+  {
+    slug: 'kids',
+    title: 'Kids & Baby',
+    navLabel: 'Kids & Baby',
+    description: 'Zero-VAT SWPA hoodies, sweatshirts, t-shirts and organic baby bodysuits for mini patriots.',
+    filter: (p) => isKidsOrBaby(p),
   },
   {
     slug: 'tees',
@@ -89,7 +110,7 @@ export const COLLECTIONS: Collection[] = [
 ];
 
 /** Order of links in the main navigation. */
-export const NAV_SLUGS = ['mens', 'womens', 'tees', 'hoodies', 'bottoms', 'accessories'];
+export const NAV_SLUGS = ['mens', 'womens', 'kids', 'tees', 'hoodies', 'bottoms', 'accessories'];
 
 export const ALIASES: Record<string, string> = {
   't-shirts': 'tees',
@@ -97,6 +118,8 @@ export const ALIASES: Record<string, string> = {
   'tee': 'tees',
   'men': 'mens',
   'women': 'womens',
+  'baby': 'kids',
+  'kids-and-baby': 'kids',
   'joggers': 'bottoms',
   'jogger': 'bottoms',
   'cargo': 'bottoms',

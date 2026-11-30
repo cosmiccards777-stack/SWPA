@@ -122,10 +122,10 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/travel-mug-classic-crest-220x80mm.png` },
   ],
   'swpa-classic-trucker-cap': [
-    { title: 'Printing Front', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
+    { title: 'Printing Front - DTF', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
   ],
   'swpa-womens-lioness-trucker-cap': [
-    { title: 'Printing Front', src: `${R2_BASE}/womens-cargo-crest-100x100mm.png` },
+    { title: 'Printing Front - DTF', src: `${R2_BASE}/womens-cargo-crest-100x100mm.png` },
   ],
   'swpa-bottle-opener-keyring': {
     front: `${R2_BASE}/swpa-printed-tracksuit-bottoms-front-right-leg.png`,
@@ -192,6 +192,7 @@ const INKTHREADABLE_SKU_PREFIXES = [
   'JH030',       // AWDis Kids Sweatshirt (JH030B)
   'JH120',       // AWDis 440gsm Heavyweight Hoodie
   'JH128',       // AWDis Heavyweight Joggers
+  'AS-1114',     // AS Colour Surf Cap (DTF)
   'AS-1161',     // AS Colour Frame Foam Trucker Cap (DTF)
   'AT002J',      // AWDis Kids 180 T-Shirt (Zero VAT)
   'STUB103',     // Stanley/Stella Organic Baby Bodysuit (Zero VAT, Front DTF only)

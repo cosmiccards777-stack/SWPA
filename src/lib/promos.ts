@@ -87,7 +87,7 @@ export function calculateDiscounts(
     if (h.includes('sticker') || s.startsWith('STICKER')) {
       stickerQty += qty;
     }
-    if (h.includes('cap') || h.includes('snood') || h.includes('travel-mug') || s.startsWith('AS-1161') || s.startsWith('BB900') || s.startsWith('TRA-STL')) {
+    if (h.includes('cap') || h.includes('snood') || h.includes('travel-mug') || s.startsWith('AS-1114') || s.startsWith('AS-1161') || s.startsWith('BB900') || s.startsWith('TRA-STL')) {
       winterAccessoryQty += qty;
     }
     if (h.includes('mug') || s.startsWith('MUG') || s.startsWith('TRA-STL')) {
