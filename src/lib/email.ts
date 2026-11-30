@@ -449,3 +449,39 @@ export async function sendBulkOrderInquiryEmail(params: {
     html,
   });
 }
+
+/**
+ * Forwards Ambassador Programme applications straight to sales@swpamerch.uk
+ */
+export async function sendAmbassadorApplicationEmail(params: {
+  name: string;
+  email: string;
+  handle: string;
+  platform: string;
+  audience: string;
+  desiredCode?: string;
+  notes?: string;
+}) {
+  const html = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #111827;">
+      <h2 style="margin: 0 0 12px 0;">New SWPA Ambassador Application — ${params.name}</h2>
+      <p style="font-size: 14px; line-height: 1.6;">
+        <strong>Name:</strong> ${params.name}<br>
+        <strong>Email:</strong> ${params.email}<br>
+        <strong>Primary Platform:</strong> ${params.platform}<br>
+        <strong>Social Handle / Page Link:</strong> ${params.handle}<br>
+        <strong>Audience Size:</strong> ${params.audience}<br>
+        <strong>Preferred Referral Tag (?ref=):</strong> ${params.desiredCode || 'Not specified'}
+      </p>
+      ${params.notes ? `<div style="background:#f3f4f6;padding:12px 16px;border-radius:8px;font-size:14px;"><strong>How they plan to promote SWPA Merch:</strong><br>${params.notes}</div>` : ''}
+      <p style="font-size: 12px; color: #6b7280; margin-top: 16px;">Reply directly to approve them and send their personal link: <code>https://swpamerch.uk/?ref=${(params.desiredCode || params.name).replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}</code></p>
+    </div>
+  `;
+
+  return sendEmailViaResendRest({
+    to: ['sales@swpamerch.uk'],
+    replyTo: params.email,
+    subject: `[AMBASSADOR APPLICATION] ${params.name} (${params.platform})`,
+    html,
+  });
+}

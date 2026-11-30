@@ -91,6 +91,11 @@ export default function Footer() {
                   Group &amp; Bulk Orders (10+)
                 </Link>
               </li>
+              <li>
+                <Link href="/ambassadors" className="hover:text-[#d71920] transition-colors text-[#ffc439]">
+                  Become an Ambassador (Earn 10%)
+                </Link>
+              </li>
             </ul>
           </div>
 
