@@ -4733,7 +4733,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/classic-t-shirt-back.png"
+        "src": "/images/products/classic-t-shirt-back.png?v=2"
       }
     ],
     "variants": [
@@ -4915,7 +4915,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Fitted T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-fitted-t-shirt-back.png"
+        "src": "/images/products/womens-fitted-t-shirt-back.png?v=2"
       }
     ],
     "variants": [
@@ -5068,7 +5068,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-lioness-tee-front.png"
+        "src": "/images/products/womens-lioness-tee-front.png?v=2"
       },
       {
         "id": 870619950002,
@@ -5076,7 +5076,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Fitted T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-lioness-tee-back.png"
+        "src": "/images/products/womens-lioness-tee-back.png?v=2"
       }
     ],
     "variants": [
@@ -5097,7 +5097,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png"
+          "src": "/images/products/womens-lioness-tee-front.png?v=2"
         }
       },
       {
@@ -5117,7 +5117,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png"
+          "src": "/images/products/womens-lioness-tee-front.png?v=2"
         }
       },
       {
@@ -5137,7 +5137,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png"
+          "src": "/images/products/womens-lioness-tee-front.png?v=2"
         }
       },
       {
@@ -5157,7 +5157,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png"
+          "src": "/images/products/womens-lioness-tee-front.png?v=2"
         }
       },
       {
@@ -5177,11 +5177,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png"
+          "src": "/images/products/womens-lioness-tee-front.png?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/womens-lioness-tee-front.png",
+    "featuredImage": "/images/products/womens-lioness-tee-front.png?v=2",
     "startingPrice": "24.99"
   },
   {
@@ -5227,7 +5227,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Polo Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/classic-polo-back.png"
+        "src": "/images/products/classic-polo-back.png?v=2"
       }
     ],
     "variants": [
