@@ -38,6 +38,7 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   ],
   'swpa-classic-pullover-hoodie': [
     { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
   // STSU207-BLK-* (Connector 2.0 Zip-Up Hoodie — confirmed by Inkthreadable: "Printing Left Chest - DTF", no back print)
   'swpa-printed-zip-up-hoodie': [

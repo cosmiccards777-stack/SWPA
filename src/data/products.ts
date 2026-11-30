@@ -4336,7 +4336,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000001,
     "title": "SWPA Classic Pullover Hoodie",
     "handle": "swpa-classic-pullover-hoodie",
-    "body_html": "<p>Classic heavyweight pullover hoodie featuring the official Southwest Patriots Alliance crest on the left chest.</p><ul><li>Front kangaroo pouch pocket</li><li>Double fabric hood with self-colour drawcords</li><li>Ribbed cuffs and hem</li><li>Soft cotton-faced fabric</li></ul><p><b>Weight:</b> 280 gsm</p>",
+    "body_html": "<p>Heavyweight 2-sided pullover hoodie featuring the official Southwest Patriots Alliance crest on the chest and a full-dimension crest printed large across the back.</p><ul><li>Double-sided print (Chest crest + oversized back crest)</li><li>Front kangaroo pouch pocket</li><li>Double fabric hood with self-colour drawcords</li><li>Ribbed cuffs and hem</li><li>Soft cotton-faced fabric</li></ul><p><b>Weight:</b> 280 gsm</p>",
     "vendor": "SWPA Merch",
     "product_type": "Hoodies",
     "tags": [
@@ -4368,6 +4368,14 @@ const ALL_PRODUCTS: Product[] = [
         "width": 1024,
         "height": 1200,
         "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+      },
+      {
+        "id": 86982128140673,
+        "position": 2,
+        "alt": "SWPA Classic Pullover Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/classic-pullover-hoodie-back.png"
       }
     ],
     "variants": [
@@ -4378,12 +4386,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-S",
-        "price": "32.99",
+        "price": "36.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "26.99",
-        "exact_new_price": "26.99",
+        "old_price": "32.99",
+        "exact_new_price": "36.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4400,12 +4408,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-M",
-        "price": "32.99",
+        "price": "36.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "26.99",
-        "exact_new_price": "26.99",
+        "old_price": "32.99",
+        "exact_new_price": "36.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4422,12 +4430,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-L",
-        "price": "32.99",
+        "price": "36.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "26.99",
-        "exact_new_price": "26.99",
+        "old_price": "32.99",
+        "exact_new_price": "36.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4444,12 +4452,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-XL",
-        "price": "32.99",
+        "price": "36.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "26.99",
-        "exact_new_price": "26.99",
+        "old_price": "32.99",
+        "exact_new_price": "36.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4466,12 +4474,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-2XL",
-        "price": "32.99",
+        "price": "36.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "26.99",
-        "exact_new_price": "26.99",
+        "old_price": "32.99",
+        "exact_new_price": "36.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4488,12 +4496,12 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-3XL",
-        "price": "35.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
-        "old_price": "28.99",
-        "exact_new_price": "28.99",
+        "old_price": "35.99",
+        "exact_new_price": "39.99",
         "featured_image": {
           "id": 86982128140672,
           "position": 1,
@@ -4505,7 +4513,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424",
-    "startingPrice": "32.99"
+    "startingPrice": "36.99"
   },
   {
     "id": 15980001000002,
