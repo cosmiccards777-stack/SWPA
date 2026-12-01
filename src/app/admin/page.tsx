@@ -2,7 +2,7 @@
 
 export const dynamic = 'force-dynamic';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Lock, RefreshCw, Download, Copy, Check, PoundSterling, AlertCircle, LogOut } from 'lucide-react';
 
 interface AdminOrder {
@@ -42,6 +42,29 @@ export default function PrivateAdminDashboard() {
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [selectedMonth, setSelectedMonth] = useState<string>(new Date().toISOString().slice(0, 7));
   const [includeUnpaid, setIncludeUnpaid] = useState(false);
+
+  // Partner profit-share percentage (defaults to 10% You / 90% Chris; one-click switch to 15% / 85% in New Year)
+  const [yourSharePct, setYourSharePct] = useState<number>(10);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('swpa_admin_share_pct');
+      const parsed = saved ? Number(saved) : NaN;
+      if (!isNaN(parsed) && parsed >= 0 && parsed <= 100) {
+        setYourSharePct(parsed);
+      }
+    } catch {}
+  }, []);
+
+  const updateSharePct = (pct: number) => {
+    const clamped = Math.max(0, Math.min(100, pct));
+    setYourSharePct(clamped);
+    try {
+      localStorage.setItem('swpa_admin_share_pct', String(clamped));
+    } catch {}
+  };
+
+  const chrisSharePct = Number((100 - yourSharePct).toFixed(2));
 
   // Manual monthly adjustments (saved cleanly in state for P&L precision)
   const [extraRevenue, setExtraRevenue] = useState('0');
@@ -116,8 +139,10 @@ export default function PrivateAdminDashboard() {
     const totalRevenue = grossOrders + extra;
     const netProfit = totalRevenue - inkCost - paypalFees - ref - opex - amb;
     const distributable = Math.max(0, netProfit - buf);
-    const chrisShare = distributable * 0.7;
-    const yourShare = distributable * 0.3;
+    const chrisShare = distributable * (chrisSharePct / 100);
+    const yourShare = distributable * (yourSharePct / 100);
+    const yourShareAt15 = distributable * 0.15;
+    const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
 
     return {
       orderCount: filteredOrders.length,
@@ -130,28 +155,30 @@ export default function PrivateAdminDashboard() {
       amb,
       buf,
       netProfit,
+      profitMargin,
       distributable,
       chrisShare,
       yourShare,
+      yourShareAt15,
     };
-  }, [filteredOrders, extraRevenue, refunds, operatingExpenses, ambassadorPayouts, workingBuffer]);
+  }, [filteredOrders, extraRevenue, refunds, operatingExpenses, ambassadorPayouts, workingBuffer, yourSharePct, chrisSharePct]);
 
   const copySummary = () => {
     const text = [
       `SWPA Merch — Monthly Profit & Loss (${formatMonthLabel(selectedMonth)})`,
       `Orders: ${totals.orderCount} (${totals.unitCount} items)`,
       `Gross Revenue: £${totals.totalRevenue.toFixed(2)}`,
-      `Inkthreadable Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}`,
+      `Supplier Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}`,
       `Est. PayPal Fees: -£${totals.paypalFees.toFixed(2)}`,
       totals.ref > 0 ? `Refunds: -£${totals.ref.toFixed(2)}` : null,
       totals.opex > 0 ? `Operating Expenses: -£${totals.opex.toFixed(2)}` : null,
       totals.amb > 0 ? `Ambassador Commissions: -£${totals.amb.toFixed(2)}` : null,
-      `Net Profit: £${totals.netProfit.toFixed(2)}`,
+      `Net Profit: £${totals.netProfit.toFixed(2)} (${totals.profitMargin.toFixed(1)}% margin)`,
       totals.buf > 0 ? `Retained Working Buffer: -£${totals.buf.toFixed(2)}` : null,
       `---`,
       `Distributable Profit: £${totals.distributable.toFixed(2)}`,
-      `Christopher Smith (70%): £${totals.chrisShare.toFixed(2)}`,
-      `Your Share (30%): £${totals.yourShare.toFixed(2)}`,
+      `Chris (${chrisSharePct}%): £${totals.chrisShare.toFixed(2)}`,
+      `Your Share (${yourSharePct}%): £${totals.yourShare.toFixed(2)}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -162,20 +189,39 @@ export default function PrivateAdminDashboard() {
   };
 
   const exportCsv = () => {
-    const header = ['Order ID', 'SWPA Ref', 'Date', 'Customer', 'Country', 'Status', 'Units', 'Gross Paid', 'Inkthreadable Cost', 'Est PayPal Fee', 'Est Net Profit'];
-    const rows = filteredOrders.map((o) => [
-      o.id,
-      o.externalId,
-      o.createdAt,
-      `"${o.buyer.replace(/"/g, '""')}"`,
-      `"${o.country}"`,
-      o.status,
-      o.itemCount,
-      o.estGrossPaid.toFixed(2),
-      o.inkTotal.toFixed(2),
-      o.estPayPalFee.toFixed(2),
-      o.estNetProfit.toFixed(2),
-    ]);
+    const header = [
+      'Order ID',
+      'SWPA Ref',
+      'Date',
+      'Customer',
+      'Country',
+      'Status',
+      'Units',
+      'Gross Paid',
+      'Supplier Cost',
+      'Est PayPal Fee',
+      'Est Net Profit',
+      `Chris (${chrisSharePct}%)`,
+      `You (${yourSharePct}%)`,
+    ];
+    const rows = filteredOrders.map((o) => {
+      const posProfit = Math.max(0, o.estNetProfit);
+      return [
+        o.id,
+        o.externalId,
+        o.createdAt,
+        `"${o.buyer.replace(/"/g, '""')}"`,
+        `"${o.country}"`,
+        o.status,
+        o.itemCount,
+        o.estGrossPaid.toFixed(2),
+        o.inkTotal.toFixed(2),
+        o.estPayPalFee.toFixed(2),
+        o.estNetProfit.toFixed(2),
+        (posProfit * (chrisSharePct / 100)).toFixed(2),
+        (posProfit * (yourSharePct / 100)).toFixed(2),
+      ];
+    });
     const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -234,10 +280,30 @@ export default function PrivateAdminDashboard() {
         <div>
           <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Private Internal Accounting</span>
           <h1 className="text-4xl sm:text-5xl font-bebas uppercase tracking-wider text-white leading-none mt-1">
-            SWPA PROFIT &amp; 70/30 WITHDRAWAL CALCULATOR
+            SWPA PROFIT &amp; {chrisSharePct}/{yourSharePct} PARTNER TRACKER
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center bg-[#141618] border border-[#454a52] rounded p-0.5 text-[11px] font-bold">
+            <button
+              type="button"
+              onClick={() => updateSharePct(10)}
+              className={`px-2.5 py-1.5 rounded transition-colors ${
+                yourSharePct === 10 ? 'bg-emerald-500 text-black font-black' : 'text-[#c5c9cf] hover:text-white'
+              }`}
+            >
+              10% Tier
+            </button>
+            <button
+              type="button"
+              onClick={() => updateSharePct(15)}
+              className={`px-2.5 py-1.5 rounded transition-colors ${
+                yourSharePct === 15 ? 'bg-emerald-500 text-black font-black' : 'text-[#c5c9cf] hover:text-white'
+              }`}
+            >
+              15% Tier
+            </button>
+          </div>
           <select
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
@@ -265,26 +331,42 @@ export default function PrivateAdminDashboard() {
         </div>
       </div>
 
-      {/* 70 / 30 Withdrawal Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Revenue, Net Profit & Partner Share Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-xl bg-[#141618] border-2 border-[#33373e] p-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#aeb2b8]">Total Revenue</span>
+          <div className="text-5xl font-bebas text-white mt-2">£{totals.totalRevenue.toFixed(2)}</div>
+          <p className="text-xs text-[#8f959d] mt-1">
+            {totals.orderCount} paid orders • {totals.unitCount} items
+          </p>
+        </div>
+
         <div className="rounded-xl bg-[#141618] border-2 border-[#33373e] p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-[#aeb2b8]">Net Distributable Profit</span>
           <div className="text-5xl font-bebas text-white mt-2">£{totals.distributable.toFixed(2)}</div>
           <p className="text-xs text-[#8f959d] mt-1">
-            {totals.orderCount} paid orders • {totals.unitCount} items • Gross £{totals.totalRevenue.toFixed(2)}
+            {totals.profitMargin.toFixed(1)}% margin • Costs £{(totals.inkCost + totals.paypalFees).toFixed(2)}
           </p>
         </div>
 
         <div className="rounded-xl bg-[#111827] border-2 border-[#2563eb]/50 p-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-300">Christopher Smith — 70% Withdrawal</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
+            Chris — {chrisSharePct}% Share
+          </span>
           <div className="text-5xl font-bebas text-white mt-2">£{totals.chrisShare.toFixed(2)}</div>
-          <p className="text-xs text-blue-200/70 mt-1">Majority Partner share for {formatMonthLabel(selectedMonth)}</p>
+          <p className="text-xs text-blue-200/70 mt-1">Owner share for {formatMonthLabel(selectedMonth)}</p>
         </div>
 
         <div className="rounded-xl bg-[#0d1f18] border-2 border-emerald-500/60 p-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Your Withdrawal — 30% Share</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+            Your Share — {yourSharePct}%
+          </span>
           <div className="text-5xl font-bebas text-emerald-400 mt-2">£{totals.yourShare.toFixed(2)}</div>
-          <p className="text-xs text-emerald-200/70 mt-1">Due within 7 working days of month-end</p>
+          <p className="text-xs text-emerald-200/70 mt-1">
+            {yourSharePct === 10
+              ? `At 15% New Year tier: £${totals.yourShareAt15.toFixed(2)}`
+              : `15% growth tier active (${formatMonthLabel(selectedMonth)})`}
+          </p>
         </div>
       </div>
 
@@ -376,26 +458,33 @@ export default function PrivateAdminDashboard() {
                 <th className="px-4 py-3 text-right">Inkthreadable</th>
                 <th className="px-4 py-3 text-right">Est. PayPal</th>
                 <th className="px-4 py-3 text-right">Est. Profit</th>
+                <th className="px-4 py-3 text-right text-blue-300">Chris ({chrisSharePct}%)</th>
+                <th className="px-4 py-3 text-right text-emerald-300">You ({yourSharePct}%)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#23262a]">
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-[#8f959d]">No paid orders found for {formatMonthLabel(selectedMonth)}.</td>
+                  <td colSpan={10} className="px-4 py-10 text-center text-[#8f959d]">No paid orders found for {formatMonthLabel(selectedMonth)}.</td>
                 </tr>
               ) : (
-                filteredOrders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#1a1d22]">
-                    <td className="px-4 py-3 font-mono text-white">#{o.id}</td>
-                    <td className="px-4 py-3 text-[#c5c9cf]">{o.createdAt.slice(0, 10)}</td>
-                    <td className="px-4 py-3 text-white font-semibold">{o.buyer} <span className="text-[#8f959d] font-normal">({o.itemCount})</span></td>
-                    <td className="px-4 py-3"><span className="px-2 py-0.5 rounded bg-[#23272f] text-emerald-400 uppercase text-[10px] font-bold">{o.status}</span></td>
-                    <td className="px-4 py-3 text-right text-white font-bold">£{o.estGrossPaid.toFixed(2)}</td>
-                    <td className="px-4 py-3 text-right text-red-300">-£{o.inkTotal.toFixed(2)}</td>
-                    <td className="px-4 py-3 text-right text-red-300">-£{o.estPayPalFee.toFixed(2)}</td>
-                    <td className="px-4 py-3 text-right text-emerald-400 font-bold">£{o.estNetProfit.toFixed(2)}</td>
-                  </tr>
-                ))
+                filteredOrders.map((o) => {
+                  const posProfit = Math.max(0, o.estNetProfit);
+                  return (
+                    <tr key={o.id} className="hover:bg-[#1a1d22]">
+                      <td className="px-4 py-3 font-mono text-white">#{o.id}</td>
+                      <td className="px-4 py-3 text-[#c5c9cf]">{o.createdAt.slice(0, 10)}</td>
+                      <td className="px-4 py-3 text-white font-semibold">{o.buyer} <span className="text-[#8f959d] font-normal">({o.itemCount})</span></td>
+                      <td className="px-4 py-3"><span className="px-2 py-0.5 rounded bg-[#23272f] text-emerald-400 uppercase text-[10px] font-bold">{o.status}</span></td>
+                      <td className="px-4 py-3 text-right text-white font-bold">£{o.estGrossPaid.toFixed(2)}</td>
+                      <td className="px-4 py-3 text-right text-red-300">-£{o.inkTotal.toFixed(2)}</td>
+                      <td className="px-4 py-3 text-right text-red-300">-£{o.estPayPalFee.toFixed(2)}</td>
+                      <td className="px-4 py-3 text-right text-white font-bold">£{o.estNetProfit.toFixed(2)}</td>
+                      <td className="px-4 py-3 text-right text-blue-300 font-semibold">£{(posProfit * (chrisSharePct / 100)).toFixed(2)}</td>
+                      <td className="px-4 py-3 text-right text-emerald-400 font-bold">£{(posProfit * (yourSharePct / 100)).toFixed(2)}</td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
