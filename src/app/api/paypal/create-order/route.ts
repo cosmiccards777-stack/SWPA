@@ -89,7 +89,7 @@ export async function POST(req: Request) {
 
     const rawPayPalItemTotal = Number((discounts.goodsSubtotal + supporterBoost).toFixed(2));
 
-    // Server-enforced UK vs USA shipping logic (Free shipping >=£50 checks post-discount goods subtotal and is strictly UK-only!)
+    // Server-enforced UK vs USA shipping logic (Free shipping >= UK_FREE_SHIPPING_THRESHOLD (£60) checks post-discount goods subtotal and is strictly UK-only!)
     const shippingQuote = calculateShipping({
       countryCode,
       subtotal: discounts.netGoodsSubtotal,

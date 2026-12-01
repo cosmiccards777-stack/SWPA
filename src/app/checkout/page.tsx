@@ -278,7 +278,7 @@ function CheckoutContent() {
                 </div>
                 {countryCode === 'US' && (
                   <p className="mt-2 text-[11px] text-[#c5c9cf] bg-[#0a0b0d] border border-[#2d3137] rounded px-3 py-2">
-                    <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Free delivery over £50 applies to UK orders only. Any US import duties or customs fees are the buyer&apos;s responsibility. PayPal automatically converts GBP to USD at checkout.
+                    <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Any US import duties or customs fees are the buyer&apos;s responsibility. PayPal automatically converts GBP to USD at checkout.
                   </p>
                 )}
               </div>

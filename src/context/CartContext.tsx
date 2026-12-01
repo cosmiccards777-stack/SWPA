@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { PRODUCTS } from '@/data/products';
+import { UK_FREE_SHIPPING_THRESHOLD, UK_STANDARD_SHIPPING_FEE } from '@/lib/shipping';
 
 export interface CartItem {
   id: string; // unique cart item id: `${productId}-${variantId}`
@@ -35,8 +36,8 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const FREE_SHIPPING_THRESHOLD = 60.0;
-const STANDARD_SHIPPING_FEE = 4.99;
+const FREE_SHIPPING_THRESHOLD = UK_FREE_SHIPPING_THRESHOLD;
+const STANDARD_SHIPPING_FEE = UK_STANDARD_SHIPPING_FEE;
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);

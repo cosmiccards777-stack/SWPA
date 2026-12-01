@@ -370,7 +370,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 1,
@@ -412,7 +412,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 2,
@@ -454,7 +454,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 3,
@@ -496,7 +496,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 4,
@@ -538,7 +538,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 5,
@@ -580,7 +580,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 6,
@@ -776,7 +776,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15969930215808,
@@ -820,7 +820,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 1,
@@ -860,7 +860,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 2,
@@ -900,7 +900,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 3,
@@ -940,7 +940,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 4,
@@ -980,7 +980,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 5,
@@ -1020,7 +1020,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 6,
@@ -1102,7 +1102,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 8,
@@ -1144,7 +1144,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 9,
@@ -1186,7 +1186,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 10,
@@ -1228,7 +1228,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 11,
@@ -1270,7 +1270,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 12,
@@ -1312,7 +1312,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 13,
@@ -1478,7 +1478,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 17,
@@ -1518,7 +1518,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 18,
@@ -1558,7 +1558,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 19,
@@ -1598,7 +1598,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 20,
@@ -1638,7 +1638,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 21,
@@ -1678,7 +1678,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 22,
@@ -1828,7 +1828,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15980001000016,
@@ -1866,7 +1866,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 1,
@@ -1895,7 +1895,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 2,
@@ -1924,7 +1924,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 3,
@@ -1953,7 +1953,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 4,
@@ -1982,7 +1982,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 5,
@@ -2011,7 +2011,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-pink-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 6,
@@ -2069,7 +2069,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 8,
@@ -2098,7 +2098,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 9,
@@ -2127,7 +2127,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 10,
@@ -2156,7 +2156,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 11,
@@ -2185,7 +2185,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 12,
@@ -2214,7 +2214,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-black-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 13,
@@ -2330,7 +2330,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 17,
@@ -2359,7 +2359,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 18,
@@ -2388,7 +2388,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 19,
@@ -2417,7 +2417,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 20,
@@ -2446,7 +2446,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 21,
@@ -2475,7 +2475,7 @@ const ALL_PRODUCTS: Product[] = [
           "src": "/images/products/womens-classic-hoodie-lavender-front.png"
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 22,
@@ -2580,7 +2580,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "/images/products/womens-classic-hoodie-pink-front.png",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15969930150272,
@@ -2624,7 +2624,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 1,
@@ -2664,7 +2664,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 2,
@@ -2704,7 +2704,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 3,
@@ -2744,7 +2744,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 4,
@@ -2784,7 +2784,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 5,
@@ -2824,7 +2824,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 6,
@@ -2906,7 +2906,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 8,
@@ -2948,7 +2948,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 9,
@@ -2990,7 +2990,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 10,
@@ -3032,7 +3032,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 11,
@@ -3074,7 +3074,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 12,
@@ -3116,7 +3116,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 13,
@@ -3282,7 +3282,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 17,
@@ -3322,7 +3322,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 18,
@@ -3362,7 +3362,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 19,
@@ -3402,7 +3402,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 20,
@@ -3442,7 +3442,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 21,
@@ -3482,7 +3482,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 22,
@@ -3632,7 +3632,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15969929429376,
@@ -3678,7 +3678,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 1,
@@ -3720,7 +3720,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 2,
@@ -3762,7 +3762,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 3,
@@ -3804,7 +3804,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 4,
@@ -3846,7 +3846,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 5,
@@ -3888,7 +3888,7 @@ const ALL_PRODUCTS: Product[] = [
           ]
         },
         "available": true,
-        "price": "36.99",
+        "price": "39.99",
         "grams": 200,
         "compare_at_price": null,
         "position": 6,
@@ -4084,7 +4084,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15961085280640,
@@ -5392,7 +5392,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-S",
-        "price": "36.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5414,7 +5414,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-M",
-        "price": "36.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5436,7 +5436,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-L",
-        "price": "36.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5458,7 +5458,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-XL",
-        "price": "36.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5480,7 +5480,7 @@ const ALL_PRODUCTS: Product[] = [
         "option2": null,
         "option3": null,
         "sku": "JH001-DBL-2XL",
-        "price": "36.99",
+        "price": "39.99",
         "requires_shipping": true,
         "taxable": true,
         "available": true,
@@ -5519,7 +5519,7 @@ const ALL_PRODUCTS: Product[] = [
       }
     ],
     "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424",
-    "startingPrice": "36.99"
+    "startingPrice": "39.99"
   },
   {
     "id": 15980001000002,

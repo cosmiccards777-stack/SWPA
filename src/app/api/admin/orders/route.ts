@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { UK_FREE_SHIPPING_THRESHOLD, UK_STANDARD_SHIPPING_FEE } from '@/lib/shipping';
 
 export const runtime = 'edge';
 
@@ -77,12 +78,12 @@ export async function GET(req: Request) {
         const buyer = [o?.shipping_address?.firstName, o?.shipping_address?.lastName].filter(Boolean).join(' ') || 'Customer';
         const country = o?.shipping_address?.country || 'United Kingdom';
 
-        // Estimate customer-paid shipping (UK under £50 = £4.99; £50+ = £0; US = match Inkthreadable shipping rounded up)
+        // Estimate customer-paid shipping (UK under threshold = standard fee; at/over threshold = £0; US = match Inkthreadable shipping rounded up)
         const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
         const estCustomerShipping = isUK
-          ? retailSubtotal >= 50
+          ? retailSubtotal >= UK_FREE_SHIPPING_THRESHOLD
             ? 0
-            : 4.99
+            : UK_STANDARD_SHIPPING_FEE
           : inkShipping;
 
         const estGrossPaid = Number((retailSubtotal + estCustomerShipping).toFixed(2));

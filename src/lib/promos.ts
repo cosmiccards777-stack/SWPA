@@ -4,7 +4,7 @@
  *
  * SAFETY RULES:
  * - Promo codes & bundle savings discount ITEM SUBTOTAL ONLY — NEVER USA shipping.
- * - Free UK delivery threshold (£50) is checked on post-discount merchandise subtotal.
+ * - Free UK delivery threshold (UK_FREE_SHIPPING_THRESHOLD, currently £60) is checked on post-discount merchandise subtotal.
  * - Supporter Boost is strictly whitelisted to £0 / £3 / £5 / £10 and NEVER sent to Inkthreadable.
  */
 

@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
     for (const item of cartItems) {
       const quantity = Math.floor(Number(item.quantity));
-      if (!quantity || quantity < 1) {
+      if (!quantity || quantity < 1 || quantity > 50) {
         return NextResponse.json({ error: 'Invalid item quantity' }, { status: 400 });
       }
 
@@ -201,12 +201,12 @@ export async function POST(req: Request) {
           city: shipping.city,
           postcode: shipping.postcode,
         },
-        items: cartItems.map((ci: any) => ({
-          title: ci.title,
-          size: ci.size,
-          color: ci.color,
-          quantity: ci.quantity,
-          price: ci.price,
+        items: validatedFulfillmentItems.map((vi) => ({
+          title: vi.title,
+          size: vi.size,
+          color: vi.color,
+          quantity: vi.quantity,
+          price: vi.price,
         })),
       });
     } catch (emailErr) {
@@ -236,13 +236,13 @@ export async function POST(req: Request) {
           county: shipping.county,
           postcode: shipping.postcode,
         },
-        items: cartItems.map((ci: any) => ({
-          title: ci.title,
-          sku: ci.sku,
-          size: ci.size,
-          color: ci.color,
-          quantity: ci.quantity,
-          price: ci.price,
+        items: validatedFulfillmentItems.map((vi) => ({
+          title: vi.title,
+          sku: vi.sku,
+          size: vi.size,
+          color: vi.color,
+          quantity: vi.quantity,
+          price: vi.price,
         })),
         fulfillmentStatus: statusSummary,
         promoCode: discounts.promoCode,
