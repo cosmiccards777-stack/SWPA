@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Clock, X, Calendar, Truck } from 'lucide-react';
 
 // Exact 2026 Christmas cutoffs & supplier holiday break (GMT/UTC)
@@ -74,6 +75,15 @@ export default function HolidayCountdownBanner() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (!showSchedule) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowSchedule(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showSchedule]);
+
   if (now === null) return null;
   const phase = getPhase(now);
   if (!phase) return null;
@@ -116,96 +126,107 @@ export default function HolidayCountdownBanner() {
         </div>
       </div>
 
-      {showSchedule && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-          onClick={() => setShowSchedule(false)}
-        >
+      {showSchedule &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="relative w-full max-w-lg bg-[#111318] border border-[#2d3139] rounded-xl shadow-2xl overflow-hidden text-left"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+            onClick={() => setShowSchedule(false)}
           >
-            <div className="swpa-patriot-accent w-full" style={{ height: '4px' }} />
+            <div
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#111318] border border-[#2d3139] rounded-xl shadow-2xl text-left my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="swpa-patriot-accent w-full" style={{ height: '4px' }} />
 
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#23272f]">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-[#c8102e]" />
-                <h2 className="text-2xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
-                  Christmas 2026 Order &amp; Supplier Schedule
-                </h2>
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#23272f] sticky top-0 bg-[#111318] z-10">
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-[#c8102e]" />
+                  <h2 className="text-2xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
+                    Christmas 2026 Order &amp; Supplier Schedule
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowSchedule(false)}
+                  className="p-1.5 text-gray-300 hover:text-white hover:bg-[#1f232b] rounded transition-colors"
+                  aria-label="Close holiday schedule"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowSchedule(false)}
-                className="p-1 text-gray-400 hover:text-white rounded"
-                aria-label="Close holiday schedule"
-              >
-                <X className="w-5 h-5" />
-              </button>
+
+              <div className="p-6 space-y-5 text-xs font-sans text-[#d1d5db]">
+                <p className="leading-relaxed">
+                  Our UK printing &amp; fulfillment supplier takes a short break over the Christmas holidays. Orders placed by <strong className="text-white">11:59pm GMT</strong> on the dates below are scheduled to ship in time for Christmas:
+                </p>
+
+                <div className="rounded-lg border border-[#282c34] bg-[#0b0d11] overflow-hidden">
+                  <div className="bg-[#181b22] px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <Truck className="w-3.5 h-3.5 text-[#c8102e]" />
+                    Last Order Dates for Christmas Delivery
+                  </div>
+                  <div className="divide-y divide-[#1f232b]">
+                    <div className="flex items-center justify-between px-4 py-2.5">
+                      <span>USA (Tracked Shipping)</span>
+                      <strong className="text-[#fcd34d]">3rd December</strong>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2.5">
+                      <span>UK — 5-Day Items (Royal Mail 24 Tracked)</span>
+                      <strong className="text-white">14th December</strong>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2.5">
+                      <span>UK — Standard 3-Day Items (Royal Mail 24 Tracked)</span>
+                      <strong className="text-emerald-400">16th December</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-[#282c34] bg-[#0b0d11] overflow-hidden">
+                  <div className="bg-[#181b22] px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-[#c8102e]" />
+                    Supplier Holiday Closure
+                  </div>
+                  <div className="divide-y divide-[#1f232b]">
+                    <div className="flex items-center justify-between px-4 py-2">
+                      <span className="text-white font-semibold">23rd December</span>
+                      <span>Open until 12pm</span>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2">
+                      <span className="text-white font-semibold">24th – 28th December</span>
+                      <span className="text-[#f87171] font-semibold">Closed</span>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2">
+                      <span className="text-white font-semibold">29th – 31st December</span>
+                      <span>Limited production</span>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2">
+                      <span className="text-white font-semibold">1st January</span>
+                      <span className="text-[#f87171] font-semibold">Closed</span>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2">
+                      <span className="text-white font-semibold">4th January</span>
+                      <span className="text-emerald-400 font-semibold">Re-open as normal</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-[11px] text-[#9ca3af]">
+                  You can still place orders 24/7 during the holiday break — they will automatically queue for priority printing as soon as production resumes.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setShowSchedule(false)}
+                  className="w-full py-2.5 rounded bg-white text-black font-extrabold uppercase tracking-wider text-xs hover:bg-gray-200 transition-colors"
+                >
+                  Close
+                </button>
+              </div>
             </div>
-
-            <div className="p-6 space-y-5 text-xs font-sans text-[#d1d5db]">
-              <p className="leading-relaxed">
-                Our UK printing &amp; fulfillment supplier takes a short break over the Christmas holidays. Orders placed by <strong className="text-white">11:59pm GMT</strong> on the dates below are scheduled to ship in time for Christmas:
-              </p>
-
-              <div className="rounded-lg border border-[#282c34] bg-[#0b0d11] overflow-hidden">
-                <div className="bg-[#181b22] px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-[#c8102e]" />
-                  Last Order Dates for Christmas Delivery
-                </div>
-                <div className="divide-y divide-[#1f232b]">
-                  <div className="flex items-center justify-between px-4 py-2.5">
-                    <span>USA (Tracked Shipping)</span>
-                    <strong className="text-[#fcd34d]">3rd December</strong>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2.5">
-                    <span>UK — 5-Day Items (Royal Mail 24 Tracked)</span>
-                    <strong className="text-white">14th December</strong>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2.5">
-                    <span>UK — Standard 3-Day Items (Royal Mail 24 Tracked)</span>
-                    <strong className="text-emerald-400">16th December</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-[#282c34] bg-[#0b0d11] overflow-hidden">
-                <div className="bg-[#181b22] px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#c8102e]" />
-                  Supplier Holiday Closure
-                </div>
-                <div className="divide-y divide-[#1f232b]">
-                  <div className="flex items-center justify-between px-4 py-2">
-                    <span className="text-white font-semibold">23rd December</span>
-                    <span>Open until 12pm</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2">
-                    <span className="text-white font-semibold">24th – 28th December</span>
-                    <span className="text-[#f87171] font-semibold">Closed</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2">
-                    <span className="text-white font-semibold">29th – 31st December</span>
-                    <span>Limited production</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2">
-                    <span className="text-white font-semibold">1st January</span>
-                    <span className="text-[#f87171] font-semibold">Closed</span>
-                  </div>
-                  <div className="flex items-center justify-between px-4 py-2">
-                    <span className="text-white font-semibold">4th January</span>
-                    <span className="text-emerald-400 font-semibold">Re-open as normal</span>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-[11px] text-[#9ca3af]">
-                You can still place orders 24/7 during the holiday break — they will automatically queue for priority printing as soon as production resumes.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
