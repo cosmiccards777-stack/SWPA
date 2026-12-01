@@ -61,6 +61,7 @@ export async function createPayPalOrder(orderData: {
   }>;
   shipping: number;
   origin?: string;
+  preferCard?: boolean;
 }) {
   const environment = process.env.PAYPAL_ENVIRONMENT || 'sandbox';
   const baseUrl = environment === 'production'
@@ -117,7 +118,7 @@ export async function createPayPalOrder(orderData: {
     ],
     application_context: {
       brand_name: 'SWPA Official Merch',
-      landing_page: 'NO_PREFERENCE',
+      landing_page: orderData.preferCard ? 'BILLING' : 'NO_PREFERENCE',
       user_action: 'PAY_NOW',
       shipping_preference: 'NO_SHIPPING',
       return_url: `${origin}/order-success`,

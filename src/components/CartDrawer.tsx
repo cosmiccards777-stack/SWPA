@@ -288,21 +288,17 @@ export default function CartDrawer() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
                 <Link
                   href="/checkout"
                   onClick={() => setIsDrawerOpen(false)}
-                  className="w-full h-[48px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] font-sans"
+                  className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
                 >
-                  <span className="text-sm font-semibold tracking-wide">
-                    Checkout with
-                  </span>
-                  <img
-                    src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
-                    alt="PayPal"
-                    className="h-5 w-auto brightness-0 invert"
-                  />
+                  <span>Proceed to Checkout — Card or PayPal</span>
                 </Link>
+                <p className="text-[10px] text-center text-[#aeb2b8] font-sans">
+                  Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> (no PayPal account needed) or PayPal
+                </p>
               </div>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#737981]">

@@ -9,7 +9,7 @@ export const runtime = 'edge';
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { items, countryCode: rawCountry, promoCode, supporterBoost: rawBoost } = body;
+    const { items, countryCode: rawCountry, promoCode, supporterBoost: rawBoost, preferCard } = body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ error: 'Cart is empty' }, { status: 400 });
@@ -109,6 +109,7 @@ export async function POST(req: Request) {
       items: validatedItems,
       shipping: shipping,
       origin: origin,
+      preferCard: Boolean(preferCard),
     });
 
     return NextResponse.json(order);
