@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Truck, Lock } from 'lucide-react';
-import TrustpilotWidget from '@/components/TrustpilotWidget';
+import GoogleReviewsBadge from '@/components/GoogleReviewsBadge';
 
 export default function Footer() {
   return (
@@ -118,7 +118,7 @@ export default function Footer() {
               <span>• Debit & Credit Cards</span>
             </div>
             <div className="mt-4 pt-3 border-t border-[#1c1e22]">
-              <TrustpilotWidget />
+              <GoogleReviewsBadge />
             </div>
           </div>
         </div>

@@ -51,6 +51,21 @@ export default function ProductLayout({ params, children }: Props) {
   const high = prices.length ? Math.max(...prices) : low;
   const inStock = p.variants.some((v) => v.available !== false);
 
+  const shippingCost = low >= 60 ? '0.00' : '4.99';
+  const baseOffer = {
+    '@type': 'Offer',
+    url,
+    priceCurrency: 'GBP',
+    itemCondition: 'https://schema.org/NewCondition',
+    availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    seller: { '@id': `${SITE_URL}/#organization` },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: shippingCost, currency: 'GBP' },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GB' },
+    },
+  };
+
   const productLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -64,15 +79,13 @@ export default function ProductLayout({ params, children }: Props) {
     sku: p.variants[0]?.sku || undefined,
     brand: { '@type': 'Brand', name: 'SWPA' },
     category: p.product_type,
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'GBP',
-      lowPrice: low.toFixed(2),
-      highPrice: high.toFixed(2),
-      offerCount: p.variants.length,
-      availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      seller: { '@id': `${SITE_URL}/#organization` },
-    },
+    offers:
+      low === high
+        ? { ...baseOffer, price: low.toFixed(2) }
+        : [
+            { ...baseOffer, price: low.toFixed(2) },
+            { ...baseOffer, price: high.toFixed(2) },
+          ],
   };
 
   return (

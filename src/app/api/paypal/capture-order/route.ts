@@ -195,7 +195,6 @@ export async function POST(req: Request) {
         customerName: shipping.fullName,
         orderNumber: generatedOrderNumber,
         total: capturedValue,
-        bccTrustpilot: isPayPalLive,
         shippingAddress: {
           address1: shipping.address1,
           city: shipping.city,
@@ -255,7 +254,7 @@ export async function POST(req: Request) {
     }
 
     // 9. Schedule automatic 14-day (2-week) post-purchase STEEL10 referral & photo-share email (Live orders only!)
-    // Trustpilot AFS BCC handles the official Verified Trustpilot review invite separately.
+    // Google Customer Reviews opt-in on /order-success handles the official verified Google review invite separately.
     if (isPayPalLive && shipping.email) {
       try {
         await schedulePostPurchaseReviewEmail({

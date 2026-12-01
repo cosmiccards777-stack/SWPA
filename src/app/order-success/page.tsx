@@ -7,7 +7,8 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Loader2, AlertCircle, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import TrustpilotWidget from '@/components/TrustpilotWidget';
+import GoogleReviewsOptIn from '@/components/GoogleReviewsOptIn';
+import GoogleReviewsBadge from '@/components/GoogleReviewsBadge';
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
@@ -218,9 +219,16 @@ function OrderSuccessContent() {
             <span>CONTINUE SHOPPING</span>
             <ArrowRight className="w-5 h-5" />
           </Link>
-          <div className="pt-2">
-            <TrustpilotWidget />
+          <div className="pt-2 flex justify-center">
+            <GoogleReviewsBadge />
           </div>
+          {order?.orderNumber && order?.customer?.email && (
+            <GoogleReviewsOptIn
+              orderId={order.orderNumber}
+              email={order.customer.email}
+              deliveryCountry={order.customer.countryCode || 'GB'}
+            />
+          )}
         </div>
       </div>
     </div>
