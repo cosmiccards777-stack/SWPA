@@ -17,6 +17,7 @@ import {
   ChevronRight,
   Lock,
   Unlock,
+  CreditCard,
 } from 'lucide-react';
 import { PayPalLogo } from '@/components/PayPalLogo';
 
@@ -336,7 +337,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 className="w-full h-[50px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] font-sans"
               >
                 <span className="text-sm font-semibold tracking-wide">
-                  Pay with
+                  Buy Now — Card or
                 </span>
                 <img
                   src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
@@ -349,6 +350,17 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
           {/* Reassurance */}
           <div className="border border-[#33373e] rounded-lg p-4 bg-[#111316] space-y-2.5 text-xs text-[#ffffff] font-medium font-sans">
+            <div className="flex flex-wrap items-center gap-2">
+              <CreditCard className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <span>
+                <strong className="text-emerald-400">Debit &amp; Credit Cards Accepted</strong> — no PayPal account needed
+              </span>
+              <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider ml-auto">
+                <span className="px-1.5 py-0.5 rounded bg-white text-[#1a1f71]">VISA</span>
+                <span className="px-1.5 py-0.5 rounded bg-white text-[#eb001b]">Mastercard</span>
+                <span className="px-1.5 py-0.5 rounded bg-white text-[#016fd0]">AMEX</span>
+              </span>
+            </div>
             <div className="flex items-center gap-2.5">
               <Truck className="w-4 h-4 text-white flex-shrink-0" />
               <span>
