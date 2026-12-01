@@ -281,6 +281,15 @@ function CheckoutContent() {
                     <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Any US import duties or customs fees are the buyer&apos;s responsibility. PayPal automatically converts GBP to USD at checkout.
                   </p>
                 )}
+                {Date.now() < Date.UTC(2027, 0, 4, 9, 0, 0) && (
+                  <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2">
+                    <strong className="text-white">Christmas 2026 Dispatch:</strong>{' '}
+                    {countryCode === 'US'
+                      ? 'Last order date for USA Christmas delivery is 3rd December (11:59pm GMT).'
+                      : 'Last order date for UK Christmas delivery is 14th December (5-day items) / 16th December (3-day items) by 11:59pm GMT.'}{' '}
+                    Our supplier closes for the holidays 24–28 Dec &amp; 1 Jan (limited production 29–31 Dec, back as normal 4 Jan).
+                  </p>
+                )}
               </div>
               <div>
                 <label className="block text-white font-bold uppercase tracking-wider mb-1">

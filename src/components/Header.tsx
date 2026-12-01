@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ShoppingBag, Menu, X, ShieldCheck } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { NAV_SLUGS, getCollection } from '@/data/collections';
+import HolidayCountdownBanner from '@/components/HolidayCountdownBanner';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/' },
@@ -35,6 +36,9 @@ export default function Header() {
           <span className="hidden sm:inline text-[#8f959d]"> &nbsp;•&nbsp; Tracked UK &amp; USA Shipping Available</span>
         </p>
       </div>
+
+      {/* Live Christmas cutoff & supplier holiday countdown */}
+      <HolidayCountdownBanner />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
