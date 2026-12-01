@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
 import VipSignup from '@/components/VipSignup';
 import ReferralCapture from '@/components/ReferralCapture';
+import { SITE_URL, OG_IMAGE, jsonLd } from '@/lib/site';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,14 +25,53 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'SWPA Merch | Official Store | South West Patriots Alliance',
   description:
     'Official high-grade apparel, Night Patrol hoodies, and supporters gear. Direct UK tracked fulfillment and PayPal express checkout.',
+  openGraph: {
+    type: 'website',
+    siteName: 'SWPA Merch',
+    locale: 'en_GB',
+    title: 'SWPA Merch | Official Store | South West Patriots Alliance',
+    description:
+      'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and PayPal checkout.',
+    images: [{ url: OG_IMAGE, width: 1200, height: 1200, alt: 'SWPA Merch – South West Patriots Alliance crest' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SWPA Merch | Official Store',
+    description: 'Official Night Patrol hoodies, tees and supporters gear.',
+    images: [OG_IMAGE],
+  },
   icons: {
     icon: '/icon.png',
     shortcut: '/favicon.ico',
     apple: '/apple-icon.png',
   },
+};
+
+const SITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'SWPA Merch',
+      alternateName: 'South West Patriots Alliance',
+      url: SITE_URL,
+      logo: OG_IMAGE,
+      email: 'sales@swpamerch.uk',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'SWPA Merch',
+      url: SITE_URL,
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en-GB',
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -46,6 +86,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.paypal.com" />
         <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
         <script defer src="https://clearrank.uk/t.js" data-site="swpamerch.uk" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(SITE_JSON_LD) }} />
       </head>
       <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased selection:bg-[#d71920] selection:text-white">
         <CartProvider>

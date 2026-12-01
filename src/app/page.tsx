@@ -1,6 +1,21 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { PRODUCTS } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
+import { SITE_URL, OG_IMAGE } from '@/lib/site';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: {
+    url: SITE_URL,
+    type: 'website',
+    siteName: 'SWPA Merch',
+    locale: 'en_GB',
+    title: 'SWPA Merch | Official Store | South West Patriots Alliance',
+    description: 'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and PayPal checkout.',
+    images: [{ url: OG_IMAGE, width: 1200, height: 1200, alt: 'SWPA Merch crest' }],
+  },
+};
 
 const CARD_BG =
   'linear-gradient(135deg, rgba(215,25,32,.09), transparent 35%), linear-gradient(315deg, rgba(17,63,136,.16), transparent 42%), #101113';
@@ -157,7 +172,7 @@ export default function HomePage() {
               {imageFor(c.handle) && (
                 <img
                   src={imageFor(c.handle)}
-                  alt=""
+                  alt={`SWPA ${c.title === "MEN'S" ? "men's" : "women's"} Night Patrol hoodie`}
                   loading="lazy"
                   decoding="async"
                   className="absolute right-0 bottom-0 h-full w-[55%] object-contain p-6 opacity-90 group-hover:scale-105 transition-transform duration-300"
