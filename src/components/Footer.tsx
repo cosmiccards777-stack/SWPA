@@ -102,6 +102,11 @@ export default function Footer() {
                   Become an Ambassador (Earn 10%)
                 </Link>
               </li>
+              <li>
+                <Link href="/return-policy" className="hover:text-[#d71920] transition-colors text-[#c5c9cf]">
+                  Returns &amp; Refund Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
