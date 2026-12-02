@@ -3,23 +3,50 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { Lock, RefreshCw, Download, Copy, Check, PoundSterling, AlertCircle, LogOut } from 'lucide-react';
+import {
+  Lock,
+  RefreshCw,
+  Download,
+  Copy,
+  Check,
+  PoundSterling,
+  AlertCircle,
+  LogOut,
+  FileSpreadsheet,
+  Printer,
+  Truck,
+  Package,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+} from 'lucide-react';
 
 interface AdminOrder {
   id: string;
   externalId: string;
   createdAt: string;
+  paidAt?: string | null;
   status: string;
   isPaid: boolean;
   buyer: string;
   country: string;
+  city?: string;
+  postcode?: string;
   itemCount: number;
+  itemsSummary?: string;
+  trackingNumber?: string;
+  trackingUrl?: string;
+  carrier?: string;
   retailSubtotal: number;
   estCustomerShipping: number;
   estGrossPaid: number;
+  inkSubtotal?: number;
+  inkShipping?: number;
+  inkVat?: number;
   inkTotal: number;
   estPayPalFee: number;
   estNetProfit: number;
+  marginPct?: number;
 }
 
 function getMonthKey(iso: string): string {
@@ -27,12 +54,86 @@ function getMonthKey(iso: string): string {
   return iso.slice(0, 7); // YYYY-MM
 }
 
-function formatMonthLabel(ym: string): string {
-  if (ym === 'all') return 'All Time';
-  const [y, m] = ym.split('-');
+/** UK HMRC Tax Year runs 6 April -> 5 April (e.g. 2026-11-29 -> "2026/27") */
+function getUkTaxYear(iso: string): string {
+  if (!iso || iso.length < 10) return 'Unknown';
+  const y = Number(iso.slice(0, 4));
+  const m = Number(iso.slice(5, 7));
+  const d = Number(iso.slice(8, 10));
+  if (!y || !m || !d) return 'Unknown';
+  const startYear = m > 4 || (m === 4 && d >= 6) ? y : y - 1;
+  return `${startYear}/${String((startYear + 1) % 100).padStart(2, '0')}`;
+}
+
+function formatPeriodLabel(period: string): string {
+  if (period === 'all') return 'All Time';
+  if (period.startsWith('tax:')) {
+    const ty = period.slice(4);
+    return `UK Tax Year ${ty}`;
+  }
+  const [y, m] = period.split('-');
   const d = new Date(Number(y), Number(m) - 1, 1);
   return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 }
+
+interface OrderProgress {
+  step: 1 | 2 | 3 | 4; // 1=Paid, 2=In Production, 3=Shipped, 4=Delivered
+  label: string;
+  badgeClass: string;
+  barClass: string;
+  isIssue?: boolean;
+}
+
+function getOrderProgress(rawStatus: string): OrderProgress {
+  const s = (rawStatus || '').toLowerCase().trim();
+  if (s.includes('cancel') || s.includes('refund') || s.includes('hold') || s.includes('query')) {
+    return {
+      step: 1,
+      label: rawStatus || 'On Hold',
+      badgeClass: 'bg-red-950/80 text-red-300 border border-red-500/40',
+      barClass: 'bg-red-500',
+      isIssue: true,
+    };
+  }
+  if (s.includes('deliver') || s.includes('complet')) {
+    return {
+      step: 4,
+      label: 'Delivered',
+      badgeClass: 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/50',
+      barClass: 'bg-emerald-400',
+    };
+  }
+  if (s.includes('ship') || s.includes('dispatch') || s.includes('transit')) {
+    return {
+      step: 3,
+      label: 'Shipped',
+      badgeClass: 'bg-sky-950/80 text-sky-300 border border-sky-500/50',
+      barClass: 'bg-sky-400',
+    };
+  }
+  if (
+    s.includes('print') ||
+    s.includes('stock') ||
+    s.includes('quality') ||
+    s.includes('progress') ||
+    s.includes('produc')
+  ) {
+    return {
+      step: 2,
+      label: 'In Production',
+      badgeClass: 'bg-amber-950/80 text-amber-300 border border-amber-500/50',
+      barClass: 'bg-amber-400',
+    };
+  }
+  return {
+    step: 1,
+    label: rawStatus ? rawStatus : 'Paid / Queued',
+    badgeClass: 'bg-[#1f2430] text-indigo-300 border border-indigo-500/40',
+    barClass: 'bg-indigo-400',
+  };
+}
+
+const PROGRESS_STAGES = ['Paid', 'In Production', 'Shipped', 'Delivered'] as const;
 
 export default function PrivateAdminDashboard() {
   const [password, setPassword] = useState('');
@@ -41,10 +142,11 @@ export default function PrivateAdminDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
-  const [selectedMonth, setSelectedMonth] = useState<string>(new Date().toISOString().slice(0, 7));
+  // Default to 'all' so every order is visible immediately upon login
+  const [selectedPeriod, setSelectedPeriod] = useState<string>('all');
   const [includeUnpaid, setIncludeUnpaid] = useState(false);
 
-  // Partner profit-share percentage (defaults to 10% You / 90% Chris; one-click switch to 15% / 85% in New Year)
+  // Partner profit-share percentage (defaults to 10% You / 90% Chris; one-click switch to 15% / 85%)
   const [yourSharePct, setYourSharePct] = useState<number>(10);
 
   useEffect(() => {
@@ -67,7 +169,7 @@ export default function PrivateAdminDashboard() {
 
   const chrisSharePct = Number((100 - yourSharePct).toFixed(2));
 
-  // Manual monthly adjustments (saved cleanly in state for P&L precision)
+  // Manual period adjustments (for complete P&L accuracy)
   const [extraRevenue, setExtraRevenue] = useState('0');
   const [refunds, setRefunds] = useState('0');
   const [operatingExpenses, setOperatingExpenses] = useState('0');
@@ -111,28 +213,62 @@ export default function PrivateAdminDashboard() {
     fetchOrders(password.trim());
   };
 
-  const months = useMemo(() => {
-    const set = new Set<string>([new Date().toISOString().slice(0, 7)]);
+  const periodOptions = useMemo(() => {
+    const monthSet = new Set<string>([new Date().toISOString().slice(0, 7)]);
+    const taxYearSet = new Set<string>([getUkTaxYear(new Date().toISOString())]);
     for (const o of orders) {
       const mk = getMonthKey(o.createdAt);
-      if (mk !== 'unknown') set.add(mk);
+      if (mk !== 'unknown') monthSet.add(mk);
+      const ty = getUkTaxYear(o.createdAt);
+      if (ty !== 'Unknown') taxYearSet.add(ty);
     }
-    return ['all', ...Array.from(set).sort().reverse()];
+    const taxYears = Array.from(taxYearSet)
+      .sort()
+      .reverse()
+      .map((ty) => `tax:${ty}`);
+    const months = Array.from(monthSet).sort().reverse();
+    return ['all', ...taxYears, ...months];
   }, [orders]);
 
   const filteredOrders = useMemo(() => {
-    return orders.filter((o) => {
-      if (!includeUnpaid && !o.isPaid) return false;
-      if (o.externalId.startsWith('SWPA-DRYRUN-')) return false;
-      if (selectedMonth !== 'all' && getMonthKey(o.createdAt) !== selectedMonth) return false;
-      return true;
-    });
-  }, [orders, selectedMonth, includeUnpaid]);
+    return orders
+      .filter((o) => {
+        if (!includeUnpaid && !o.isPaid) return false;
+        if (o.externalId.startsWith('SWPA-DRYRUN-')) return false;
+        if (selectedPeriod === 'all') return true;
+        if (selectedPeriod.startsWith('tax:')) {
+          return getUkTaxYear(o.createdAt) === selectedPeriod.slice(4);
+        }
+        return getMonthKey(o.createdAt) === selectedPeriod;
+      })
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  }, [orders, selectedPeriod, includeUnpaid]);
+
+  const statusCounts = useMemo(() => {
+    let paid = 0;
+    let production = 0;
+    let shipped = 0;
+    let delivered = 0;
+    for (const o of filteredOrders) {
+      const p = getOrderProgress(o.status);
+      if (p.step === 4) delivered++;
+      else if (p.step === 3) shipped++;
+      else if (p.step === 2) production++;
+      else paid++;
+    }
+    return { paid, production, shipped, delivered };
+  }, [filteredOrders]);
 
   const totals = useMemo(() => {
+    const merchRevenue = filteredOrders.reduce((s, o) => s + o.retailSubtotal, 0);
+    const shippingRevenue = filteredOrders.reduce((s, o) => s + o.estCustomerShipping, 0);
     const grossOrders = filteredOrders.reduce((s, o) => s + o.estGrossPaid, 0);
+    const inkSubtotal = filteredOrders.reduce((s, o) => s + (o.inkSubtotal ?? 0), 0);
+    const inkShipping = filteredOrders.reduce((s, o) => s + (o.inkShipping ?? 0), 0);
+    const inkVat = filteredOrders.reduce((s, o) => s + (o.inkVat ?? 0), 0);
     const inkCost = filteredOrders.reduce((s, o) => s + o.inkTotal, 0);
     const paypalFees = filteredOrders.reduce((s, o) => s + o.estPayPalFee, 0);
+
     const extra = parseFloat(extraRevenue) || 0;
     const ref = parseFloat(refunds) || 0;
     const opex = parseFloat(operatingExpenses) || 0;
@@ -146,11 +282,17 @@ export default function PrivateAdminDashboard() {
     const yourShare = distributable * (yourSharePct / 100);
     const yourShareAt15 = distributable * 0.15;
     const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
+    const aov = filteredOrders.length > 0 ? grossOrders / filteredOrders.length : 0;
 
     return {
       orderCount: filteredOrders.length,
       unitCount: filteredOrders.reduce((s, o) => s + o.itemCount, 0),
+      merchRevenue,
+      shippingRevenue,
       totalRevenue,
+      inkSubtotal,
+      inkShipping,
+      inkVat,
       inkCost,
       paypalFees,
       ref,
@@ -159,6 +301,7 @@ export default function PrivateAdminDashboard() {
       buf,
       netProfit,
       profitMargin,
+      aov,
       distributable,
       chrisShare,
       yourShare,
@@ -168,13 +311,15 @@ export default function PrivateAdminDashboard() {
 
   const copySummary = () => {
     const text = [
-      `SWPA Merch — Monthly Profit & Loss (${formatMonthLabel(selectedMonth)})`,
-      `Orders: ${totals.orderCount} (${totals.unitCount} items)`,
-      `Gross Revenue: £${totals.totalRevenue.toFixed(2)}`,
-      `Supplier Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}`,
-      `Est. PayPal Fees: -£${totals.paypalFees.toFixed(2)}`,
+      `SWPA Merch — Profit & Loss Statement (${formatPeriodLabel(selectedPeriod)})`,
+      `Orders: ${totals.orderCount} (${totals.unitCount} items • AOV £${totals.aov.toFixed(2)})`,
+      `Merchandise Sales: £${totals.merchRevenue.toFixed(2)}`,
+      `Shipping Revenue: £${totals.shippingRevenue.toFixed(2)}`,
+      `Total Gross Revenue: £${totals.totalRevenue.toFixed(2)}`,
+      `Supplier Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}${totals.inkVat > 0 ? ` (incl. £${totals.inkVat.toFixed(2)} supplier VAT)` : ''}`,
+      `Est. PayPal Processing Fees: -£${totals.paypalFees.toFixed(2)}`,
       totals.ref > 0 ? `Refunds: -£${totals.ref.toFixed(2)}` : null,
-      totals.opex > 0 ? `Operating Expenses: -£${totals.opex.toFixed(2)}` : null,
+      totals.opex > 0 ? `Operating / Ad Expenses: -£${totals.opex.toFixed(2)}` : null,
       totals.amb > 0 ? `Ambassador Commissions: -£${totals.amb.toFixed(2)}` : null,
       `Net Profit: £${totals.netProfit.toFixed(2)} (${totals.profitMargin.toFixed(1)}% margin)`,
       totals.buf > 0 ? `Retained Working Buffer: -£${totals.buf.toFixed(2)}` : null,
@@ -191,48 +336,179 @@ export default function PrivateAdminDashboard() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const exportCsv = () => {
+  const downloadCsv = (filename: string, csvContent: string) => {
+    // Prefix UTF-8 BOM so Excel opens £ and special chars cleanly
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  /** Full HMRC / Xero / QuickBooks order-by-order tax ledger CSV with totals footer */
+  const exportAccountantLedgerCsv = () => {
     const header = [
-      'Order ID',
-      'SWPA Ref',
-      'Date',
-      'Customer',
+      'Order Date',
+      'UK Tax Year',
+      'Month',
+      'Supplier Order ID',
+      'SWPA / PayPal Ref',
+      'Customer Name',
+      'City',
+      'Postcode',
       'Country',
-      'Status',
+      'Fulfilment Status',
+      'Tracking Number',
       'Units',
-      'Gross Paid',
-      'Supplier Cost',
-      'Est PayPal Fee',
-      'Est Net Profit',
-      `Chris (${chrisSharePct}%)`,
-      `You (${yourSharePct}%)`,
+      'Items / SKUs',
+      'Merchandise Sales (GBP)',
+      'Shipping Revenue (GBP)',
+      'Gross Revenue (GBP)',
+      'Supplier Goods ex-VAT (GBP)',
+      'Supplier Shipping (GBP)',
+      'Supplier Input VAT (GBP)',
+      'Total Supplier COGS (GBP)',
+      'Est PayPal Fee (GBP)',
+      'Net Profit (GBP)',
+      'Profit Margin (%)',
+      `Chris ${chrisSharePct}% Share (GBP)`,
+      `Partner ${yourSharePct}% Share (GBP)`,
     ];
+
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+
     const rows = filteredOrders.map((o) => {
       const posProfit = Math.max(0, o.estNetProfit);
+      const progress = getOrderProgress(o.status);
       return [
+        o.createdAt.slice(0, 10),
+        getUkTaxYear(o.createdAt),
+        getMonthKey(o.createdAt),
         o.id,
-        o.externalId,
-        o.createdAt,
-        `"${o.buyer.replace(/"/g, '""')}"`,
-        `"${o.country}"`,
-        o.status,
+        esc(o.externalId),
+        esc(o.buyer),
+        esc(o.city || ''),
+        esc(o.postcode || ''),
+        esc(o.country),
+        esc(`${progress.label} (${o.status})`),
+        esc(o.trackingNumber || ''),
         o.itemCount,
+        esc(o.itemsSummary || ''),
+        o.retailSubtotal.toFixed(2),
+        o.estCustomerShipping.toFixed(2),
         o.estGrossPaid.toFixed(2),
+        (o.inkSubtotal ?? 0).toFixed(2),
+        (o.inkShipping ?? 0).toFixed(2),
+        (o.inkVat ?? 0).toFixed(2),
         o.inkTotal.toFixed(2),
         o.estPayPalFee.toFixed(2),
         o.estNetProfit.toFixed(2),
+        (o.marginPct ?? 0).toFixed(1),
         (posProfit * (chrisSharePct / 100)).toFixed(2),
         (posProfit * (yourSharePct / 100)).toFixed(2),
       ];
     });
+
+    const totalsRow = [
+      'TOTALS',
+      esc(formatPeriodLabel(selectedPeriod)),
+      '',
+      `${totals.orderCount} orders`,
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      totals.unitCount,
+      '',
+      totals.merchRevenue.toFixed(2),
+      totals.shippingRevenue.toFixed(2),
+      totals.totalRevenue.toFixed(2),
+      totals.inkSubtotal.toFixed(2),
+      totals.inkShipping.toFixed(2),
+      totals.inkVat.toFixed(2),
+      totals.inkCost.toFixed(2),
+      totals.paypalFees.toFixed(2),
+      totals.netProfit.toFixed(2),
+      totals.profitMargin.toFixed(1),
+      totals.chrisShare.toFixed(2),
+      totals.yourShare.toFixed(2),
+    ];
+
+    const csv = [header.join(','), ...rows.map((r) => r.join(',')), '', totalsRow.join(',')].join('\n');
+    downloadCsv(`swpa-tax-ledger-${selectedPeriod.replace(':', '-')}.csv`, csv);
+  };
+
+  /** Monthly P&L rollup CSV for UK Self Assessment / Corporation Tax */
+  const exportMonthlyTaxSummaryCsv = () => {
+    const byMonth = new Map<string, AdminOrder[]>();
+    for (const o of filteredOrders) {
+      const mk = getMonthKey(o.createdAt);
+      const list = byMonth.get(mk) || [];
+      list.push(o);
+      byMonth.set(mk, list);
+    }
+
+    const header = [
+      'Month',
+      'UK Tax Year',
+      'Orders',
+      'Units Sold',
+      'Merchandise Sales (GBP)',
+      'Shipping Revenue (GBP)',
+      'Gross Revenue (GBP)',
+      'Supplier COGS ex-VAT (GBP)',
+      'Supplier Shipping (GBP)',
+      'Supplier Input VAT (GBP)',
+      'Total Supplier Cost (GBP)',
+      'Est PayPal Fees (GBP)',
+      'Net Profit (GBP)',
+      'Margin (%)',
+      `Chris ${chrisSharePct}% (GBP)`,
+      `Partner ${yourSharePct}% (GBP)`,
+    ];
+
+    const sortedMonths = Array.from(byMonth.keys()).sort();
+    const rows = sortedMonths.map((mk) => {
+      const list = byMonth.get(mk)!;
+      const units = list.reduce((s, o) => s + o.itemCount, 0);
+      const merch = list.reduce((s, o) => s + o.retailSubtotal, 0);
+      const shipRev = list.reduce((s, o) => s + o.estCustomerShipping, 0);
+      const gross = list.reduce((s, o) => s + o.estGrossPaid, 0);
+      const inkSub = list.reduce((s, o) => s + (o.inkSubtotal ?? 0), 0);
+      const inkShip = list.reduce((s, o) => s + (o.inkShipping ?? 0), 0);
+      const inkVat = list.reduce((s, o) => s + (o.inkVat ?? 0), 0);
+      const inkTot = list.reduce((s, o) => s + o.inkTotal, 0);
+      const pp = list.reduce((s, o) => s + o.estPayPalFee, 0);
+      const net = gross - inkTot - pp;
+      const dist = Math.max(0, net);
+      const margin = gross > 0 ? (net / gross) * 100 : 0;
+      return [
+        mk,
+        getUkTaxYear(`${mk}-15`),
+        list.length,
+        units,
+        merch.toFixed(2),
+        shipRev.toFixed(2),
+        gross.toFixed(2),
+        inkSub.toFixed(2),
+        inkShip.toFixed(2),
+        inkVat.toFixed(2),
+        inkTot.toFixed(2),
+        pp.toFixed(2),
+        net.toFixed(2),
+        margin.toFixed(1),
+        (dist * (chrisSharePct / 100)).toFixed(2),
+        (dist * (yourSharePct / 100)).toFixed(2),
+      ];
+    });
+
     const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `swpa-merch-pnl-${selectedMonth}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCsv(`swpa-monthly-tax-summary-${selectedPeriod.replace(':', '-')}.csv`, csv);
   };
 
   if (!authedPassword) {
@@ -281,12 +557,14 @@ export default function PrivateAdminDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#2d3137] pb-6">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">Private Internal Accounting</span>
+          <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+            Private Internal Accounting &amp; Order Tracker
+          </span>
           <h1 className="text-4xl sm:text-5xl font-bebas uppercase tracking-wider text-white leading-none mt-1">
             SWPA PROFIT &amp; {chrisSharePct}/{yourSharePct} PARTNER TRACKER
           </h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <div className="inline-flex items-center bg-[#141618] border border-[#454a52] rounded p-0.5 text-[11px] font-bold">
             <button
               type="button"
@@ -308,12 +586,14 @@ export default function PrivateAdminDashboard() {
             </button>
           </div>
           <select
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
+            value={selectedPeriod}
+            onChange={(e) => setSelectedPeriod(e.target.value)}
             className="bg-[#141618] border border-[#454a52] text-white text-xs font-bold rounded px-3 py-2 focus:outline-none focus:border-white"
           >
-            {months.map((m) => (
-              <option key={m} value={m}>{formatMonthLabel(m)}</option>
+            {periodOptions.map((p) => (
+              <option key={p} value={p}>
+                {formatPeriodLabel(p)}
+              </option>
             ))}
           </select>
           <button
@@ -325,7 +605,11 @@ export default function PrivateAdminDashboard() {
             <span>Sync Live</span>
           </button>
           <button
-            onClick={() => { setAuthedPassword(null); setPassword(''); setOrders([]); }}
+            onClick={() => {
+              setAuthedPassword(null);
+              setPassword('');
+              setOrders([]);
+            }}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#141618] hover:bg-red-950/60 border border-[#3a3f47] text-xs font-bold text-[#c5c9cf] hover:text-white"
           >
             <LogOut className="w-3.5 h-3.5" />
@@ -334,7 +618,7 @@ export default function PrivateAdminDashboard() {
         </div>
       </div>
 
-      {/* Sync warning banner (if Inkthreadable API returned an error or timeout) */}
+      {/* Sync warning banner */}
       {warning && (
         <div className="p-4 rounded-xl bg-amber-950/60 border border-amber-500/50 text-xs text-amber-200 flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
@@ -351,7 +635,7 @@ export default function PrivateAdminDashboard() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#aeb2b8]">Total Revenue</span>
           <div className="text-5xl font-bebas text-white mt-2">£{totals.totalRevenue.toFixed(2)}</div>
           <p className="text-xs text-[#8f959d] mt-1">
-            {totals.orderCount} paid orders • {totals.unitCount} items
+            {totals.orderCount} paid orders • {totals.unitCount} items • AOV £{totals.aov.toFixed(2)}
           </p>
         </div>
 
@@ -368,7 +652,7 @@ export default function PrivateAdminDashboard() {
             Chris — {chrisSharePct}% Share
           </span>
           <div className="text-5xl font-bebas text-white mt-2">£{totals.chrisShare.toFixed(2)}</div>
-          <p className="text-xs text-blue-200/70 mt-1">Owner share for {formatMonthLabel(selectedMonth)}</p>
+          <p className="text-xs text-blue-200/70 mt-1">Owner share for {formatPeriodLabel(selectedPeriod)}</p>
         </div>
 
         <div className="rounded-xl bg-[#0d1f18] border-2 border-emerald-500/60 p-6">
@@ -379,7 +663,7 @@ export default function PrivateAdminDashboard() {
           <p className="text-xs text-emerald-200/70 mt-1">
             {yourSharePct === 10
               ? `At 15% New Year tier: £${totals.yourShareAt15.toFixed(2)}`
-              : `15% growth tier active (${formatMonthLabel(selectedMonth)})`}
+              : `15% growth tier active (${formatPeriodLabel(selectedPeriod)})`}
           </p>
         </div>
       </div>
@@ -388,78 +672,177 @@ export default function PrivateAdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-5 bg-[#141618] border border-[#2d3137] rounded-xl p-6 space-y-4">
           <h2 className="text-2xl font-bebas uppercase tracking-wider text-white border-b border-[#2d3137] pb-2">
-            MONTHLY ADJUSTMENTS (£)
+            PERIOD ADJUSTMENTS (£)
           </h2>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
               <label className="block text-[#c5c9cf] font-bold mb-1">Supporter Boosts / Extra (+)</label>
-              <input type="number" step="0.01" value={extraRevenue} onChange={(e) => setExtraRevenue(e.target.value)} className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white" />
+              <input
+                type="number"
+                step="0.01"
+                value={extraRevenue}
+                onChange={(e) => setExtraRevenue(e.target.value)}
+                className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+              />
             </div>
             <div>
               <label className="block text-[#c5c9cf] font-bold mb-1">Customer Refunds (-)</label>
-              <input type="number" step="0.01" value={refunds} onChange={(e) => setRefunds(e.target.value)} className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white" />
+              <input
+                type="number"
+                step="0.01"
+                value={refunds}
+                onChange={(e) => setRefunds(e.target.value)}
+                className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+              />
             </div>
             <div>
               <label className="block text-[#c5c9cf] font-bold mb-1">Operating / Ad Costs (-)</label>
-              <input type="number" step="0.01" value={operatingExpenses} onChange={(e) => setOperatingExpenses(e.target.value)} className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white" />
+              <input
+                type="number"
+                step="0.01"
+                value={operatingExpenses}
+                onChange={(e) => setOperatingExpenses(e.target.value)}
+                className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+              />
             </div>
             <div>
               <label className="block text-[#c5c9cf] font-bold mb-1">Ambassador Payouts (-)</label>
-              <input type="number" step="0.01" value={ambassadorPayouts} onChange={(e) => setAmbassadorPayouts(e.target.value)} className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white" />
+              <input
+                type="number"
+                step="0.01"
+                value={ambassadorPayouts}
+                onChange={(e) => setAmbassadorPayouts(e.target.value)}
+                className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+              />
             </div>
             <div className="col-span-2">
               <label className="block text-[#c5c9cf] font-bold mb-1">Retained PayPal Working Buffer (-)</label>
-              <input type="number" step="0.01" value={workingBuffer} onChange={(e) => setWorkingBuffer(e.target.value)} className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white" />
+              <input
+                type="number"
+                step="0.01"
+                value={workingBuffer}
+                onChange={(e) => setWorkingBuffer(e.target.value)}
+                className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+              />
             </div>
           </div>
           <label className="flex items-center gap-2 text-xs text-[#aeb2b8] pt-1 cursor-pointer">
             <input type="checkbox" checked={includeUnpaid} onChange={(e) => setIncludeUnpaid(e.target.checked)} />
-            <span>Include unpaid Inkthreadable orders</span>
+            <span>Include unpaid / pending supplier orders</span>
           </label>
         </div>
 
         <div className="lg:col-span-7 bg-[#141618] border border-[#2d3137] rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div className="space-y-3 text-xs">
+          <div className="space-y-2.5 text-xs">
             <h2 className="text-2xl font-bebas uppercase tracking-wider text-white border-b border-[#2d3137] pb-2 flex items-center gap-2">
               <PoundSterling className="w-5 h-5 text-emerald-400" />
-              <span>PROFIT &amp; LOSS STATEMENT ({formatMonthLabel(selectedMonth)})</span>
+              <span>ACCOUNTANT P&amp;L &amp; TAX BREAKDOWN ({formatPeriodLabel(selectedPeriod)})</span>
             </h2>
-            <div className="flex justify-between text-[#d1d5db]"><span>Gross Revenue (Orders + Extra)</span><strong className="text-white">£{totals.totalRevenue.toFixed(2)}</strong></div>
-            <div className="flex justify-between text-[#d1d5db]"><span>Inkthreadable Production, VAT &amp; Shipping</span><strong className="text-red-300">-£{totals.inkCost.toFixed(2)}</strong></div>
-            <div className="flex justify-between text-[#d1d5db]"><span>Estimated PayPal UK Business Fees (2.9% + £0.30)</span><strong className="text-red-300">-£{totals.paypalFees.toFixed(2)}</strong></div>
-            {totals.ref > 0 && <div className="flex justify-between text-[#d1d5db]"><span>Refunds</span><strong className="text-red-300">-£{totals.ref.toFixed(2)}</strong></div>}
-            {totals.opex > 0 && <div className="flex justify-between text-[#d1d5db]"><span>Operating &amp; Ad Expenses</span><strong className="text-red-300">-£{totals.opex.toFixed(2)}</strong></div>}
-            {totals.amb > 0 && <div className="flex justify-between text-[#d1d5db]"><span>Ambassador Commissions</span><strong className="text-red-300">-£{totals.amb.toFixed(2)}</strong></div>}
+            <div className="flex justify-between text-[#c5c9cf]">
+              <span>Merchandise Sales (Retail)</span>
+              <span className="text-white font-semibold">£{totals.merchRevenue.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between text-[#c5c9cf]">
+              <span>Shipping Collected from Customers</span>
+              <span className="text-white font-semibold">£{totals.shippingRevenue.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between text-[#d1d5db] border-t border-[#23262a] pt-2">
+              <span className="font-bold text-white">Total Gross Revenue</span>
+              <strong className="text-white">£{totals.totalRevenue.toFixed(2)}</strong>
+            </div>
+            <div className="flex justify-between text-[#d1d5db]">
+              <span>
+                Supplier COGS (Goods £{totals.inkSubtotal.toFixed(2)} + Shipping £{totals.inkShipping.toFixed(2)} + Input VAT £{totals.inkVat.toFixed(2)})
+              </span>
+              <strong className="text-red-300">-£{totals.inkCost.toFixed(2)}</strong>
+            </div>
+            <div className="flex justify-between text-[#d1d5db]">
+              <span>Estimated PayPal Business Fees (2.9% + £0.30)</span>
+              <strong className="text-red-300">-£{totals.paypalFees.toFixed(2)}</strong>
+            </div>
+            {totals.ref > 0 && (
+              <div className="flex justify-between text-[#d1d5db]">
+                <span>Refunds</span>
+                <strong className="text-red-300">-£{totals.ref.toFixed(2)}</strong>
+              </div>
+            )}
+            {totals.opex > 0 && (
+              <div className="flex justify-between text-[#d1d5db]">
+                <span>Operating &amp; Ad Expenses</span>
+                <strong className="text-red-300">-£{totals.opex.toFixed(2)}</strong>
+              </div>
+            )}
+            {totals.amb > 0 && (
+              <div className="flex justify-between text-[#d1d5db]">
+                <span>Ambassador Commissions</span>
+                <strong className="text-red-300">-£{totals.amb.toFixed(2)}</strong>
+              </div>
+            )}
             <div className="border-t border-[#2d3137] pt-3 flex justify-between text-sm font-bold">
-              <span className="text-white">Net Profit</span>
+              <span className="text-white">Net Taxable Profit ({totals.profitMargin.toFixed(1)}% margin)</span>
               <span className="text-emerald-400">£{totals.netProfit.toFixed(2)}</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-2.5 pt-2 print:hidden">
             <button
-              onClick={copySummary}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-white hover:bg-gray-200 text-black text-xs font-black uppercase tracking-wider"
+              onClick={exportAccountantLedgerCsv}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black uppercase tracking-wider"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? 'Copied P&L for Chris!' : 'Copy Monthly Statement'}</span>
+              <FileSpreadsheet className="w-4 h-4" />
+              <span>Accountant Ledger CSV</span>
             </button>
             <button
-              onClick={exportCsv}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#23272f] hover:bg-[#313640] text-white border border-[#454a52] text-xs font-bold uppercase tracking-wider"
+              onClick={exportMonthlyTaxSummaryCsv}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-[#23272f] hover:bg-[#313640] text-white border border-[#454a52] text-xs font-bold uppercase tracking-wider"
             >
               <Download className="w-4 h-4" />
-              <span>Export CSV</span>
+              <span>Monthly Tax Summary CSV</span>
+            </button>
+            <button
+              onClick={copySummary}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white hover:bg-gray-200 text-black text-xs font-black uppercase tracking-wider"
+            >
+              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+              <span>{copied ? 'Copied!' : 'Copy Statement'}</span>
+            </button>
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-[#181b22] hover:bg-[#23272f] text-[#d1d5db] border border-[#3a3f47] text-xs font-bold uppercase tracking-wider"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Print / PDF</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Itemised Order Table */}
+      {/* Itemised Order Table with Live Progress Bars */}
       <div className="bg-[#141618] border border-[#2d3137] rounded-xl overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#2d3137]">
-          <h2 className="text-2xl font-bebas uppercase tracking-wider text-white">SYNCED ORDERS ({filteredOrders.length})</h2>
+        <div className="px-6 py-4 border-b border-[#2d3137] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="text-2xl font-bebas uppercase tracking-wider text-white">
+            SYNCED ORDERS ({filteredOrders.length})
+          </h2>
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1f2430] text-indigo-300 border border-indigo-500/30">
+              <Clock className="w-3.5 h-3.5" />
+              {statusCounts.paid} Paid / Queued
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-950/60 text-amber-300 border border-amber-500/30">
+              <Package className="w-3.5 h-3.5" />
+              {statusCounts.production} In Production
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-950/60 text-sky-300 border border-sky-500/30">
+              <Truck className="w-3.5 h-3.5" />
+              {statusCounts.shipped} Shipped
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              {statusCounts.delivered} Delivered
+            </span>
+          </div>
         </div>
+
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="bg-[#0e1013] text-[#aeb2b8] uppercase border-b border-[#2d3137]">
@@ -467,11 +850,11 @@ export default function PrivateAdminDashboard() {
                 <th className="px-4 py-3">Order</th>
                 <th className="px-4 py-3">Date</th>
                 <th className="px-4 py-3">Customer</th>
-                <th className="px-4 py-3">Status</th>
+                <th className="px-4 py-3 min-w-[210px]">Order Progress</th>
                 <th className="px-4 py-3 text-right">Gross</th>
-                <th className="px-4 py-3 text-right">Inkthreadable</th>
-                <th className="px-4 py-3 text-right">Est. PayPal</th>
-                <th className="px-4 py-3 text-right">Est. Profit</th>
+                <th className="px-4 py-3 text-right">Supplier</th>
+                <th className="px-4 py-3 text-right">PayPal</th>
+                <th className="px-4 py-3 text-right">Profit</th>
                 <th className="px-4 py-3 text-right text-blue-300">Chris ({chrisSharePct}%)</th>
                 <th className="px-4 py-3 text-right text-emerald-300">You ({yourSharePct}%)</th>
               </tr>
@@ -479,23 +862,102 @@ export default function PrivateAdminDashboard() {
             <tbody className="divide-y divide-[#23262a]">
               {filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-4 py-10 text-center text-[#8f959d]">No paid orders found for {formatMonthLabel(selectedMonth)}.</td>
+                  <td colSpan={10} className="px-4 py-10 text-center text-[#8f959d]">
+                    No paid orders found for {formatPeriodLabel(selectedPeriod)}.
+                  </td>
                 </tr>
               ) : (
                 filteredOrders.map((o) => {
                   const posProfit = Math.max(0, o.estNetProfit);
+                  const prog = getOrderProgress(o.status);
+                  const trackHref =
+                    o.trackingUrl ||
+                    (o.trackingNumber
+                      ? `https://www.royalmail.com/track-your-item#/tracking-results/${encodeURIComponent(o.trackingNumber)}`
+                      : '');
+
                   return (
                     <tr key={o.id} className="hover:bg-[#1a1d22]">
-                      <td className="px-4 py-3 font-mono text-white">#{o.id}</td>
-                      <td className="px-4 py-3 text-[#c5c9cf]">{o.createdAt.slice(0, 10)}</td>
-                      <td className="px-4 py-3 text-white font-semibold">{o.buyer} <span className="text-[#8f959d] font-normal">({o.itemCount})</span></td>
-                      <td className="px-4 py-3"><span className="px-2 py-0.5 rounded bg-[#23272f] text-emerald-400 uppercase text-[10px] font-bold">{o.status}</span></td>
-                      <td className="px-4 py-3 text-right text-white font-bold">£{o.estGrossPaid.toFixed(2)}</td>
-                      <td className="px-4 py-3 text-right text-red-300">-£{o.inkTotal.toFixed(2)}</td>
-                      <td className="px-4 py-3 text-right text-red-300">-£{o.estPayPalFee.toFixed(2)}</td>
-                      <td className="px-4 py-3 text-right text-white font-bold">£{o.estNetProfit.toFixed(2)}</td>
-                      <td className="px-4 py-3 text-right text-blue-300 font-semibold">£{(posProfit * (chrisSharePct / 100)).toFixed(2)}</td>
-                      <td className="px-4 py-3 text-right text-emerald-400 font-bold">£{(posProfit * (yourSharePct / 100)).toFixed(2)}</td>
+                      <td className="px-4 py-3 font-mono text-white whitespace-nowrap">
+                        <div>#{o.id}</div>
+                        {o.externalId && (
+                          <div className="text-[10px] text-[#7f8691] truncate max-w-[130px]" title={o.externalId}>
+                            {o.externalId}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-[#c5c9cf] whitespace-nowrap">{o.createdAt.slice(0, 10)}</td>
+                      <td className="px-4 py-3 text-white font-semibold">
+                        <div>
+                          {o.buyer}{' '}
+                          <span className="text-[#8f959d] font-normal">({o.itemCount})</span>
+                        </div>
+                        {o.itemsSummary && (
+                          <div className="text-[10px] text-[#8f959d] font-normal truncate max-w-[180px]" title={o.itemsSummary}>
+                            {o.itemsSummary}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${prog.badgeClass}`}>
+                              {prog.label}
+                            </span>
+                            {trackHref && (
+                              <a
+                                href={trackHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[10px] text-sky-400 hover:text-sky-300 underline"
+                              >
+                                <span>Track</span>
+                                <ExternalLink className="w-2.5 h-2.5" />
+                              </a>
+                            )}
+                          </div>
+                          {/* 4-Stage Visual Progress Bar: Paid -> In Production -> Shipped -> Delivered */}
+                          <div className="grid grid-cols-4 gap-1" title={`Stage ${prog.step}/4: ${prog.label}`}>
+                            {PROGRESS_STAGES.map((stageName, idx) => {
+                              const active = idx + 1 <= prog.step;
+                              return (
+                                <div key={stageName} className="space-y-0.5">
+                                  <div
+                                    className={`h-1.5 rounded-full transition-colors ${
+                                      active ? prog.barClass : 'bg-[#262a33]'
+                                    }`}
+                                  />
+                                  <div
+                                    className={`text-[9px] leading-none truncate ${
+                                      idx + 1 === prog.step ? 'text-white font-bold' : 'text-[#6c737f]'
+                                    }`}
+                                  >
+                                    {stageName === 'In Production' ? 'Prod.' : stageName}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right text-white font-bold whitespace-nowrap">
+                        £{o.estGrossPaid.toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-red-300 whitespace-nowrap">
+                        -£{o.inkTotal.toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-red-300 whitespace-nowrap">
+                        -£{o.estPayPalFee.toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-white font-bold whitespace-nowrap">
+                        £{o.estNetProfit.toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-blue-300 font-semibold whitespace-nowrap">
+                        £{(posProfit * (chrisSharePct / 100)).toFixed(2)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-emerald-400 font-bold whitespace-nowrap">
+                        £{(posProfit * (yourSharePct / 100)).toFixed(2)}
+                      </td>
                     </tr>
                   );
                 })

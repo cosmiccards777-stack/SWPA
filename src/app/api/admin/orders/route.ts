@@ -41,7 +41,7 @@ export async function GET(req: Request) {
 
   try {
     // Inkthreadable GET /api/orders.php signature = SHA1(fullQueryStringWithoutSignature + secretKey)
-    const queryStr = `AppId=${encodeURIComponent(appId)}&limit=50&format=json`;
+    const queryStr = `AppId=${encodeURIComponent(appId)}&limit=100&format=json`;
     const signature = await sha1Hex(queryStr + apiKey);
     const url = `https://www.inkthreadable.co.uk/api/orders.php?${queryStr}&Signature=${signature}`;
 
@@ -98,8 +98,18 @@ export async function GET(req: Request) {
           const qty = parseInt(it?.quantity || '1', 10) || 1;
           return sum + rp * qty;
         }, 0);
+        const itemsSummary = items
+          .map((it: any) => `${parseInt(it?.quantity || '1', 10) || 1}x ${it?.pn || it?.sku || it?.name || 'Item'}`)
+          .join('; ');
+
         const inkTotal = parseFloat(o?.summary?.total ?? o?.total ?? '0') || 0;
         const inkShipping = parseFloat(o?.summary?.shippingPrice ?? o?.summary?.shipping_price ?? '0') || 0;
+        const inkVat = parseFloat(o?.summary?.vat ?? o?.summary?.tax ?? '0') || 0;
+        const inkSubtotalRaw = parseFloat(o?.summary?.subtotal ?? o?.summary?.subTotal ?? 'NaN');
+        const inkSubtotal = !isNaN(inkSubtotalRaw)
+          ? inkSubtotalRaw
+          : Math.max(0, Number((inkTotal - inkShipping - inkVat).toFixed(2)));
+
         const paidAt = o?.payment?.paid_at || o?.payment?.paidAt || null;
         const status = String(o?.status || 'unknown');
         const addr = o?.shipping_address || o?.shippingAddress || {};
@@ -108,6 +118,19 @@ export async function GET(req: Request) {
           addr?.name ||
           'Customer';
         const country = addr?.country || 'United Kingdom';
+        const postcode = String(addr?.postalCode || addr?.postal_code || addr?.postcode || '');
+        const city = String(addr?.city || '');
+
+        const shipment = Array.isArray(o?.shipments) ? o.shipments[0] : o?.shipping || o?.tracking || {};
+        const trackingNumber = String(
+          shipment?.trackingNumber || shipment?.tracking_number || o?.tracking_number || o?.trackingNumber || ''
+        );
+        const trackingUrl = String(
+          shipment?.trackingUrl || shipment?.tracking_url || o?.tracking_url || o?.trackingUrl || ''
+        );
+        const carrier = String(
+          shipment?.carrier || shipment?.method || o?.shipping?.method || ''
+        );
 
         // Estimate customer-paid shipping (UK under threshold = standard fee; at/over threshold = £0; US = match Inkthreadable shipping rounded up)
         const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
@@ -120,26 +143,38 @@ export async function GET(req: Request) {
         const estGrossPaid = Number((retailSubtotal + estCustomerShipping).toFixed(2));
         const estPayPalFee = estGrossPaid > 0 ? Number((estGrossPaid * 0.029 + 0.3).toFixed(2)) : 0;
         const estNetProfit = Number((estGrossPaid - inkTotal - estPayPalFee).toFixed(2));
+        const marginPct = estGrossPaid > 0 ? Number(((estNetProfit / estGrossPaid) * 100).toFixed(1)) : 0;
 
         return {
           id: String(o?.id || ''),
           externalId: String(o?.external_id || o?.externalId || ''),
           createdAt: String(o?.created_at || o?.createdAt || ''),
+          paidAt: paidAt ? String(paidAt) : null,
           status,
           isPaid:
             Boolean(paidAt) ||
-            ['paid', 'stock allocation', 'printing', 'quality control', 'dispatched', 'shipped', 'completed'].includes(
+            ['paid', 'stock allocation', 'printing', 'quality control', 'dispatched', 'shipped', 'delivered', 'completed'].includes(
               status.toLowerCase()
             ),
           buyer,
           country,
+          city,
+          postcode,
           itemCount: items.reduce((s: number, it: any) => s + (parseInt(it?.quantity || '1', 10) || 1), 0),
+          itemsSummary,
+          trackingNumber,
+          trackingUrl,
+          carrier,
           retailSubtotal: Number(retailSubtotal.toFixed(2)),
           estCustomerShipping: Number(estCustomerShipping.toFixed(2)),
           estGrossPaid,
+          inkSubtotal: Number(inkSubtotal.toFixed(2)),
+          inkShipping: Number(inkShipping.toFixed(2)),
+          inkVat: Number(inkVat.toFixed(2)),
           inkTotal: Number(inkTotal.toFixed(2)),
           estPayPalFee,
           estNetProfit,
+          marginPct,
         };
       });
 
