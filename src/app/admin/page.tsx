@@ -326,7 +326,7 @@ export default function PrivateAdminDashboard() {
       `---`,
       `Distributable Profit: £${totals.distributable.toFixed(2)}`,
       `Chris (${chrisSharePct}%): £${totals.chrisShare.toFixed(2)}`,
-      `Your Share (${yourSharePct}%): £${totals.yourShare.toFixed(2)}`,
+      `Jack (${yourSharePct}%): £${totals.yourShare.toFixed(2)}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -374,7 +374,7 @@ export default function PrivateAdminDashboard() {
       'Net Profit (GBP)',
       'Profit Margin (%)',
       `Chris ${chrisSharePct}% Share (GBP)`,
-      `Partner ${yourSharePct}% Share (GBP)`,
+      `Jack ${yourSharePct}% Share (GBP)`,
     ];
 
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -469,7 +469,7 @@ export default function PrivateAdminDashboard() {
       'Net Profit (GBP)',
       'Margin (%)',
       `Chris ${chrisSharePct}% (GBP)`,
-      `Partner ${yourSharePct}% (GBP)`,
+      `Jack ${yourSharePct}% (GBP)`,
     ];
 
     const sortedMonths = Array.from(byMonth.keys()).sort();
@@ -657,7 +657,7 @@ export default function PrivateAdminDashboard() {
 
         <div className="rounded-xl bg-[#0d1f18] border-2 border-emerald-500/60 p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-            Your Share — {yourSharePct}%
+            Jack — {yourSharePct}% Share
           </span>
           <div className="text-5xl font-bebas text-emerald-400 mt-2">£{totals.yourShare.toFixed(2)}</div>
           <p className="text-xs text-emerald-200/70 mt-1">
@@ -856,7 +856,7 @@ export default function PrivateAdminDashboard() {
                 <th className="px-4 py-3 text-right">PayPal</th>
                 <th className="px-4 py-3 text-right">Profit</th>
                 <th className="px-4 py-3 text-right text-blue-300">Chris ({chrisSharePct}%)</th>
-                <th className="px-4 py-3 text-right text-emerald-300">You ({yourSharePct}%)</th>
+                <th className="px-4 py-3 text-right text-emerald-300">Jack ({yourSharePct}%)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#23262a]">
