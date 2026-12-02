@@ -20,7 +20,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group flex flex-col rounded-lg bg-[#141618] border-2 border-[#33373e] hover:border-white transition-all duration-200 overflow-hidden shadow-md"
     >
       {/* Product Image */}
-      <div className="aspect-square w-full bg-[#0a0b0d] p-4 flex items-center justify-center relative overflow-hidden">
+      <div className="aspect-square w-full bg-[#0a0b0d] p-2.5 sm:p-4 flex items-center justify-center relative overflow-hidden">
         <img
           src={optimizeCardImage(product.featuredImage)}
           alt={product.title}
@@ -31,21 +31,21 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       {/* Details */}
-      <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
-        <div>
-          <span className="text-[11px] font-bold text-[#c5c9cf] uppercase tracking-wider block font-sans">
+      <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-3 min-w-0">
+        <div className="min-w-0">
+          <span className="text-[10px] sm:text-[11px] font-bold text-[#c5c9cf] uppercase tracking-wider block font-sans truncate">
             {product.vendor || 'SWPA Merch'}
           </span>
-          <h3 className="text-base font-bold text-white group-hover:text-gray-200 line-clamp-2 leading-tight mt-1 font-sans">
+          <h3 className="text-xs sm:text-base font-bold text-white group-hover:text-gray-200 line-clamp-2 leading-snug mt-0.5 sm:mt-1 font-sans break-words">
             {product.title}
           </h3>
         </div>
 
-        <div className="pt-2 border-t border-[#2d3137] flex items-baseline justify-between">
-          <span className="text-2xl font-normal text-white font-bebas tracking-wide">
+        <div className="pt-2 border-t border-[#2d3137] flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+          <span className="text-xl sm:text-2xl font-normal text-white font-bebas tracking-wide leading-none">
             £{product.startingPrice}
           </span>
-          <span className="text-xs text-[#d1d5db] font-semibold font-sans">
+          <span className="text-[10px] sm:text-xs text-[#d1d5db] font-semibold font-sans whitespace-nowrap">
             {product.variants.length > 1 ? `${product.variants.length} Options` : 'In Stock'}
           </span>
         </div>

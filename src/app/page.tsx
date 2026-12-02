@@ -175,15 +175,15 @@ export default function HomePage() {
                   alt={`SWPA ${c.title === "MEN'S" ? "men's" : "women's"} Night Patrol hoodie`}
                   loading="lazy"
                   decoding="async"
-                  className="absolute right-0 bottom-0 h-full w-[55%] object-contain p-6 opacity-90 group-hover:scale-105 transition-transform duration-300"
+                  className="absolute right-0 bottom-0 h-full w-[46%] sm:w-[55%] object-contain p-3 sm:p-6 opacity-90 group-hover:scale-105 transition-transform duration-300 pointer-events-none"
                 />
               )}
-              <div className="relative p-6">
-                <span className="block text-4xl sm:text-5xl font-normal text-white uppercase font-bebas tracking-wider">
+              <div className="relative z-10 max-w-[58%] sm:max-w-[55%] p-5 sm:p-6">
+                <span className="block text-4xl sm:text-5xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
                   {c.title}
                 </span>
-                <span className="block text-xs text-[#b9bdc3] mt-1 font-sans">{c.sub}</span>
-                <span className="inline-block mt-4 text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-[#c8102e] pb-0.5 font-sans">
+                <span className="block text-xs text-[#b9bdc3] mt-1.5 font-sans leading-snug">{c.sub}</span>
+                <span className="inline-block mt-3 sm:mt-4 text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-[#c8102e] pb-0.5 font-sans">
                   Shop now →
                 </span>
               </div>
@@ -223,7 +223,7 @@ export default function HomePage() {
             View all {PRODUCTS.length} products →
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {featured.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

@@ -78,7 +78,7 @@ export default function CollectionView({ products, showTypeFilter = false }: Pro
       {visible.length === 0 ? (
         <p className="text-center text-[#aeb2b8] py-20 font-sans">No products in this category yet.</p>
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {visible.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

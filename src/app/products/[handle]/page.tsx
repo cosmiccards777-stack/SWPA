@@ -107,22 +107,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs font-semibold text-[#c5c9cf] mb-8 uppercase font-sans">
-        <Link href="/" className="hover:text-white transition-colors">
+      <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-[#c5c9cf] mb-5 sm:mb-8 uppercase font-sans">
+        <Link href="/" className="hover:text-white transition-colors shrink-0">
           Home
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <Link href={`/collections/${getCategory(product)}`} className="hover:text-white transition-colors">
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <Link href={`/collections/${getCategory(product)}`} className="hover:text-white transition-colors shrink-0">
           {CATEGORY_LABELS[getCategory(product)]}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-white font-bold line-clamp-1">{product.title}</span>
+        <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+        <span className="text-white font-bold line-clamp-1 min-w-0 break-words">{product.title}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
         {/* Left: Image Gallery */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="aspect-square w-full rounded-xl bg-[#0a0b0d] border-2 border-[#33373e] p-6 sm:p-10 flex items-center justify-center relative overflow-hidden">
+        <div className="lg:col-span-7 space-y-3 sm:space-y-4 min-w-0">
+          <div className="aspect-square w-full rounded-xl bg-[#0a0b0d] border-2 border-[#33373e] p-4 sm:p-10 flex items-center justify-center relative overflow-hidden">
             <img
               src={selectedImage}
               alt={product.title}
@@ -137,7 +137,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   key={img.id}
                   onClick={() => setSelectedImage(img.src)}
-                  className={`w-20 h-20 rounded-lg bg-[#0a0b0d] border-2 overflow-hidden p-1 flex-shrink-0 transition-all ${
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#0a0b0d] border-2 overflow-hidden p-1 flex-shrink-0 transition-all ${
                     selectedImage === img.src
                       ? 'border-white ring-2 ring-white'
                       : 'border-[#33373e] hover:border-gray-400'
@@ -155,18 +155,18 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Right: Details & Purchase */}
-        <div className="lg:col-span-5 space-y-6">
-          <div>
+        <div className="lg:col-span-5 space-y-5 sm:space-y-6 min-w-0">
+          <div className="min-w-0">
             <div className="text-xs font-bold text-[#c5c9cf] uppercase tracking-widest mb-1 font-sans">
               {product.vendor || 'SWPA Merch'}
             </div>
-            <h1 className="text-4xl sm:text-5xl font-normal text-white uppercase font-bebas leading-tight tracking-wide">
+            <h1 className="text-3xl sm:text-5xl font-normal text-white uppercase font-bebas leading-tight tracking-wide break-words">
               {product.title}
             </h1>
 
             {/* Price display */}
-            <div className="mt-3 flex items-baseline gap-3">
-              <span className="text-4xl font-normal text-white font-bebas tracking-wide">
+            <div className="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-3xl sm:text-4xl font-normal text-white font-bebas tracking-wide leading-none">
                 £{price}
               </span>
               <span className="text-xs font-semibold text-[#d1d5db] font-sans">
@@ -349,36 +349,38 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           </div>
 
           {/* Reassurance */}
-          <div className="border border-[#33373e] rounded-lg p-4 bg-[#111316] space-y-2.5 text-xs text-[#ffffff] font-medium font-sans">
-            <div className="flex flex-wrap items-center gap-2">
-              <CreditCard className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>
-                <strong className="text-emerald-400">Debit &amp; Credit Cards Accepted</strong> — no PayPal account needed
-              </span>
-              <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider ml-auto">
+          <div className="border border-[#33373e] rounded-lg p-3.5 sm:p-4 bg-[#111316] space-y-2.5 text-xs text-[#ffffff] font-medium font-sans">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="flex items-start sm:items-center gap-2 min-w-0">
+                <CreditCard className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5 sm:mt-0" />
+                <span className="leading-snug">
+                  <strong className="text-emerald-400">Debit &amp; Credit Cards Accepted</strong> — no PayPal account needed
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider pl-6 sm:pl-0 shrink-0">
                 <span className="px-1.5 py-0.5 rounded bg-white text-[#1a1f71]">VISA</span>
                 <span className="px-1.5 py-0.5 rounded bg-white text-[#eb001b]">Mastercard</span>
                 <span className="px-1.5 py-0.5 rounded bg-white text-[#016fd0]">AMEX</span>
               </span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <Truck className="w-4 h-4 text-white flex-shrink-0" />
-              <span>
+            <div className="flex items-start sm:items-center gap-2.5">
+              <Truck className="w-4 h-4 text-white flex-shrink-0 mt-0.5 sm:mt-0" />
+              <span className="leading-snug">
                 Fast Tracked Delivery — <strong className="text-emerald-400">FREE over £60 (UK orders only)</strong> • Tracked USA shipping at checkout
               </span>
             </div>
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-              <span>100% Protected with PayPal Buyer Protection</span>
+            <div className="flex items-start sm:items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5 sm:mt-0" />
+              <span className="leading-snug">100% Protected with PayPal Buyer Protection</span>
             </div>
           </div>
 
           {/* Description */}
           {product.body_html && (
-            <div className="pt-4 border-t border-[#2d3137] space-y-2 text-sm text-[#ffffff] leading-relaxed font-sans">
+            <div className="pt-4 border-t border-[#2d3137] space-y-2 text-sm text-[#ffffff] leading-relaxed font-sans min-w-0 overflow-hidden">
               <h3 className="font-bebas text-2xl text-white uppercase tracking-wider">PRODUCT DESCRIPTION</h3>
               <div
-                className="prose prose-invert max-w-none text-white font-medium"
+                className="prose prose-invert prose-sm sm:prose-base max-w-none text-white font-medium break-words"
                 dangerouslySetInnerHTML={{ __html: product.body_html }}
               />
             </div>

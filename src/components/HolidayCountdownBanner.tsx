@@ -92,15 +92,18 @@ export default function HolidayCountdownBanner() {
 
   return (
     <>
-      <div className="bg-gradient-to-r from-[#2a090d] via-[#4c0d16] to-[#2a090d] border-b border-[#7f1d1d]/70 px-3 py-2 text-center">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-sans">
-          <span className="inline-flex items-center gap-1.5 bg-[#c8102e] text-white font-black uppercase tracking-wider px-2 py-0.5 rounded text-[10px]">
+      <div className="bg-gradient-to-r from-[#2a090d] via-[#4c0d16] to-[#2a090d] border-b border-[#7f1d1d]/70 px-2.5 sm:px-3 py-1.5 sm:py-2 text-center">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-1 text-[10px] sm:text-[11px] font-sans">
+          <span className="inline-flex items-center gap-1 bg-[#c8102e] text-white font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
             <Clock className="w-3 h-3" />
             {phase.badge}
           </span>
 
-          <span className="text-[#f3f4f6] font-semibold">
+          <span className="hidden sm:inline text-[#f3f4f6] font-semibold">
             {phase.headline}
+          </span>
+          <span className="sm:hidden text-[#f3f4f6] font-semibold">
+            {phase.subnote ? `${phase.subnote}:` : 'Order soon:'}
           </span>
 
           <span
