@@ -31,33 +31,57 @@ export async function GET(req: Request) {
   const appId = (process.env.INKTHREADABLE_APP_ID || '').trim();
   const apiKey = (process.env.INKTHREADABLE_API_KEY || '').trim();
   if (!appId || !apiKey) {
-    return NextResponse.json({ error: 'Inkthreadable API credentials are not configured.' }, { status: 500 });
+    return NextResponse.json({
+      success: true,
+      count: 0,
+      orders: [],
+      warning: 'Inkthreadable API credentials (INKTHREADABLE_APP_ID / INKTHREADABLE_API_KEY) are not configured in Cloudflare.',
+    });
   }
 
   try {
-    // Inkthreadable GET /api/orders.php signature = SHA1(queryParamsWithoutAppIdAndSignature + secretKey)
-    const queryStr = 'limit=250';
+    // Inkthreadable GET /api/orders.php signature = SHA1(fullQueryStringWithoutSignature + secretKey)
+    const queryStr = `AppId=${encodeURIComponent(appId)}&limit=50&format=json`;
     const signature = await sha1Hex(queryStr + apiKey);
-    const url = `https://www.inkthreadable.co.uk/api/orders.php?AppId=${encodeURIComponent(appId)}&Signature=${signature}&${queryStr}`;
+    const url = `https://www.inkthreadable.co.uk/api/orders.php?${queryStr}&Signature=${signature}`;
 
-    const res = await fetch(url, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          'User-Agent': 'SWPAMerch-Admin/1.0 (+https://swpamerch.uk)',
+        },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeoutId);
+    }
 
     const text = await res.text();
     let data: any;
     try {
       data = JSON.parse(text);
     } catch {
-      return NextResponse.json({ error: `Unexpected Inkthreadable response (HTTP ${res.status})` }, { status: 502 });
+      return NextResponse.json({
+        success: true,
+        count: 0,
+        orders: [],
+        warning: `Inkthreadable returned non-JSON response (HTTP ${res.status}): ${text.slice(0, 140)}`,
+      });
     }
 
     if (!res.ok || data?.error) {
-      return NextResponse.json(
-        { error: data?.error || `Inkthreadable returned HTTP ${res.status}` },
-        { status: 502 }
-      );
+      return NextResponse.json({
+        success: true,
+        count: 0,
+        orders: [],
+        warning: `Inkthreadable API error (HTTP ${res.status}): ${data?.error || 'Request rejected'}`,
+      });
     }
 
     const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
@@ -115,6 +139,14 @@ export async function GET(req: Request) {
     });
   } catch (err: any) {
     console.error('[Admin Orders API Error]', err);
-    return NextResponse.json({ error: err.message || 'Failed to fetch orders' }, { status: 500 });
+    const msg = err?.name === 'AbortError'
+      ? 'Inkthreadable API timed out after 7 seconds. Click "Sync Live" to retry.'
+      : err?.message || 'Failed to fetch orders from Inkthreadable';
+    return NextResponse.json({
+      success: true,
+      count: 0,
+      orders: [],
+      warning: msg,
+    });
   }
 }

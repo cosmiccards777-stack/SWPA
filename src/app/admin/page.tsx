@@ -39,6 +39,7 @@ export default function PrivateAdminDashboard() {
   const [authedPassword, setAuthedPassword] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [selectedMonth, setSelectedMonth] = useState<string>(new Date().toISOString().slice(0, 7));
   const [includeUnpaid, setIncludeUnpaid] = useState(false);
@@ -77,6 +78,7 @@ export default function PrivateAdminDashboard() {
   const fetchOrders = async (pw: string) => {
     setLoading(true);
     setError(null);
+    setWarning(null);
     try {
       const res = await fetch(`/api/admin/orders?p=${encodeURIComponent(pw)}`, {
         headers: { 'x-admin-password': pw },
@@ -94,6 +96,7 @@ export default function PrivateAdminDashboard() {
       }
       setAuthedPassword(pw);
       setOrders(data.orders || []);
+      setWarning(data.warning || null);
     } catch (err: any) {
       setError(err.message || 'Could not load dashboard');
       setAuthedPassword(null);
@@ -330,6 +333,17 @@ export default function PrivateAdminDashboard() {
           </button>
         </div>
       </div>
+
+      {/* Sync warning banner (if Inkthreadable API returned an error or timeout) */}
+      {warning && (
+        <div className="p-4 rounded-xl bg-amber-950/60 border border-amber-500/50 text-xs text-amber-200 flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+          <div>
+            <strong className="text-white uppercase tracking-wider block mb-0.5">Live Order Sync Notice</strong>
+            <span>{warning}</span>
+          </div>
+        </div>
+      )}
 
       {/* Revenue, Net Profit & Partner Share Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
