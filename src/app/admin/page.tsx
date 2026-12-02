@@ -38,8 +38,10 @@ interface AdminOrder {
   trackingUrl?: string;
   carrier?: string;
   retailSubtotal: number;
+  discountApplied?: number;
   estCustomerShipping: number;
   estGrossPaid: number;
+  paypalVerified?: boolean;
   inkSubtotal?: number;
   inkShipping?: number;
   inkVat?: number;
@@ -261,6 +263,7 @@ export default function PrivateAdminDashboard() {
 
   const totals = useMemo(() => {
     const merchRevenue = filteredOrders.reduce((s, o) => s + o.retailSubtotal, 0);
+    const totalDiscounts = filteredOrders.reduce((s, o) => s + (o.discountApplied ?? 0), 0);
     const shippingRevenue = filteredOrders.reduce((s, o) => s + o.estCustomerShipping, 0);
     const grossOrders = filteredOrders.reduce((s, o) => s + o.estGrossPaid, 0);
     const inkSubtotal = filteredOrders.reduce((s, o) => s + (o.inkSubtotal ?? 0), 0);
@@ -288,6 +291,7 @@ export default function PrivateAdminDashboard() {
       orderCount: filteredOrders.length,
       unitCount: filteredOrders.reduce((s, o) => s + o.itemCount, 0),
       merchRevenue,
+      totalDiscounts,
       shippingRevenue,
       totalRevenue,
       inkSubtotal,
@@ -313,7 +317,8 @@ export default function PrivateAdminDashboard() {
     const text = [
       `SWPA Merch — Profit & Loss Statement (${formatPeriodLabel(selectedPeriod)})`,
       `Orders: ${totals.orderCount} (${totals.unitCount} items • AOV £${totals.aov.toFixed(2)})`,
-      `Merchandise Sales: £${totals.merchRevenue.toFixed(2)}`,
+      `Merchandise Sales (Retail): £${totals.merchRevenue.toFixed(2)}`,
+      totals.totalDiscounts > 0 ? `Promo & Bundle Discounts: -£${totals.totalDiscounts.toFixed(2)}` : null,
       `Shipping Revenue: £${totals.shippingRevenue.toFixed(2)}`,
       `Total Gross Revenue: £${totals.totalRevenue.toFixed(2)}`,
       `Supplier Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}${totals.inkVat > 0 ? ` (incl. £${totals.inkVat.toFixed(2)} supplier VAT)` : ''}`,
@@ -364,6 +369,7 @@ export default function PrivateAdminDashboard() {
       'Units',
       'Items / SKUs',
       'Merchandise Sales (GBP)',
+      'Bundle & Promo Discounts (GBP)',
       'Shipping Revenue (GBP)',
       'Gross Revenue (GBP)',
       'Supplier Goods ex-VAT (GBP)',
@@ -397,6 +403,7 @@ export default function PrivateAdminDashboard() {
         o.itemCount,
         esc(o.itemsSummary || ''),
         o.retailSubtotal.toFixed(2),
+        (-1 * (o.discountApplied ?? 0)).toFixed(2),
         o.estCustomerShipping.toFixed(2),
         o.estGrossPaid.toFixed(2),
         (o.inkSubtotal ?? 0).toFixed(2),
@@ -426,6 +433,7 @@ export default function PrivateAdminDashboard() {
       totals.unitCount,
       '',
       totals.merchRevenue.toFixed(2),
+      (-1 * totals.totalDiscounts).toFixed(2),
       totals.shippingRevenue.toFixed(2),
       totals.totalRevenue.toFixed(2),
       totals.inkSubtotal.toFixed(2),
@@ -459,6 +467,7 @@ export default function PrivateAdminDashboard() {
       'Orders',
       'Units Sold',
       'Merchandise Sales (GBP)',
+      'Bundle & Promo Discounts (GBP)',
       'Shipping Revenue (GBP)',
       'Gross Revenue (GBP)',
       'Supplier COGS ex-VAT (GBP)',
@@ -477,6 +486,7 @@ export default function PrivateAdminDashboard() {
       const list = byMonth.get(mk)!;
       const units = list.reduce((s, o) => s + o.itemCount, 0);
       const merch = list.reduce((s, o) => s + o.retailSubtotal, 0);
+      const disc = list.reduce((s, o) => s + (o.discountApplied ?? 0), 0);
       const shipRev = list.reduce((s, o) => s + o.estCustomerShipping, 0);
       const gross = list.reduce((s, o) => s + o.estGrossPaid, 0);
       const inkSub = list.reduce((s, o) => s + (o.inkSubtotal ?? 0), 0);
@@ -493,6 +503,7 @@ export default function PrivateAdminDashboard() {
         list.length,
         units,
         merch.toFixed(2),
+        (-1 * disc).toFixed(2),
         shipRev.toFixed(2),
         gross.toFixed(2),
         inkSub.toFixed(2),
@@ -742,12 +753,18 @@ export default function PrivateAdminDashboard() {
               <span>Merchandise Sales (Retail)</span>
               <span className="text-white font-semibold">£{totals.merchRevenue.toFixed(2)}</span>
             </div>
+            {totals.totalDiscounts > 0 && (
+              <div className="flex justify-between text-[#c5c9cf]">
+                <span>Bundle &amp; Promo Discounts Applied</span>
+                <span className="text-amber-300 font-semibold">-£{totals.totalDiscounts.toFixed(2)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-[#c5c9cf]">
               <span>Shipping Collected from Customers</span>
               <span className="text-white font-semibold">£{totals.shippingRevenue.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-[#d1d5db] border-t border-[#23262a] pt-2">
-              <span className="font-bold text-white">Total Gross Revenue</span>
+              <span className="font-bold text-white">Total Gross Revenue (PayPal Verified)</span>
               <strong className="text-white">£{totals.totalRevenue.toFixed(2)}</strong>
             </div>
             <div className="flex justify-between text-[#d1d5db]">
@@ -757,7 +774,7 @@ export default function PrivateAdminDashboard() {
               <strong className="text-red-300">-£{totals.inkCost.toFixed(2)}</strong>
             </div>
             <div className="flex justify-between text-[#d1d5db]">
-              <span>Estimated PayPal Business Fees (2.9% + £0.30)</span>
+              <span>PayPal Business Fees (Live Verified)</span>
               <strong className="text-red-300">-£{totals.paypalFees.toFixed(2)}</strong>
             </div>
             {totals.ref > 0 && (

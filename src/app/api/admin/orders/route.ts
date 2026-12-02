@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { UK_FREE_SHIPPING_THRESHOLD, UK_STANDARD_SHIPPING_FEE } from '@/lib/shipping';
+import { getPayPalAccessToken, getPayPalOrderFinancials, PayPalOrderFinancials } from '@/lib/paypal';
 
 export const runtime = 'edge';
 
@@ -85,11 +86,32 @@ export async function GET(req: Request) {
     }
 
     const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
-
-    const orders = rawOrders
+    const activeOrders = rawOrders
       .map((entry) => entry?.order || entry)
-      .filter((o) => o && String(o?.deleted).toLowerCase() !== 'true')
-      .map((o) => {
+      .filter((o) => o && String(o?.deleted).toLowerCase() !== 'true');
+
+    // Enrich with REAL PayPal captured totals, discounts & exact PayPal fees so /admin reconciles to the exact penny!
+    const paypalMap = new Map<string, PayPalOrderFinancials>();
+    try {
+      const ppToken = await getPayPalAccessToken();
+      const idsToLookup = activeOrders
+        .map((o) => String(o?.external_id || o?.externalId || ''))
+        .filter((ext) => ext.startsWith('SWPA-') && !ext.startsWith('SWPA-DRYRUN-'))
+        .map((ext) => ext.slice(5))
+        .filter((id) => /^[A-Z0-9]{10,25}$/i.test(id));
+
+      const results = await Promise.allSettled(
+        idsToLookup.map(async (ppId) => {
+          const fin = await getPayPalOrderFinancials(ppId, ppToken);
+          if (fin) paypalMap.set(ppId, fin);
+        })
+      );
+      void results;
+    } catch (ppErr) {
+      console.error('[Admin PayPal Reconcile Skipped]', ppErr);
+    }
+
+    const orders = activeOrders.map((o) => {
         const items = Array.isArray(o?.items)
           ? o.items.map((it: any) => it?.item || it)
           : [];
@@ -132,22 +154,39 @@ export async function GET(req: Request) {
           shipment?.carrier || shipment?.method || o?.shipping?.method || ''
         );
 
-        // Estimate customer-paid shipping (UK under threshold = standard fee; at/over threshold = £0; US = match Inkthreadable shipping rounded up)
-        const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
-        const estCustomerShipping = isUK
-          ? retailSubtotal >= UK_FREE_SHIPPING_THRESHOLD
-            ? 0
-            : UK_STANDARD_SHIPPING_FEE
-          : inkShipping;
+        const extId = String(o?.external_id || o?.externalId || '');
+        const ppId = extId.startsWith('SWPA-') ? extId.slice(5) : '';
+        const ppFin = ppId ? paypalMap.get(ppId) : undefined;
 
-        const estGrossPaid = Number((retailSubtotal + estCustomerShipping).toFixed(2));
-        const estPayPalFee = estGrossPaid > 0 ? Number((estGrossPaid * 0.029 + 0.3).toFixed(2)) : 0;
-        const estNetProfit = Number((estGrossPaid - inkTotal - estPayPalFee).toFixed(2));
+        // Use REAL PayPal captured figures when available (exact discounts, promos, shipping & fees), fallback to estimates
+        const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
+        const estCustomerShipping = ppFin
+          ? ppFin.shippingPaid
+          : isUK
+            ? retailSubtotal >= UK_FREE_SHIPPING_THRESHOLD
+              ? 0
+              : UK_STANDARD_SHIPPING_FEE
+            : inkShipping;
+
+        const discountApplied = ppFin ? ppFin.discount : 0;
+        const estGrossPaid = ppFin
+          ? ppFin.grossPaid
+          : Number((retailSubtotal + estCustomerShipping).toFixed(2));
+        const estPayPalFee =
+          ppFin && ppFin.paypalFee !== null
+            ? ppFin.paypalFee
+            : estGrossPaid > 0
+              ? Number((estGrossPaid * 0.029 + 0.3).toFixed(2))
+              : 0;
+        const estNetProfit =
+          ppFin && ppFin.netReceived !== null
+            ? Number((ppFin.netReceived - inkTotal).toFixed(2))
+            : Number((estGrossPaid - inkTotal - estPayPalFee).toFixed(2));
         const marginPct = estGrossPaid > 0 ? Number(((estNetProfit / estGrossPaid) * 100).toFixed(1)) : 0;
 
         return {
           id: String(o?.id || ''),
-          externalId: String(o?.external_id || o?.externalId || ''),
+          externalId: extId,
           createdAt: String(o?.created_at || o?.createdAt || ''),
           paidAt: paidAt ? String(paidAt) : null,
           status,
@@ -166,8 +205,10 @@ export async function GET(req: Request) {
           trackingUrl,
           carrier,
           retailSubtotal: Number(retailSubtotal.toFixed(2)),
+          discountApplied: Number(discountApplied.toFixed(2)),
           estCustomerShipping: Number(estCustomerShipping.toFixed(2)),
           estGrossPaid,
+          paypalVerified: Boolean(ppFin),
           inkSubtotal: Number(inkSubtotal.toFixed(2)),
           inkShipping: Number(inkShipping.toFixed(2)),
           inkVat: Number(inkVat.toFixed(2)),

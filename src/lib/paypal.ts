@@ -172,3 +172,55 @@ export async function capturePayPalOrder(orderId: string) {
 
   return await res.json();
 }
+
+export interface PayPalOrderFinancials {
+  grossPaid: number;
+  paypalFee: number | null;
+  netReceived: number | null;
+  discount: number;
+  shippingPaid: number;
+}
+
+/**
+ * Fetches exact captured financials (real gross paid, real PayPal fee, real discount & shipping)
+ * from PayPal Orders v2 API so /admin reconciles to the exact penny with PayPal balance.
+ */
+export async function getPayPalOrderFinancials(
+  orderId: string,
+  accessToken: string
+): Promise<PayPalOrderFinancials | null> {
+  const environment = (process.env.PAYPAL_ENVIRONMENT || 'sandbox').trim().toLowerCase();
+  const isLive = environment === 'production' || environment === 'live';
+  const baseUrl = isLive ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+
+  try {
+    const res = await fetch(`${baseUrl}/v2/checkout/orders/${encodeURIComponent(orderId)}`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!res.ok) return null;
+    const data: any = await res.json();
+    const pu = data?.purchase_units?.[0];
+    const cap = pu?.payments?.captures?.[0];
+    const grossVal = parseFloat(cap?.amount?.value ?? pu?.amount?.value ?? 'NaN');
+    if (isNaN(grossVal) || grossVal <= 0) return null;
+
+    const feeVal = parseFloat(cap?.seller_receivable_breakdown?.paypal_fee?.value ?? 'NaN');
+    const netVal = parseFloat(cap?.seller_receivable_breakdown?.net_amount?.value ?? 'NaN');
+    const discountVal = parseFloat(pu?.amount?.breakdown?.discount?.value ?? '0') || 0;
+    const shippingVal = parseFloat(pu?.amount?.breakdown?.shipping?.value ?? '0') || 0;
+
+    return {
+      grossPaid: Number(grossVal.toFixed(2)),
+      paypalFee: !isNaN(feeVal) ? Number(feeVal.toFixed(2)) : null,
+      netReceived: !isNaN(netVal) ? Number(netVal.toFixed(2)) : null,
+      discount: Number(discountVal.toFixed(2)),
+      shippingPaid: Number(shippingVal.toFixed(2)),
+    };
+  } catch {
+    return null;
+  }
+}
