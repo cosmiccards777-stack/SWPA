@@ -87,20 +87,27 @@ export async function GET(req: Request) {
     const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
 
     const orders = rawOrders
-      .filter((o) => String(o?.deleted).toLowerCase() !== 'true')
+      .map((entry) => entry?.order || entry)
+      .filter((o) => o && String(o?.deleted).toLowerCase() !== 'true')
       .map((o) => {
-        const items = Array.isArray(o?.items) ? o.items : [];
+        const items = Array.isArray(o?.items)
+          ? o.items.map((it: any) => it?.item || it)
+          : [];
         const retailSubtotal = items.reduce((sum: number, it: any) => {
-          const rp = parseFloat(it?.retailPrice || '0') || 0;
+          const rp = parseFloat(it?.retailPrice ?? it?.retail_price ?? '0') || 0;
           const qty = parseInt(it?.quantity || '1', 10) || 1;
           return sum + rp * qty;
         }, 0);
-        const inkTotal = parseFloat(o?.summary?.total || '0') || 0;
-        const inkShipping = parseFloat(o?.summary?.shippingPrice || '0') || 0;
-        const paidAt = o?.payment?.paid_at || null;
+        const inkTotal = parseFloat(o?.summary?.total ?? o?.total ?? '0') || 0;
+        const inkShipping = parseFloat(o?.summary?.shippingPrice ?? o?.summary?.shipping_price ?? '0') || 0;
+        const paidAt = o?.payment?.paid_at || o?.payment?.paidAt || null;
         const status = String(o?.status || 'unknown');
-        const buyer = [o?.shipping_address?.firstName, o?.shipping_address?.lastName].filter(Boolean).join(' ') || 'Customer';
-        const country = o?.shipping_address?.country || 'United Kingdom';
+        const addr = o?.shipping_address || o?.shippingAddress || {};
+        const buyer =
+          [addr?.firstName || addr?.first_name, addr?.lastName || addr?.last_name].filter(Boolean).join(' ') ||
+          addr?.name ||
+          'Customer';
+        const country = addr?.country || 'United Kingdom';
 
         // Estimate customer-paid shipping (UK under threshold = standard fee; at/over threshold = £0; US = match Inkthreadable shipping rounded up)
         const isUK = country.toLowerCase().includes('united kingdom') || country.toUpperCase() === 'GB';
@@ -116,10 +123,14 @@ export async function GET(req: Request) {
 
         return {
           id: String(o?.id || ''),
-          externalId: String(o?.external_id || ''),
-          createdAt: String(o?.created_at || ''),
+          externalId: String(o?.external_id || o?.externalId || ''),
+          createdAt: String(o?.created_at || o?.createdAt || ''),
           status,
-          isPaid: Boolean(paidAt) || ['paid', 'stock allocation', 'printing', 'quality control', 'dispatched', 'shipped', 'completed'].includes(status.toLowerCase()),
+          isPaid:
+            Boolean(paidAt) ||
+            ['paid', 'stock allocation', 'printing', 'quality control', 'dispatched', 'shipped', 'completed'].includes(
+              status.toLowerCase()
+            ),
           buyer,
           country,
           itemCount: items.reduce((s: number, it: any) => s + (parseInt(it?.quantity || '1', 10) || 1), 0),
