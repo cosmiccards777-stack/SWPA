@@ -350,6 +350,14 @@ export async function schedulePostPurchaseReviewEmail(params: {
               </a>
             </div>
 
+            <div style="background-color: #0d0e11; border: 1px solid #2d3137; border-radius: 10px; padding: 20px; text-align: center; margin: 20px 0;">
+              <p style="color: #9ca3af; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 8px 0;">Loving Your SWPA Gear?</p>
+              <p style="color: #d1d5db; font-size: 13px; margin: 0 0 14px 0;">A quick 10-second Google review (with a photo if you have one!) massively helps our small UK brand grow:</p>
+              <a href="https://g.page/r/CYj49VVbXsrMEBM/review" style="display: inline-block; background-color: #10b981; color: #000000; font-weight: 800; text-decoration: none; padding: 12px 24px; border-radius: 9999px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">
+                Leave a Quick Google Review →
+              </a>
+            </div>
+
             <p style="color: #9ca3af; font-size: 13px; line-height: 1.6; margin: 0;">
               Got a photo wearing your SWPA hoodie or with a car sticker on? Reply to this email or tag us on socials — we love sharing supporter photos!
             </p>

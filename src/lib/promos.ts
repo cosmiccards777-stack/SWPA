@@ -26,6 +26,11 @@ export const PROMO_CODES: Record<string, PromoDefinition> = {
     percentOff: 10,
     label: '10% Off (VIP First Order)',
   },
+  FIRST20: {
+    code: 'FIRST20',
+    percentOff: 20,
+    label: '20% Off (Customer #1 Thank You)',
+  },
 };
 
 export const ALLOWED_BOOST_AMOUNTS = [0, 3, 5, 10] as const;
