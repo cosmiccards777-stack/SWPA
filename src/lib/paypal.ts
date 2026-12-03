@@ -224,3 +224,62 @@ export async function getPayPalOrderFinancials(
     return null;
   }
 }
+
+export interface PayPalBalanceInfo {
+  currency: string;
+  available: number;
+  withheld: number;
+  total: number;
+  asOfTime: string | null;
+}
+
+/**
+ * Fetches live GBP PayPal Business account balance via Reporting Balances API.
+ * Requires "Transaction Search" enabled on the PayPal REST App in developer.paypal.com.
+ */
+export async function getPayPalAccountBalance(
+  accessToken: string
+): Promise<{ balance: PayPalBalanceInfo | null; note?: string }> {
+  const environment = (process.env.PAYPAL_ENVIRONMENT || 'sandbox').trim().toLowerCase();
+  const isLive = environment === 'production' || environment === 'live';
+  const baseUrl = isLive ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+
+  try {
+    const res = await fetch(`${baseUrl}/v1/reporting/balances?currency_code=GBP`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 403) {
+        return {
+          balance: null,
+          note: 'Enable "Transaction Search" on your PayPal REST App (developer.paypal.com) to display live PayPal balance here.',
+        };
+      }
+      return { balance: null, note: `PayPal Balance API returned HTTP ${res.status}` };
+    }
+    const data: any = await res.json();
+    const list: any[] = Array.isArray(data?.balances) ? data.balances : [];
+    const gbp = list.find((b) => b?.currency === 'GBP') || list[0];
+    if (!gbp) return { balance: null };
+
+    const available = parseFloat(gbp?.available_balance?.value ?? '0') || 0;
+    const withheld = parseFloat(gbp?.withheld_balance?.value ?? '0') || 0;
+    const total = parseFloat(gbp?.total_balance?.value ?? String(available + withheld)) || 0;
+
+    return {
+      balance: {
+        currency: String(gbp?.currency || 'GBP'),
+        available: Number(available.toFixed(2)),
+        withheld: Number(withheld.toFixed(2)),
+        total: Number(total.toFixed(2)),
+        asOfTime: data?.as_of_time || null,
+      },
+    };
+  } catch {
+    return { balance: null };
+  }
+}

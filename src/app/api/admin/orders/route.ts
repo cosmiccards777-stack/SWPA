@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { UK_FREE_SHIPPING_THRESHOLD, UK_STANDARD_SHIPPING_FEE } from '@/lib/shipping';
-import { getPayPalAccessToken, getPayPalOrderFinancials, PayPalOrderFinancials } from '@/lib/paypal';
+import {
+  getPayPalAccessToken,
+  getPayPalOrderFinancials,
+  getPayPalAccountBalance,
+  PayPalOrderFinancials,
+  PayPalBalanceInfo,
+} from '@/lib/paypal';
 
 export const runtime = 'edge';
 
@@ -90,8 +96,10 @@ export async function GET(req: Request) {
       .map((entry) => entry?.order || entry)
       .filter((o) => o && String(o?.deleted).toLowerCase() !== 'true');
 
-    // Enrich with REAL PayPal captured totals, discounts & exact PayPal fees so /admin reconciles to the exact penny!
+    // Enrich with REAL PayPal captured totals, discounts, exact PayPal fees & live PayPal GBP balance
     const paypalMap = new Map<string, PayPalOrderFinancials>();
+    let paypalBalance: PayPalBalanceInfo | null = null;
+    let paypalBalanceNote: string | null = null;
     try {
       const ppToken = await getPayPalAccessToken();
       const idsToLookup = activeOrders
@@ -100,13 +108,17 @@ export async function GET(req: Request) {
         .map((ext) => ext.slice(5))
         .filter((id) => /^[A-Z0-9]{10,25}$/i.test(id));
 
-      const results = await Promise.allSettled(
-        idsToLookup.map(async (ppId) => {
-          const fin = await getPayPalOrderFinancials(ppId, ppToken);
-          if (fin) paypalMap.set(ppId, fin);
-        })
-      );
-      void results;
+      const [balRes] = await Promise.all([
+        getPayPalAccountBalance(ppToken),
+        Promise.allSettled(
+          idsToLookup.map(async (ppId) => {
+            const fin = await getPayPalOrderFinancials(ppId, ppToken);
+            if (fin) paypalMap.set(ppId, fin);
+          })
+        ),
+      ]);
+      paypalBalance = balRes.balance;
+      paypalBalanceNote = balRes.note || null;
     } catch (ppErr) {
       console.error('[Admin PayPal Reconcile Skipped]', ppErr);
     }
@@ -223,6 +235,8 @@ export async function GET(req: Request) {
       success: true,
       count: orders.length,
       orders,
+      paypalBalance,
+      paypalBalanceNote,
     });
   } catch (err: any) {
     console.error('[Admin Orders API Error]', err);

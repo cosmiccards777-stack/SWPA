@@ -19,7 +19,27 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Wallet,
+  Plus,
+  Trash2,
+  ShieldCheck,
 } from 'lucide-react';
+
+interface PayPalBalanceInfo {
+  currency: string;
+  available: number;
+  withheld: number;
+  total: number;
+  asOfTime: string | null;
+}
+
+interface PartnerWithdrawal {
+  id: string;
+  date: string;
+  partner: 'Chris' | 'Jack';
+  amount: number;
+  note: string;
+}
 
 interface AdminOrder {
   id: string;
@@ -166,9 +186,18 @@ export default function PrivateAdminDashboard() {
   const [error, setError] = useState<string | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
+  const [paypalBalance, setPaypalBalance] = useState<PayPalBalanceInfo | null>(null);
+  const [paypalBalanceNote, setPaypalBalanceNote] = useState<string | null>(null);
   // Default to 'all' so every order is visible immediately upon login
   const [selectedPeriod, setSelectedPeriod] = useState<string>('all');
   const [includeUnpaid, setIncludeUnpaid] = useState(false);
+
+  // Partner withdrawals & £50 liquid refund reserve (persisted in browser localStorage)
+  const [withdrawals, setWithdrawals] = useState<PartnerWithdrawal[]>([]);
+  const [wdPartner, setWdPartner] = useState<'Chris' | 'Jack'>('Jack');
+  const [wdAmount, setWdAmount] = useState('');
+  const [wdDate, setWdDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [wdNote, setWdNote] = useState('');
 
   // 'auto' applies the exact contractual date-based tier to every order (10% -> 12.5% Jan 1 -> 15% Mar 1)
   const [shareMode, setShareMode] = useState<ShareMode>('auto');
@@ -198,13 +227,59 @@ export default function PrivateAdminDashboard() {
     shareMode === 'auto' ? getScheduledJackPct(getPeriodFallbackDate(selectedPeriod)) : shareMode;
   const activeDisplayChrisPct = Number((100 - activeDisplayJackPct).toFixed(2));
 
-  // Manual period adjustments (for complete P&L accuracy)
+  // Manual period adjustments (default £50.00 liquid refund reserve)
   const [extraRevenue, setExtraRevenue] = useState('0');
   const [refunds, setRefunds] = useState('0');
   const [operatingExpenses, setOperatingExpenses] = useState('0');
   const [ambassadorPayouts, setAmbassadorPayouts] = useState('0');
-  const [workingBuffer, setWorkingBuffer] = useState('0');
+  const [workingBuffer, setWorkingBuffer] = useState('50');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedReserve = localStorage.getItem('swpa_admin_refund_reserve');
+      if (savedReserve !== null) setWorkingBuffer(savedReserve);
+      const savedWd = localStorage.getItem('swpa_admin_withdrawals');
+      if (savedWd) {
+        const parsed = JSON.parse(savedWd);
+        if (Array.isArray(parsed)) setWithdrawals(parsed);
+      }
+    } catch {}
+  }, []);
+
+  const updateWorkingBuffer = (val: string) => {
+    setWorkingBuffer(val);
+    try {
+      localStorage.setItem('swpa_admin_refund_reserve', val);
+    } catch {}
+  };
+
+  const persistWithdrawals = (next: PartnerWithdrawal[]) => {
+    setWithdrawals(next);
+    try {
+      localStorage.setItem('swpa_admin_withdrawals', JSON.stringify(next));
+    } catch {}
+  };
+
+  const addWithdrawal = (e: React.FormEvent) => {
+    e.preventDefault();
+    const amt = parseFloat(wdAmount);
+    if (isNaN(amt) || amt <= 0) return;
+    const entry: PartnerWithdrawal = {
+      id: `wd-${Date.now()}`,
+      date: wdDate || new Date().toISOString().slice(0, 10),
+      partner: wdPartner,
+      amount: Number(amt.toFixed(2)),
+      note: wdNote.trim(),
+    };
+    persistWithdrawals([entry, ...withdrawals]);
+    setWdAmount('');
+    setWdNote('');
+  };
+
+  const removeWithdrawal = (id: string) => {
+    persistWithdrawals(withdrawals.filter((w) => w.id !== id));
+  };
 
   const fetchOrders = async (pw: string) => {
     setLoading(true);
@@ -228,6 +303,8 @@ export default function PrivateAdminDashboard() {
       setAuthedPassword(pw);
       setOrders(data.orders || []);
       setWarning(data.warning || null);
+      setPaypalBalance(data.paypalBalance || null);
+      setPaypalBalanceNote(data.paypalBalanceNote || null);
     } catch (err: any) {
       setError(err.message || 'Could not load dashboard');
       setAuthedPassword(null);
@@ -365,6 +442,63 @@ export default function PrivateAdminDashboard() {
       jackAt15,
     };
   }, [filteredOrders, extraRevenue, refunds, operatingExpenses, ambassadorPayouts, workingBuffer, shareMode, selectedPeriod]);
+
+  const liquidPot = useMemo(() => {
+    // All-time paid orders (excluding dry-run test orders) for accurate liquid pot & owed balances
+    const allPaid = orders.filter((o) => o.isPaid && !o.externalId.startsWith('SWPA-DRYRUN-'));
+    const allTimeProfit = allPaid.reduce((s, o) => s + o.estNetProfit, 0);
+
+    let allTimeJackEarned = 0;
+    let allTimeChrisEarned = 0;
+    for (const o of allPaid) {
+      const pos = Math.max(0, o.estNetProfit);
+      const pct = shareMode === 'auto' ? getScheduledJackPct(o.createdAt) : shareMode;
+      allTimeJackEarned += pos * (pct / 100);
+      allTimeChrisEarned += pos * ((100 - pct) / 100);
+    }
+
+    const chrisWithdrawn = withdrawals
+      .filter((w) => w.partner === 'Chris')
+      .reduce((s, w) => s + w.amount, 0);
+    const jackWithdrawn = withdrawals
+      .filter((w) => w.partner === 'Jack')
+      .reduce((s, w) => s + w.amount, 0);
+    const totalWithdrawn = chrisWithdrawn + jackWithdrawn;
+
+    const reserveTarget = Math.max(0, parseFloat(workingBuffer) || 0);
+    const ledgerLiquidPot = allTimeProfit - totalWithdrawn;
+    const livePot = paypalBalance ? paypalBalance.available : ledgerLiquidPot;
+    const safeToWithdraw = Math.max(0, livePot - reserveTarget);
+    const reserveShortfall = Math.max(0, reserveTarget - livePot);
+
+    // Distributable all-time shares after keeping the £50 refund reserve inside the pot
+    const distributableAllTime = Math.max(0, allTimeProfit - reserveTarget);
+    const ratio = allTimeProfit > 0 ? distributableAllTime / allTimeProfit : 0;
+    const chrisDistributable = allTimeChrisEarned * ratio;
+    const jackDistributable = allTimeJackEarned * ratio;
+
+    return {
+      allTimeProfit,
+      chrisWithdrawn,
+      jackWithdrawn,
+      totalWithdrawn,
+      reserveTarget,
+      ledgerLiquidPot,
+      livePot,
+      safeToWithdraw,
+      reserveShortfall,
+      chrisOwedNow: Math.max(0, chrisDistributable - chrisWithdrawn),
+      jackOwedNow: Math.max(0, jackDistributable - jackWithdrawn),
+    };
+  }, [orders, withdrawals, workingBuffer, paypalBalance, shareMode]);
+
+  const exportWithdrawalsCsv = () => {
+    const header = ['Date', 'Partner', 'Amount (GBP)', 'Note'];
+    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = withdrawals.map((w) => [w.date, w.partner, w.amount.toFixed(2), esc(w.note)]);
+    const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    downloadCsv(`swpa-partner-withdrawals-${new Date().toISOString().slice(0, 10)}.csv`, csv);
+  };
 
   const copySummary = () => {
     const tierNote =
@@ -846,12 +980,12 @@ export default function PrivateAdminDashboard() {
               />
             </div>
             <div className="col-span-2">
-              <label className="block text-[#c5c9cf] font-bold mb-1">Retained PayPal Working Buffer (-)</label>
+              <label className="block text-[#c5c9cf] font-bold mb-1">Retained Refund Reserve Pot (£50 Default) (-)</label>
               <input
                 type="number"
                 step="0.01"
                 value={workingBuffer}
-                onChange={(e) => setWorkingBuffer(e.target.value)}
+                onChange={(e) => updateWorkingBuffer(e.target.value)}
                 className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
               />
             </div>
@@ -950,6 +1084,179 @@ export default function PrivateAdminDashboard() {
               <span>Print / PDF</span>
             </button>
           </div>
+        </div>
+      </div>
+
+      {/* Live PayPal Balance, £50 Refund Reserve & Partner Withdrawals */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 bg-[#141618] border-2 border-[#2c3340] rounded-xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#2d3137] pb-2">
+            <h2 className="text-2xl font-bebas uppercase tracking-wider text-white flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-sky-400" />
+              <span>PAYPAL LIQUID POT &amp; £{liquidPot.reserveTarget.toFixed(0)} REFUND RESERVE</span>
+            </h2>
+            {liquidPot.reserveShortfall === 0 ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-[10px] font-black uppercase">
+                <ShieldCheck className="w-3 h-3" />
+                Reserve Safe
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/50 text-amber-300 text-[10px] font-black uppercase">
+                Top up £{liquidPot.reserveShortfall.toFixed(2)}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="rounded-lg bg-[#0b0e14] border border-[#232833] p-3.5">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-sky-300 block">
+                {paypalBalance ? 'Live PayPal Balance' : 'Estimated Liquid Pot'}
+              </span>
+              <div className="text-3xl font-bebas text-white mt-1">
+                £{liquidPot.livePot.toFixed(2)}
+              </div>
+              <span className="text-[10px] text-[#8f959d]">
+                {paypalBalance
+                  ? paypalBalance.withheld > 0
+                    ? `£${paypalBalance.withheld.toFixed(2)} pending/held`
+                    : 'Available GBP in PayPal'
+                  : `All-time profit − withdrawals`}
+              </span>
+            </div>
+
+            <div className="rounded-lg bg-[#0b1510] border border-emerald-500/35 p-3.5">
+              <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-300 block">
+                Safe to Withdraw Now
+              </span>
+              <div className="text-3xl font-bebas text-emerald-400 mt-1">
+                £{liquidPot.safeToWithdraw.toFixed(2)}
+              </div>
+              <span className="text-[10px] text-emerald-200/70">
+                Keeps £{liquidPot.reserveTarget.toFixed(2)} inside for refunds
+              </span>
+            </div>
+          </div>
+
+          {paypalBalanceNote && (
+            <p className="text-[11px] text-amber-200/90 bg-amber-950/40 border border-amber-500/30 rounded px-3 py-2">
+              <strong>Live PayPal Balance tip:</strong> {paypalBalanceNote}
+            </p>
+          )}
+
+          <div className="space-y-2 text-xs border-t border-[#23262a] pt-3">
+            <div className="flex justify-between text-[#c5c9cf]">
+              <span>Chris Withdrawn / Still Available</span>
+              <span>
+                <strong className="text-white">£{liquidPot.chrisWithdrawn.toFixed(2)}</strong>
+                <span className="text-[#8f959d]"> / </span>
+                <strong className="text-blue-300">£{liquidPot.chrisOwedNow.toFixed(2)} owed</strong>
+              </span>
+            </div>
+            <div className="flex justify-between text-[#c5c9cf]">
+              <span>Jack Withdrawn / Still Available</span>
+              <span>
+                <strong className="text-white">£{liquidPot.jackWithdrawn.toFixed(2)}</strong>
+                <span className="text-[#8f959d]"> / </span>
+                <strong className="text-emerald-400">£{liquidPot.jackOwedNow.toFixed(2)} owed</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 bg-[#141618] border border-[#2d3137] rounded-xl p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2d3137] pb-2">
+            <h2 className="text-2xl font-bebas uppercase tracking-wider text-white">
+              PARTNER WITHDRAWALS LOG ({withdrawals.length})
+            </h2>
+            {withdrawals.length > 0 && (
+              <button
+                type="button"
+                onClick={exportWithdrawalsCsv}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#23272f] hover:bg-[#313640] text-white border border-[#454a52] text-[11px] font-bold uppercase tracking-wider print:hidden"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Withdrawals CSV</span>
+              </button>
+            )}
+          </div>
+
+          <form onSubmit={addWithdrawal} className="grid grid-cols-2 sm:grid-cols-12 gap-2 text-xs print:hidden">
+            <select
+              value={wdPartner}
+              onChange={(e) => setWdPartner(e.target.value as 'Chris' | 'Jack')}
+              className="col-span-1 sm:col-span-2 bg-[#0a0b0d] border border-[#454a52] rounded px-2.5 py-2 text-white font-bold"
+            >
+              <option value="Jack">Jack</option>
+              <option value="Chris">Chris</option>
+            </select>
+            <input
+              type="number"
+              step="0.01"
+              min="0.01"
+              required
+              placeholder="£ Amount"
+              value={wdAmount}
+              onChange={(e) => setWdAmount(e.target.value)}
+              className="col-span-1 sm:col-span-3 bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+            />
+            <input
+              type="date"
+              value={wdDate}
+              onChange={(e) => setWdDate(e.target.value)}
+              className="col-span-1 sm:col-span-3 bg-[#0a0b0d] border border-[#454a52] rounded px-2.5 py-2 text-white"
+            />
+            <input
+              type="text"
+              placeholder="Note (e.g. Dec payout)"
+              value={wdNote}
+              onChange={(e) => setWdNote(e.target.value)}
+              className="col-span-1 sm:col-span-3 bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-white"
+            />
+            <button
+              type="submit"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded px-3 py-2"
+              title="Log Withdrawal"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </form>
+
+          {withdrawals.length === 0 ? (
+            <p className="text-xs text-[#8f959d] py-3">
+              No withdrawals logged yet. Whenever Chris or Jack withdraws from PayPal, log it above to keep the liquid pot and owed balances accurate.
+            </p>
+          ) : (
+            <div className="max-h-48 overflow-y-auto divide-y divide-[#23262a] text-xs">
+              {withdrawals.map((w) => (
+                <div key={w.id} className="py-2 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
+                        w.partner === 'Jack'
+                          ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40'
+                          : 'bg-blue-950/80 text-blue-300 border border-blue-500/40'
+                      }`}
+                    >
+                      {w.partner}
+                    </span>
+                    <span className="text-[#c5c9cf] font-mono">{w.date}</span>
+                    {w.note && <span className="text-[#8f959d] truncate">{w.note}</span>}
+                  </div>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <strong className="text-white">£{w.amount.toFixed(2)}</strong>
+                    <button
+                      type="button"
+                      onClick={() => removeWithdrawal(w.id)}
+                      className="text-[#6b7280] hover:text-red-400 print:hidden"
+                      title="Delete entry"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
