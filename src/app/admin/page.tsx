@@ -137,6 +137,28 @@ function getOrderProgress(rawStatus: string): OrderProgress {
 
 const PROGRESS_STAGES = ['Paid', 'In Production', 'Shipped', 'Delivered'] as const;
 
+type ShareMode = 'auto' | 10 | 12.5 | 15;
+
+/**
+ * Agreed SWPA Merch equity & profit-share vesting schedule for Jack:
+ * - Up to 31 Dec 2026: 10% Jack / 90% Chris
+ * - 1 Jan 2027 – 28 Feb 2027: 12.5% Jack / 87.5% Chris
+ * - From 1 Mar 2027 onwards (locked in): 15% Jack / 85% Chris
+ */
+function getScheduledJackPct(isoDate?: string): 10 | 12.5 | 15 {
+  const day = (isoDate || new Date().toISOString()).slice(0, 10);
+  if (day >= '2027-03-01') return 15;
+  if (day >= '2027-01-01') return 12.5;
+  return 10;
+}
+
+function getPeriodFallbackDate(period: string): string {
+  if (period === 'all' || period.startsWith('tax:')) {
+    return new Date().toISOString().slice(0, 10);
+  }
+  return `${period}-15`;
+}
+
 export default function PrivateAdminDashboard() {
   const [password, setPassword] = useState('');
   const [authedPassword, setAuthedPassword] = useState<string | null>(null);
@@ -148,28 +170,33 @@ export default function PrivateAdminDashboard() {
   const [selectedPeriod, setSelectedPeriod] = useState<string>('all');
   const [includeUnpaid, setIncludeUnpaid] = useState(false);
 
-  // Partner profit-share percentage (defaults to 10% You / 90% Chris; one-click switch to 15% / 85%)
-  const [yourSharePct, setYourSharePct] = useState<number>(10);
+  // 'auto' applies the exact contractual date-based tier to every order (10% -> 12.5% Jan 1 -> 15% Mar 1)
+  const [shareMode, setShareMode] = useState<ShareMode>('auto');
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('swpa_admin_share_pct');
-      const parsed = saved ? Number(saved) : NaN;
-      if (!isNaN(parsed) && parsed >= 0 && parsed <= 100) {
-        setYourSharePct(parsed);
-      }
+      const saved = localStorage.getItem('swpa_admin_share_mode');
+      if (saved === 'auto') setShareMode('auto');
+      else if (saved === '10') setShareMode(10);
+      else if (saved === '12.5') setShareMode(12.5);
+      else if (saved === '15') setShareMode(15);
     } catch {}
   }, []);
 
-  const updateSharePct = (pct: number) => {
-    const clamped = Math.max(0, Math.min(100, pct));
-    setYourSharePct(clamped);
+  const updateShareMode = (mode: ShareMode) => {
+    setShareMode(mode);
     try {
-      localStorage.setItem('swpa_admin_share_pct', String(clamped));
+      localStorage.setItem('swpa_admin_share_mode', String(mode));
     } catch {}
   };
 
-  const chrisSharePct = Number((100 - yourSharePct).toFixed(2));
+  const getOrderJackPct = (isoDate?: string): number =>
+    shareMode === 'auto' ? getScheduledJackPct(isoDate) : shareMode;
+
+  const currentScheduledPct = getScheduledJackPct();
+  const activeDisplayJackPct =
+    shareMode === 'auto' ? getScheduledJackPct(getPeriodFallbackDate(selectedPeriod)) : shareMode;
+  const activeDisplayChrisPct = Number((100 - activeDisplayJackPct).toFixed(2));
 
   // Manual period adjustments (for complete P&L accuracy)
   const [extraRevenue, setExtraRevenue] = useState('0');
@@ -281,9 +308,31 @@ export default function PrivateAdminDashboard() {
     const totalRevenue = grossOrders + extra;
     const netProfit = totalRevenue - inkCost - paypalFees - ref - opex - amb;
     const distributable = Math.max(0, netProfit - buf);
-    const chrisShare = distributable * (chrisSharePct / 100);
-    const yourShare = distributable * (yourSharePct / 100);
-    const yourShareAt15 = distributable * 0.15;
+
+    // Date-accurate per-order partner split (10% <= Dec 31, 12.5% Jan 1–Feb 28, 15% Mar 1+)
+    let rawOrderJack = 0;
+    let rawOrderProfit = 0;
+    const tiersUsed = new Set<number>();
+    for (const o of filteredOrders) {
+      const pct = shareMode === 'auto' ? getScheduledJackPct(o.createdAt) : shareMode;
+      tiersUsed.add(pct);
+      const posProfit = Math.max(0, o.estNetProfit);
+      rawOrderProfit += posProfit;
+      rawOrderJack += posProfit * (pct / 100);
+    }
+
+    // Apply any manual period adjustments at the period's active rate so Chris + Jack always equals Distributable Profit
+    const adjustmentNet = extra - ref - opex - amb - buf;
+    const adjJackPct = shareMode === 'auto' ? getScheduledJackPct(getPeriodFallbackDate(selectedPeriod)) : shareMode;
+    let jackShare = rawOrderJack + adjustmentNet * (adjJackPct / 100);
+    jackShare = Math.max(0, Math.min(distributable, jackShare));
+    const chrisShare = Math.max(0, distributable - jackShare);
+    const effectiveJackPct = distributable > 0 ? Number(((jackShare / distributable) * 100).toFixed(2)) : adjJackPct;
+    const effectiveChrisPct = Number((100 - effectiveJackPct).toFixed(2));
+    const isBlended = tiersUsed.size > 1;
+
+    const jackAt125 = distributable * 0.125;
+    const jackAt15 = distributable * 0.15;
     const profitMargin = totalRevenue > 0 ? (netProfit / totalRevenue) * 100 : 0;
     const aov = filteredOrders.length > 0 ? grossOrders / filteredOrders.length : 0;
 
@@ -308,21 +357,33 @@ export default function PrivateAdminDashboard() {
       aov,
       distributable,
       chrisShare,
-      yourShare,
-      yourShareAt15,
+      yourShare: jackShare,
+      effectiveJackPct,
+      effectiveChrisPct,
+      isBlended,
+      jackAt125,
+      jackAt15,
     };
-  }, [filteredOrders, extraRevenue, refunds, operatingExpenses, ambassadorPayouts, workingBuffer, yourSharePct, chrisSharePct]);
+  }, [filteredOrders, extraRevenue, refunds, operatingExpenses, ambassadorPayouts, workingBuffer, shareMode, selectedPeriod]);
 
   const copySummary = () => {
+    const tierNote =
+      shareMode === 'auto'
+        ? totals.isBlended
+          ? `Contract Schedule (Blended ${totals.effectiveJackPct}% avg across tiers)`
+          : `Contract Schedule (${totals.effectiveJackPct}% tier)`
+        : `Manual Override (${shareMode}% tier)`;
+
     const text = [
       `SWPA Merch — Profit & Loss Statement (${formatPeriodLabel(selectedPeriod)})`,
+      `Equity / Profit-Share Tier: ${tierNote}`,
       `Orders: ${totals.orderCount} (${totals.unitCount} items • AOV £${totals.aov.toFixed(2)})`,
       `Merchandise Sales (Retail): £${totals.merchRevenue.toFixed(2)}`,
       totals.totalDiscounts > 0 ? `Promo & Bundle Discounts: -£${totals.totalDiscounts.toFixed(2)}` : null,
       `Shipping Revenue: £${totals.shippingRevenue.toFixed(2)}`,
       `Total Gross Revenue: £${totals.totalRevenue.toFixed(2)}`,
       `Supplier Fulfillment & Shipping: -£${totals.inkCost.toFixed(2)}${totals.inkVat > 0 ? ` (incl. £${totals.inkVat.toFixed(2)} supplier VAT)` : ''}`,
-      `Est. PayPal Processing Fees: -£${totals.paypalFees.toFixed(2)}`,
+      `PayPal Processing Fees: -£${totals.paypalFees.toFixed(2)}`,
       totals.ref > 0 ? `Refunds: -£${totals.ref.toFixed(2)}` : null,
       totals.opex > 0 ? `Operating / Ad Expenses: -£${totals.opex.toFixed(2)}` : null,
       totals.amb > 0 ? `Ambassador Commissions: -£${totals.amb.toFixed(2)}` : null,
@@ -330,8 +391,8 @@ export default function PrivateAdminDashboard() {
       totals.buf > 0 ? `Retained Working Buffer: -£${totals.buf.toFixed(2)}` : null,
       `---`,
       `Distributable Profit: £${totals.distributable.toFixed(2)}`,
-      `Chris (${chrisSharePct}%): £${totals.chrisShare.toFixed(2)}`,
-      `Jack (${yourSharePct}%): £${totals.yourShare.toFixed(2)}`,
+      `Chris (${totals.effectiveChrisPct}%): £${totals.chrisShare.toFixed(2)}`,
+      `Jack (${totals.effectiveJackPct}%): £${totals.yourShare.toFixed(2)}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -379,14 +440,17 @@ export default function PrivateAdminDashboard() {
       'Est PayPal Fee (GBP)',
       'Net Profit (GBP)',
       'Profit Margin (%)',
-      `Chris ${chrisSharePct}% Share (GBP)`,
-      `Jack ${yourSharePct}% Share (GBP)`,
+      'Jack Equity Tier (%)',
+      'Chris Share (GBP)',
+      'Jack Share (GBP)',
     ];
 
     const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     const rows = filteredOrders.map((o) => {
       const posProfit = Math.max(0, o.estNetProfit);
+      const jackPct = getOrderJackPct(o.createdAt);
+      const chrisPct = 100 - jackPct;
       const progress = getOrderProgress(o.status);
       return [
         o.createdAt.slice(0, 10),
@@ -413,8 +477,9 @@ export default function PrivateAdminDashboard() {
         o.estPayPalFee.toFixed(2),
         o.estNetProfit.toFixed(2),
         (o.marginPct ?? 0).toFixed(1),
-        (posProfit * (chrisSharePct / 100)).toFixed(2),
-        (posProfit * (yourSharePct / 100)).toFixed(2),
+        `${jackPct}%`,
+        (posProfit * (chrisPct / 100)).toFixed(2),
+        (posProfit * (jackPct / 100)).toFixed(2),
       ];
     });
 
@@ -443,6 +508,7 @@ export default function PrivateAdminDashboard() {
       totals.paypalFees.toFixed(2),
       totals.netProfit.toFixed(2),
       totals.profitMargin.toFixed(1),
+      `${totals.effectiveJackPct}%`,
       totals.chrisShare.toFixed(2),
       totals.yourShare.toFixed(2),
     ];
@@ -477,8 +543,9 @@ export default function PrivateAdminDashboard() {
       'Est PayPal Fees (GBP)',
       'Net Profit (GBP)',
       'Margin (%)',
-      `Chris ${chrisSharePct}% (GBP)`,
-      `Jack ${yourSharePct}% (GBP)`,
+      'Jack Equity Tier (%)',
+      'Chris Share (GBP)',
+      'Jack Share (GBP)',
     ];
 
     const sortedMonths = Array.from(byMonth.keys()).sort();
@@ -497,6 +564,8 @@ export default function PrivateAdminDashboard() {
       const net = gross - inkTot - pp;
       const dist = Math.max(0, net);
       const margin = gross > 0 ? (net / gross) * 100 : 0;
+      const monthJackPct = shareMode === 'auto' ? getScheduledJackPct(`${mk}-15`) : shareMode;
+      const monthChrisPct = 100 - monthJackPct;
       return [
         mk,
         getUkTaxYear(`${mk}-15`),
@@ -513,8 +582,9 @@ export default function PrivateAdminDashboard() {
         pp.toFixed(2),
         net.toFixed(2),
         margin.toFixed(1),
-        (dist * (chrisSharePct / 100)).toFixed(2),
-        (dist * (yourSharePct / 100)).toFixed(2),
+        `${monthJackPct}%`,
+        (dist * (monthChrisPct / 100)).toFixed(2),
+        (dist * (monthJackPct / 100)).toFixed(2),
       ];
     });
 
@@ -572,29 +642,32 @@ export default function PrivateAdminDashboard() {
             Private Internal Accounting &amp; Order Tracker
           </span>
           <h1 className="text-4xl sm:text-5xl font-bebas uppercase tracking-wider text-white leading-none mt-1">
-            SWPA PROFIT &amp; {chrisSharePct}/{yourSharePct} PARTNER TRACKER
+            SWPA PROFIT &amp; {activeDisplayChrisPct}/{activeDisplayJackPct} EQUITY TRACKER
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           <div className="inline-flex items-center bg-[#141618] border border-[#454a52] rounded p-0.5 text-[11px] font-bold">
-            <button
-              type="button"
-              onClick={() => updateSharePct(10)}
-              className={`px-2.5 py-1.5 rounded transition-colors ${
-                yourSharePct === 10 ? 'bg-emerald-500 text-black font-black' : 'text-[#c5c9cf] hover:text-white'
-              }`}
-            >
-              10% Tier
-            </button>
-            <button
-              type="button"
-              onClick={() => updateSharePct(15)}
-              className={`px-2.5 py-1.5 rounded transition-colors ${
-                yourSharePct === 15 ? 'bg-emerald-500 text-black font-black' : 'text-[#c5c9cf] hover:text-white'
-              }`}
-            >
-              15% Tier
-            </button>
+            {(
+              [
+                { value: 'auto', label: 'Auto Schedule' },
+                { value: 10, label: '10%' },
+                { value: 12.5, label: '12.5%' },
+                { value: 15, label: '15%' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={String(opt.value)}
+                type="button"
+                onClick={() => updateShareMode(opt.value)}
+                className={`px-2.5 py-1.5 rounded transition-colors ${
+                  shareMode === opt.value
+                    ? 'bg-emerald-500 text-black font-black'
+                    : 'text-[#c5c9cf] hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
           <select
             value={selectedPeriod}
@@ -640,6 +713,50 @@ export default function PrivateAdminDashboard() {
         </div>
       )}
 
+      {/* Ownership & Profit-Share Vesting Schedule */}
+      <div className="rounded-xl bg-[#11141a] border border-[#2a2f3a] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+        <div className="space-y-0.5">
+          <div className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
+            Agreed Ownership &amp; Profit-Share Schedule {shareMode === 'auto' ? '• Auto-Applied by Order Date' : `• Manual Preview (${shareMode}%)`}
+          </div>
+          <p className="text-[#c5c9cf]">
+            Every order automatically calculates Jack&apos;s exact share based on its order date so multi-month &amp; UK Tax Year reports stay 100% accurate.
+          </p>
+        </div>
+        <div className="grid grid-cols-3 gap-2 shrink-0">
+          <div
+            className={`px-3 py-2 rounded-lg border text-center ${
+              currentScheduledPct === 10
+                ? 'bg-emerald-950/60 border-emerald-500/60 text-white'
+                : 'bg-[#0b0d11] border-[#252932] text-[#8f959d]'
+            }`}
+          >
+            <div className="font-bebas text-xl leading-none">10%</div>
+            <div className="text-[10px] mt-0.5">Until 31 Dec 2026</div>
+          </div>
+          <div
+            className={`px-3 py-2 rounded-lg border text-center ${
+              currentScheduledPct === 12.5
+                ? 'bg-emerald-950/60 border-emerald-500/60 text-white'
+                : 'bg-[#0b0d11] border-[#252932] text-[#8f959d]'
+            }`}
+          >
+            <div className="font-bebas text-xl leading-none">12.5%</div>
+            <div className="text-[10px] mt-0.5">From 1 Jan 2027</div>
+          </div>
+          <div
+            className={`px-3 py-2 rounded-lg border text-center ${
+              currentScheduledPct === 15
+                ? 'bg-emerald-950/60 border-emerald-500/60 text-white'
+                : 'bg-[#0b0d11] border-[#252932] text-[#8f959d]'
+            }`}
+          >
+            <div className="font-bebas text-xl leading-none">15%</div>
+            <div className="text-[10px] mt-0.5">1 Mar 2027 (Locked)</div>
+          </div>
+        </div>
+      </div>
+
       {/* Revenue, Net Profit & Partner Share Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-xl bg-[#141618] border-2 border-[#33373e] p-6">
@@ -660,21 +777,23 @@ export default function PrivateAdminDashboard() {
 
         <div className="rounded-xl bg-[#111827] border-2 border-[#2563eb]/50 p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
-            Chris — {chrisSharePct}% Share
+            Chris — {totals.effectiveChrisPct}% Share
           </span>
           <div className="text-5xl font-bebas text-white mt-2">£{totals.chrisShare.toFixed(2)}</div>
-          <p className="text-xs text-blue-200/70 mt-1">Owner share for {formatPeriodLabel(selectedPeriod)}</p>
+          <p className="text-xs text-blue-200/70 mt-1">
+            {totals.isBlended ? 'Blended across schedule tiers' : `Owner share for ${formatPeriodLabel(selectedPeriod)}`}
+          </p>
         </div>
 
         <div className="rounded-xl bg-[#0d1f18] border-2 border-emerald-500/60 p-6">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-            Jack — {yourSharePct}% Share
+            Jack — {totals.effectiveJackPct}% Share
           </span>
           <div className="text-5xl font-bebas text-emerald-400 mt-2">£{totals.yourShare.toFixed(2)}</div>
           <p className="text-xs text-emerald-200/70 mt-1">
-            {yourSharePct === 10
-              ? `At 15% New Year tier: £${totals.yourShareAt15.toFixed(2)}`
-              : `15% growth tier active (${formatPeriodLabel(selectedPeriod)})`}
+            {totals.effectiveJackPct < 15
+              ? `12.5%: £${totals.jackAt125.toFixed(2)} • 15%: £${totals.jackAt15.toFixed(2)}`
+              : `15% locked ownership tier active`}
           </p>
         </div>
       </div>
@@ -872,8 +991,8 @@ export default function PrivateAdminDashboard() {
                 <th className="px-4 py-3 text-right">Supplier</th>
                 <th className="px-4 py-3 text-right">PayPal</th>
                 <th className="px-4 py-3 text-right">Profit</th>
-                <th className="px-4 py-3 text-right text-blue-300">Chris ({chrisSharePct}%)</th>
-                <th className="px-4 py-3 text-right text-emerald-300">Jack ({yourSharePct}%)</th>
+                <th className="px-4 py-3 text-right text-blue-300">Chris</th>
+                <th className="px-4 py-3 text-right text-emerald-300">Jack</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#23262a]">
@@ -886,6 +1005,8 @@ export default function PrivateAdminDashboard() {
               ) : (
                 filteredOrders.map((o) => {
                   const posProfit = Math.max(0, o.estNetProfit);
+                  const orderJackPct = getOrderJackPct(o.createdAt);
+                  const orderChrisPct = 100 - orderJackPct;
                   const prog = getOrderProgress(o.status);
                   const trackHref =
                     o.trackingUrl ||
@@ -970,10 +1091,12 @@ export default function PrivateAdminDashboard() {
                         £{o.estNetProfit.toFixed(2)}
                       </td>
                       <td className="px-4 py-3 text-right text-blue-300 font-semibold whitespace-nowrap">
-                        £{(posProfit * (chrisSharePct / 100)).toFixed(2)}
+                        <div>£{(posProfit * (orderChrisPct / 100)).toFixed(2)}</div>
+                        <div className="text-[10px] text-blue-300/60 font-normal">{orderChrisPct}%</div>
                       </td>
                       <td className="px-4 py-3 text-right text-emerald-400 font-bold whitespace-nowrap">
-                        £{(posProfit * (yourSharePct / 100)).toFixed(2)}
+                        <div>£{(posProfit * (orderJackPct / 100)).toFixed(2)}</div>
+                        <div className="text-[10px] text-emerald-300/70 font-normal">{orderJackPct}%</div>
                       </td>
                     </tr>
                   );
