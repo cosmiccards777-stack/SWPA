@@ -104,9 +104,19 @@ function CheckoutContent() {
     }
     const found = lookupPromoCode(clean);
     if (!found) {
-      setPromoError('Invalid promo code. Try WELCOME10 or STEEL10.');
+      setPromoError('Invalid or expired promo code. Try WELCOME10 or STEEL10.');
       setAppliedPromo(null);
       return;
+    }
+    if (found.singleUse) {
+      try {
+        const used: string[] = JSON.parse(localStorage.getItem('swpa_used_promos') || '[]');
+        if (Array.isArray(used) && used.includes(found.code)) {
+          setPromoError(`Code ${found.code} is one-time use and has already been redeemed.`);
+          setAppliedPromo(null);
+          return;
+        }
+      } catch {}
     }
     setPromoError(null);
     setAppliedPromo(found.code);

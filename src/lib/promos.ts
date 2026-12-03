@@ -13,6 +13,8 @@ export interface PromoDefinition {
   percentOff: number;
   label: string;
   affiliate?: string; // Optional supporter/ambassador name for commission tracking
+  singleUse?: boolean;
+  expiresAt?: string; // ISO UTC timestamp after which code is automatically disabled
 }
 
 export const PROMO_CODES: Record<string, PromoDefinition> = {
@@ -29,7 +31,9 @@ export const PROMO_CODES: Record<string, PromoDefinition> = {
   FIRST20: {
     code: 'FIRST20',
     percentOff: 20,
-    label: '20% Off (Customer #1 Thank You)',
+    label: '20% Off (Customer #1 One-Time Thank You)',
+    singleUse: true,
+    expiresAt: '2027-01-03T23:59:59Z',
   },
 };
 
@@ -44,7 +48,10 @@ export function sanitizeBoostAmount(raw: unknown): number {
 export function lookupPromoCode(raw?: string | null): PromoDefinition | null {
   if (!raw) return null;
   const clean = String(raw).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-  return PROMO_CODES[clean] || null;
+  const def = PROMO_CODES[clean] || null;
+  if (!def) return null;
+  if (def.expiresAt && Date.now() > Date.parse(def.expiresAt)) return null;
+  return def;
 }
 
 export interface DiscountableItem {

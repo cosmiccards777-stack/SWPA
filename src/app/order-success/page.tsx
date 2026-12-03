@@ -92,6 +92,14 @@ function OrderSuccessContent() {
         try {
           localStorage.removeItem('swpa_pending_order');
           localStorage.setItem('swpa_latest_order', JSON.stringify(finalOrder));
+          if (pending.promoCode) {
+            const code = String(pending.promoCode).toUpperCase();
+            const used: string[] = JSON.parse(localStorage.getItem('swpa_used_promos') || '[]');
+            if (Array.isArray(used) && !used.includes(code)) {
+              localStorage.setItem('swpa_used_promos', JSON.stringify([...used, code]));
+            }
+            localStorage.removeItem('swpa_promo_code');
+          }
         } catch {}
         sessionStorage.setItem('swpa_latest_order', JSON.stringify(finalOrder));
 
