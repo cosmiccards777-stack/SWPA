@@ -9,6 +9,7 @@ import { PRODUCTS, getProductByHandle, ProductVariant } from '@/data/products';
 import { getCategory, CATEGORY_LABELS } from '@/data/collections';
 import { useCart } from '@/context/CartContext';
 import SizeGuideModal from '@/components/SizeGuideModal';
+import ProductReviews from '@/components/ProductReviews';
 import {
   ShieldCheck,
   Truck,
@@ -387,6 +388,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           )}
         </div>
       </div>
+
+      <ProductReviews productTitle={product.title} handle={product.handle} />
 
       <SizeGuideModal
         isOpen={sizeGuideOpen}

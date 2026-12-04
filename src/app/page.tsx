@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PRODUCTS } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
+import GoogleReviewsSection from '@/components/GoogleReviewsSection';
 import { SITE_URL, OG_IMAGE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -229,6 +230,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Auto-refreshing Verified Google Reviews */}
+      <GoogleReviewsSection />
 
       {/* Guarantee bar */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
