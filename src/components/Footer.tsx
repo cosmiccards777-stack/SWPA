@@ -133,12 +133,12 @@ export default function Footer() {
           <p className="text-[11px] font-medium text-[#6b7280]">
             Site by{' '}
             <a
-              href="https://clicklink.uk"
+              href="https://winclicks.uk"
               target="_blank"
               rel="noopener"
               className="text-[#8f959d] hover:text-white transition-colors underline decoration-[#373c44] underline-offset-2"
             >
-              clicklink.uk
+              winclicks.uk
             </a>
           </p>
           <p className="uppercase tracking-widest text-white font-bold">Stand with steel.</p>
