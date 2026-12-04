@@ -59,6 +59,7 @@ export async function GET(req: Request) {
     try {
       res = await fetch(url, {
         method: 'GET',
+        cache: 'no-store',
         headers: {
           Accept: 'application/json',
           'User-Agent': 'SWPAMerch-Admin/1.0 (+https://swpamerch.uk)',
@@ -231,13 +232,21 @@ export async function GET(req: Request) {
         };
       });
 
-    return NextResponse.json({
-      success: true,
-      count: orders.length,
-      orders,
-      paypalBalance,
-      paypalBalanceNote,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        count: orders.length,
+        orders,
+        paypalBalance,
+        paypalBalanceNote,
+        syncedAt: new Date().toISOString(),
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        },
+      }
+    );
   } catch (err: any) {
     console.error('[Admin Orders API Error]', err);
     const msg = err?.name === 'AbortError'

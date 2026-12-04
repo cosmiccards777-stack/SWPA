@@ -286,7 +286,8 @@ export default function PrivateAdminDashboard() {
     setError(null);
     setWarning(null);
     try {
-      const res = await fetch(`/api/admin/orders?p=${encodeURIComponent(pw)}`, {
+      const res = await fetch(`/api/admin/orders?p=${encodeURIComponent(pw)}&_t=${Date.now()}`, {
+        cache: 'no-store',
         headers: { 'x-admin-password': pw },
       });
       const text = await res.text();
