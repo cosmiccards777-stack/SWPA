@@ -130,6 +130,17 @@ export default function Footer() {
 
         <div className="border-t border-[#1c1e22] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#c5c9cf] font-semibold gap-2 font-sans">
           <p>© {new Date().getFullYear()} SWPA Merch. All Rights Reserved.</p>
+          <p className="text-[11px] font-medium text-[#6b7280]">
+            Site by{' '}
+            <a
+              href="https://clicklink.uk"
+              target="_blank"
+              rel="noopener"
+              className="text-[#8f959d] hover:text-white transition-colors underline decoration-[#373c44] underline-offset-2"
+            >
+              clicklink.uk
+            </a>
+          </p>
           <p className="uppercase tracking-widest text-white font-bold">Stand with steel.</p>
         </div>
       </div>
