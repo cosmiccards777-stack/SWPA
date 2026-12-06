@@ -111,7 +111,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/dover-400-hoodie-front.png?v=3"
+        "src": "/images/products/dover-400-hoodie-front.webp?v=3"
       },
       {
         "id": 8720003002,
@@ -120,7 +120,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Dover 400 Exclusive Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/dover-400-hoodie-back.png?v=3"
+        "src": "/images/products/dover-400-hoodie-back.webp?v=3"
       }
     ],
     "variants": [
@@ -143,7 +143,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -165,7 +165,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -187,7 +187,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -209,7 +209,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -231,7 +231,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -253,7 +253,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -275,7 +275,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -297,7 +297,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       },
       {
@@ -319,11 +319,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front & Sleeve",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.png?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
         }
       }
     ],
-    "featuredImage": "/images/products/dover-400-hoodie-front.png?v=3",
+    "featuredImage": "/images/products/dover-400-hoodie-front.webp?v=3",
     "startingPrice": "44.99"
   },
   {
@@ -1863,7 +1863,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -1892,7 +1892,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -1921,7 +1921,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -1950,7 +1950,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -1979,7 +1979,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2008,7 +2008,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2037,7 +2037,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-pink-front.png"
+          "src": "/images/products/womens-classic-hoodie-pink-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2066,7 +2066,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2095,7 +2095,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2124,7 +2124,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2153,7 +2153,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2182,7 +2182,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2211,7 +2211,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2240,7 +2240,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2269,7 +2269,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2298,7 +2298,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-black-front.png"
+          "src": "/images/products/womens-classic-hoodie-black-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2327,7 +2327,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2356,7 +2356,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2385,7 +2385,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2414,7 +2414,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2443,7 +2443,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2472,7 +2472,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2501,7 +2501,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+          "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
         },
         "available": true,
         "price": "39.99",
@@ -2523,7 +2523,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-classic-hoodie-pink-front.png"
+        "src": "/images/products/womens-classic-hoodie-pink-front.webp"
       },
       {
         "id": 87189339900002,
@@ -2532,7 +2532,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Classic Crest Hoodie Candyfloss Pink Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-classic-hoodie-pink-back.png"
+        "src": "/images/products/womens-classic-hoodie-pink-back.webp"
       },
       {
         "id": 87189339900003,
@@ -2541,7 +2541,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Classic Crest Hoodie Deep Black Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-classic-hoodie-black-front.png"
+        "src": "/images/products/womens-classic-hoodie-black-front.webp"
       },
       {
         "id": 87189339900004,
@@ -2550,7 +2550,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Classic Crest Hoodie Digital Lavender Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-classic-hoodie-lavender-front.png"
+        "src": "/images/products/womens-classic-hoodie-lavender-front.webp"
       }
     ],
     "options": [
@@ -2579,7 +2579,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "/images/products/womens-classic-hoodie-pink-front.png",
+    "featuredImage": "/images/products/womens-classic-hoodie-pink-front.webp",
     "startingPrice": "39.99"
   },
   {
@@ -5381,7 +5381,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Pullover Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/classic-pullover-hoodie-back.png"
+        "src": "/images/products/classic-pullover-hoodie-back.webp"
       }
     ],
     "variants": [
@@ -5739,7 +5739,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/classic-t-shirt-back.png?v=2"
+        "src": "/images/products/classic-t-shirt-back.webp?v=2"
       }
     ],
     "variants": [
@@ -5921,7 +5921,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Fitted T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-fitted-t-shirt-back.png?v=2"
+        "src": "/images/products/womens-fitted-t-shirt-back.webp?v=2"
       }
     ],
     "variants": [
@@ -6074,7 +6074,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-lioness-tee-front.png?v=2"
+        "src": "/images/products/womens-lioness-tee-front.webp?v=2"
       },
       {
         "id": 870619950002,
@@ -6082,7 +6082,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Fitted T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/womens-lioness-tee-back.png?v=2"
+        "src": "/images/products/womens-lioness-tee-back.webp?v=2"
       }
     ],
     "variants": [
@@ -6103,7 +6103,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png?v=2"
+          "src": "/images/products/womens-lioness-tee-front.webp?v=2"
         }
       },
       {
@@ -6123,7 +6123,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png?v=2"
+          "src": "/images/products/womens-lioness-tee-front.webp?v=2"
         }
       },
       {
@@ -6143,7 +6143,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png?v=2"
+          "src": "/images/products/womens-lioness-tee-front.webp?v=2"
         }
       },
       {
@@ -6163,7 +6163,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png?v=2"
+          "src": "/images/products/womens-lioness-tee-front.webp?v=2"
         }
       },
       {
@@ -6183,11 +6183,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/womens-lioness-tee-front.png?v=2"
+          "src": "/images/products/womens-lioness-tee-front.webp?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/womens-lioness-tee-front.png?v=2",
+    "featuredImage": "/images/products/womens-lioness-tee-front.webp?v=2",
     "startingPrice": "24.99"
   },
   {
@@ -6233,7 +6233,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Polo Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/classic-polo-back.png?v=2"
+        "src": "/images/products/classic-polo-back.webp?v=2"
       }
     ],
     "variants": [
@@ -6928,7 +6928,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Crest Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-classic-black.png?v=2"
+        "src": "/images/products/cap-surf-classic-black.webp?v=2"
       }
     ],
     "variants": [
@@ -6951,11 +6951,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Crest Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-classic-black.png?v=2"
+          "src": "/images/products/cap-surf-classic-black.webp?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-surf-classic-black.png?v=2",
+    "featuredImage": "/images/products/cap-surf-classic-black.webp?v=2",
     "startingPrice": "25.99"
   },
   {
@@ -6990,7 +6990,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-lioness-pink.png?v=2"
+        "src": "/images/products/cap-surf-lioness-pink.webp?v=2"
       },
       {
         "id": 8720002212,
@@ -6999,7 +6999,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness Cap Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/cap-surf-lioness-black.png?v=2"
+        "src": "/images/products/cap-surf-lioness-black.webp?v=2"
       }
     ],
     "variants": [
@@ -7022,7 +7022,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Cap Bubblegum Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-lioness-pink.png?v=2"
+          "src": "/images/products/cap-surf-lioness-pink.webp?v=2"
         }
       },
       {
@@ -7044,11 +7044,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness Cap Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/cap-surf-lioness-black.png?v=2"
+          "src": "/images/products/cap-surf-lioness-black.webp?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/cap-surf-lioness-pink.png?v=2",
+    "featuredImage": "/images/products/cap-surf-lioness-pink.webp?v=2",
     "startingPrice": "25.99"
   },
   {
@@ -7082,7 +7082,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA 14oz Stainless Steel Travel Mug",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/travel-mug-classic-crest.png?v=2"
+        "src": "/images/products/travel-mug-classic-crest.webp?v=2"
       }
     ],
     "variants": [
@@ -7105,11 +7105,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA 14oz Stainless Steel Travel Mug",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/travel-mug-classic-crest.png?v=2"
+          "src": "/images/products/travel-mug-classic-crest.webp?v=2"
         }
       }
     ],
-    "featuredImage": "/images/products/travel-mug-classic-crest.png?v=2",
+    "featuredImage": "/images/products/travel-mug-classic-crest.webp?v=2",
     "startingPrice": "24.99"
   },
   {
@@ -7148,7 +7148,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/heavy-440gsm-hoodie-front.png"
+        "src": "/images/products/heavy-440gsm-hoodie-front.webp"
       },
       {
         "id": 8720002402,
@@ -7157,7 +7157,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/heavy-440gsm-hoodie-back.png"
+        "src": "/images/products/heavy-440gsm-hoodie-back.webp"
       }
     ],
     "variants": [
@@ -7180,7 +7180,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+          "src": "/images/products/heavy-440gsm-hoodie-front.webp"
         }
       },
       {
@@ -7202,7 +7202,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+          "src": "/images/products/heavy-440gsm-hoodie-front.webp"
         }
       },
       {
@@ -7224,7 +7224,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+          "src": "/images/products/heavy-440gsm-hoodie-front.webp"
         }
       },
       {
@@ -7246,7 +7246,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+          "src": "/images/products/heavy-440gsm-hoodie-front.webp"
         }
       },
       {
@@ -7268,11 +7268,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-hoodie-front.png"
+          "src": "/images/products/heavy-440gsm-hoodie-front.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/heavy-440gsm-hoodie-front.png",
+    "featuredImage": "/images/products/heavy-440gsm-hoodie-front.webp",
     "startingPrice": "62.99"
   },
   {
@@ -7318,7 +7318,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-hoodie-black-front.png"
+        "src": "/images/products/kids-hoodie-black-front.webp"
       },
       {
         "id": 8720002502,
@@ -7327,7 +7327,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-hoodie-black-back.png?v=2"
+        "src": "/images/products/kids-hoodie-black-back.webp?v=2"
       },
       {
         "id": 8720002503,
@@ -7336,7 +7336,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-hoodie-pink-front.png"
+        "src": "/images/products/kids-hoodie-pink-front.webp"
       },
       {
         "id": 8720002504,
@@ -7345,7 +7345,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-hoodie-lavender-front.png"
+        "src": "/images/products/kids-hoodie-lavender-front.webp"
       }
     ],
     "variants": [
@@ -7368,7 +7368,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-black-front.png"
+          "src": "/images/products/kids-hoodie-black-front.webp"
         }
       },
       {
@@ -7390,7 +7390,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-black-front.png"
+          "src": "/images/products/kids-hoodie-black-front.webp"
         }
       },
       {
@@ -7412,7 +7412,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-black-front.png"
+          "src": "/images/products/kids-hoodie-black-front.webp"
         }
       },
       {
@@ -7434,7 +7434,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-black-front.png"
+          "src": "/images/products/kids-hoodie-black-front.webp"
         }
       },
       {
@@ -7456,7 +7456,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-black-front.png"
+          "src": "/images/products/kids-hoodie-black-front.webp"
         }
       },
       {
@@ -7478,7 +7478,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-pink-front.png"
+          "src": "/images/products/kids-hoodie-pink-front.webp"
         }
       },
       {
@@ -7500,7 +7500,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-pink-front.png"
+          "src": "/images/products/kids-hoodie-pink-front.webp"
         }
       },
       {
@@ -7522,7 +7522,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-pink-front.png"
+          "src": "/images/products/kids-hoodie-pink-front.webp"
         }
       },
       {
@@ -7544,7 +7544,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-pink-front.png"
+          "src": "/images/products/kids-hoodie-pink-front.webp"
         }
       },
       {
@@ -7566,7 +7566,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Candyfloss Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-pink-front.png"
+          "src": "/images/products/kids-hoodie-pink-front.webp"
         }
       },
       {
@@ -7588,7 +7588,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-lavender-front.png"
+          "src": "/images/products/kids-hoodie-lavender-front.webp"
         }
       },
       {
@@ -7610,7 +7610,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-lavender-front.png"
+          "src": "/images/products/kids-hoodie-lavender-front.webp"
         }
       },
       {
@@ -7632,7 +7632,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-lavender-front.png"
+          "src": "/images/products/kids-hoodie-lavender-front.webp"
         }
       },
       {
@@ -7654,7 +7654,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-lavender-front.png"
+          "src": "/images/products/kids-hoodie-lavender-front.webp"
         }
       },
       {
@@ -7676,11 +7676,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Hoodie Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-hoodie-lavender-front.png"
+          "src": "/images/products/kids-hoodie-lavender-front.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/kids-hoodie-black-front.png",
+    "featuredImage": "/images/products/kids-hoodie-black-front.webp",
     "startingPrice": "31.99"
   },
   {
@@ -7727,7 +7727,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-sweat-black-front.png"
+        "src": "/images/products/kids-sweat-black-front.webp"
       },
       {
         "id": 8720002602,
@@ -7736,7 +7736,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Sweatshirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-sweat-black-back.png"
+        "src": "/images/products/kids-sweat-black-back.webp"
       },
       {
         "id": 8720002603,
@@ -7745,7 +7745,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-sweat-pink-front.png"
+        "src": "/images/products/kids-sweat-pink-front.webp"
       },
       {
         "id": 8720002604,
@@ -7754,7 +7754,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-sweat-lavender-front.png"
+        "src": "/images/products/kids-sweat-lavender-front.webp"
       }
     ],
     "variants": [
@@ -7777,7 +7777,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-black-front.png"
+          "src": "/images/products/kids-sweat-black-front.webp"
         }
       },
       {
@@ -7799,7 +7799,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-black-front.png"
+          "src": "/images/products/kids-sweat-black-front.webp"
         }
       },
       {
@@ -7821,7 +7821,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-black-front.png"
+          "src": "/images/products/kids-sweat-black-front.webp"
         }
       },
       {
@@ -7843,7 +7843,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-black-front.png"
+          "src": "/images/products/kids-sweat-black-front.webp"
         }
       },
       {
@@ -7865,7 +7865,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Deep Black Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-black-front.png"
+          "src": "/images/products/kids-sweat-black-front.webp"
         }
       },
       {
@@ -7887,7 +7887,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-pink-front.png"
+          "src": "/images/products/kids-sweat-pink-front.webp"
         }
       },
       {
@@ -7909,7 +7909,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-pink-front.png"
+          "src": "/images/products/kids-sweat-pink-front.webp"
         }
       },
       {
@@ -7931,7 +7931,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-pink-front.png"
+          "src": "/images/products/kids-sweat-pink-front.webp"
         }
       },
       {
@@ -7953,7 +7953,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-pink-front.png"
+          "src": "/images/products/kids-sweat-pink-front.webp"
         }
       },
       {
@@ -7975,7 +7975,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Baby Pink Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-pink-front.png"
+          "src": "/images/products/kids-sweat-pink-front.webp"
         }
       },
       {
@@ -7997,7 +7997,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-lavender-front.png"
+          "src": "/images/products/kids-sweat-lavender-front.webp"
         }
       },
       {
@@ -8019,7 +8019,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-lavender-front.png"
+          "src": "/images/products/kids-sweat-lavender-front.webp"
         }
       },
       {
@@ -8041,7 +8041,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-lavender-front.png"
+          "src": "/images/products/kids-sweat-lavender-front.webp"
         }
       },
       {
@@ -8063,7 +8063,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-lavender-front.png"
+          "src": "/images/products/kids-sweat-lavender-front.webp"
         }
       },
       {
@@ -8085,11 +8085,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic Crest Sweatshirt Digital Lavender Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-sweat-lavender-front.png"
+          "src": "/images/products/kids-sweat-lavender-front.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/kids-sweat-black-front.png",
+    "featuredImage": "/images/products/kids-sweat-black-front.webp",
     "startingPrice": "27.99"
   },
   {
@@ -8134,7 +8134,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-tee-charcoal-front.png"
+        "src": "/images/products/kids-tee-charcoal-front.webp"
       },
       {
         "id": 8720002702,
@@ -8143,7 +8143,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Kids Classic T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/kids-tee-charcoal-back.png"
+        "src": "/images/products/kids-tee-charcoal-back.webp"
       }
     ],
     "variants": [
@@ -8166,7 +8166,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-tee-charcoal-front.png"
+          "src": "/images/products/kids-tee-charcoal-front.webp"
         }
       },
       {
@@ -8188,7 +8188,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-tee-charcoal-front.png"
+          "src": "/images/products/kids-tee-charcoal-front.webp"
         }
       },
       {
@@ -8210,7 +8210,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-tee-charcoal-front.png"
+          "src": "/images/products/kids-tee-charcoal-front.webp"
         }
       },
       {
@@ -8232,7 +8232,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-tee-charcoal-front.png"
+          "src": "/images/products/kids-tee-charcoal-front.webp"
         }
       },
       {
@@ -8254,11 +8254,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Kids Classic T-Shirt Solid Charcoal Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/kids-tee-charcoal-front.png"
+          "src": "/images/products/kids-tee-charcoal-front.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/kids-tee-charcoal-front.png",
+    "featuredImage": "/images/products/kids-tee-charcoal-front.webp",
     "startingPrice": "18.99"
   },
   {
@@ -8304,7 +8304,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Black",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-black.png?v=3"
+        "src": "/images/products/baby-bodysuit-black.webp?v=3"
       },
       {
         "id": 8720002802,
@@ -8313,7 +8313,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Blue Soul",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-blue.png?v=3"
+        "src": "/images/products/baby-bodysuit-blue.webp?v=3"
       },
       {
         "id": 8720002803,
@@ -8322,7 +8322,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Baby Bodysuit Cotton Pink",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/baby-bodysuit-pink.png?v=3"
+        "src": "/images/products/baby-bodysuit-pink.webp?v=3"
       }
     ],
     "variants": [
@@ -8345,7 +8345,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=3"
+          "src": "/images/products/baby-bodysuit-black.webp?v=3"
         }
       },
       {
@@ -8367,7 +8367,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=3"
+          "src": "/images/products/baby-bodysuit-black.webp?v=3"
         }
       },
       {
@@ -8389,7 +8389,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=3"
+          "src": "/images/products/baby-bodysuit-black.webp?v=3"
         }
       },
       {
@@ -8411,7 +8411,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Black",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-black.png?v=3"
+          "src": "/images/products/baby-bodysuit-black.webp?v=3"
         }
       },
       {
@@ -8433,7 +8433,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=3"
+          "src": "/images/products/baby-bodysuit-blue.webp?v=3"
         }
       },
       {
@@ -8455,7 +8455,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=3"
+          "src": "/images/products/baby-bodysuit-blue.webp?v=3"
         }
       },
       {
@@ -8477,7 +8477,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=3"
+          "src": "/images/products/baby-bodysuit-blue.webp?v=3"
         }
       },
       {
@@ -8499,7 +8499,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Blue Soul",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-blue.png?v=3"
+          "src": "/images/products/baby-bodysuit-blue.webp?v=3"
         }
       },
       {
@@ -8521,7 +8521,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=3"
+          "src": "/images/products/baby-bodysuit-pink.webp?v=3"
         }
       },
       {
@@ -8543,7 +8543,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=3"
+          "src": "/images/products/baby-bodysuit-pink.webp?v=3"
         }
       },
       {
@@ -8565,7 +8565,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=3"
+          "src": "/images/products/baby-bodysuit-pink.webp?v=3"
         }
       },
       {
@@ -8587,11 +8587,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Baby Bodysuit Cotton Pink",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/baby-bodysuit-pink.png?v=3"
+          "src": "/images/products/baby-bodysuit-pink.webp?v=3"
         }
       }
     ],
-    "featuredImage": "/images/products/baby-bodysuit-black.png?v=3",
+    "featuredImage": "/images/products/baby-bodysuit-black.webp?v=3",
     "startingPrice": "17.99"
   },
   {
@@ -8630,7 +8630,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/heavy-440gsm-lioness-front.png"
+        "src": "/images/products/heavy-440gsm-lioness-front.webp"
       },
       {
         "id": 8720002902,
@@ -8639,7 +8639,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/heavy-440gsm-lioness-back.png"
+        "src": "/images/products/heavy-440gsm-lioness-back.webp"
       }
     ],
     "variants": [
@@ -8662,7 +8662,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-lioness-front.png"
+          "src": "/images/products/heavy-440gsm-lioness-front.webp"
         }
       },
       {
@@ -8684,7 +8684,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-lioness-front.png"
+          "src": "/images/products/heavy-440gsm-lioness-front.webp"
         }
       },
       {
@@ -8706,7 +8706,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-lioness-front.png"
+          "src": "/images/products/heavy-440gsm-lioness-front.webp"
         }
       },
       {
@@ -8728,7 +8728,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-lioness-front.png"
+          "src": "/images/products/heavy-440gsm-lioness-front.webp"
         }
       },
       {
@@ -8750,11 +8750,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/heavy-440gsm-lioness-front.png"
+          "src": "/images/products/heavy-440gsm-lioness-front.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/heavy-440gsm-lioness-front.png",
+    "featuredImage": "/images/products/heavy-440gsm-lioness-front.webp",
     "startingPrice": "62.99"
   }
 ];
