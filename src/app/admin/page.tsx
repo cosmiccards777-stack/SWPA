@@ -281,10 +281,17 @@ export default function PrivateAdminDashboard() {
     persistWithdrawals(withdrawals.filter((w) => w.id !== id));
   };
 
-  const fetchOrders = async (pw: string) => {
-    setLoading(true);
-    setError(null);
-    setWarning(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [autoSyncing, setAutoSyncing] = useState(false);
+
+  const fetchOrders = async (pw: string, silent = false) => {
+    if (silent) {
+      setAutoSyncing(true);
+    } else {
+      setLoading(true);
+      setError(null);
+      setWarning(null);
+    }
     try {
       const res = await fetch(`/api/admin/orders?p=${encodeURIComponent(pw)}&_t=${Date.now()}`, {
         cache: 'no-store',
@@ -306,13 +313,41 @@ export default function PrivateAdminDashboard() {
       setWarning(data.warning || null);
       setPaypalBalance(data.paypalBalance || null);
       setPaypalBalanceNote(data.paypalBalanceNote || null);
+      setLastSyncedAt(data.syncedAt || new Date().toISOString());
     } catch (err: any) {
-      setError(err.message || 'Could not load dashboard');
-      setAuthedPassword(null);
+      if (!silent) {
+        setError(err.message || 'Could not load dashboard');
+        setAuthedPassword(null);
+      }
     } finally {
-      setLoading(false);
+      if (silent) {
+        setAutoSyncing(false);
+      } else {
+        setLoading(false);
+      }
     }
   };
+
+  // Real-time auto-sync: poll every 30s while tab is visible + instant refresh when returning to tab
+  useEffect(() => {
+    if (!authedPassword) return;
+    const poll = () => {
+      if (document.visibilityState === 'visible') {
+        fetchOrders(authedPassword, true);
+      }
+    };
+    const interval = setInterval(poll, 30000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        fetchOrders(authedPassword, true);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [authedPassword]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -817,11 +852,17 @@ export default function PrivateAdminDashboard() {
           </select>
           <button
             onClick={() => fetchOrders(authedPassword)}
-            disabled={loading}
+            disabled={loading || autoSyncing}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#1e2229] hover:bg-[#2a2f38] border border-[#3a3f47] text-xs font-bold text-white"
+            title="Auto-syncs every 30s and whenever you return to this tab"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Sync Live</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading || autoSyncing ? 'animate-spin' : ''}`} />
+            <span>
+              {lastSyncedAt
+                ? `Live · ${new Date(lastSyncedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                : 'Sync Live'}
+            </span>
           </button>
           <button
             onClick={() => {
