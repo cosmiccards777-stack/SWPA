@@ -95,7 +95,14 @@ export async function GET(req: Request) {
     const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
     const activeOrders = rawOrders
       .map((entry) => entry?.order || entry)
-      .filter((o) => o && String(o?.deleted).toLowerCase() !== 'true');
+      .filter((o) => {
+        if (!o || String(o?.deleted).toLowerCase() === 'true') return false;
+        const ext = String(o?.external_id || o?.externalId || '').trim().toUpperCase();
+        // Exclude Inkthreadable credit top-ups (no SWPA- external_id) and internal test/dry-run orders
+        if (!ext.startsWith('SWPA-')) return false;
+        if (ext.includes('DRYRUN') || ext.includes('TEST')) return false;
+        return true;
+      });
 
     // Enrich with REAL PayPal captured totals, discounts, exact PayPal fees & live PayPal GBP balance
     const paypalMap = new Map<string, PayPalOrderFinancials>();
