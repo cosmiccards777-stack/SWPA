@@ -6,7 +6,7 @@ import { SITE_URL, OG_IMAGE } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Return & Refund Policy | Official SWPA Merch',
   description:
-    'SWPA Merch 30-day UK & USA return, exchange and refund policy. Free replacements for defective items, no restocking fees, and fast PayPal refunds.',
+    'SWPA Merch 30-day UK & USA return, exchange and refund policy. Free replacements for defective items, no restocking fees, and fast refunds.',
   alternates: { canonical: '/return-policy' },
   openGraph: {
     type: 'website',
@@ -57,7 +57,7 @@ export default function ReturnPolicyPage() {
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
           <h2 className="text-white font-bold uppercase tracking-wider">£0 Restocking Fee</h2>
           <p className="text-[#c5c9cf] leading-relaxed">
-            Zero restocking fees. Refunds issued back to your original PayPal or card payment within <strong className="text-white">5–7 working days</strong>.
+            Zero restocking fees. Refunds issued back to your original card payment within <strong className="text-white">5–7 working days</strong>.
           </p>
         </div>
       </div>
@@ -121,7 +121,7 @@ export default function ReturnPolicyPage() {
             4. Refund Processing Time
           </h2>
           <p>
-            Once your return is received and inspected (or once a defective item claim is verified), we will notify you by email and process your refund back to your <strong className="text-white">original payment method (PayPal / Debit or Credit Card)</strong> within <strong className="text-white">5–7 working days</strong>.
+            Once your return is received and inspected (or once a defective item claim is verified), we will notify you by email and process your refund back to your <strong className="text-white">original payment method (Debit or Credit Card)</strong> within <strong className="text-white">5–7 working days</strong>.
           </p>
         </section>
 

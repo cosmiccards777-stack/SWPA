@@ -24,7 +24,6 @@ import {
   HeartHandshake,
   CreditCard,
 } from 'lucide-react';
-import { PayPalLogo } from '@/components/PayPalLogo';
 
 function CheckoutContent() {
   const router = useRouter();
@@ -127,10 +126,10 @@ function CheckoutContent() {
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(
-    wasCanceled ? 'PayPal payment was canceled. No funds were taken. You can try again below.' : null
+    wasCanceled ? 'Payment was canceled. No funds were taken. You can try again below.' : null
   );
 
-  const executePayment = async (preferCard = false) => {
+  const executePayment = async () => {
     if (isProcessing) return; // Prevent double-triggering
     if (
       !formData.fullName.trim() ||
@@ -170,26 +169,27 @@ function CheckoutContent() {
         localStorage.setItem('swpa_pending_order', pendingPayload);
       } catch {}
 
-      // 2. Request verified PayPal order creation from server (server enforces exact UK/US weight-based shipping & discounts)
-      const createRes = await fetch('/api/paypal/create-order', {
+      // 2. Request verified Stripe Checkout session from server (server enforces exact UK/US shipping, bundles & promo discounts)
+      const createRes = await fetch('/api/stripe/create-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items,
+          customer: formData,
           countryCode,
           promoCode: discounts.promoCode,
           supporterBoost,
-          preferCard,
+          referralCode,
         }),
       });
 
       const orderData = await createRes.json();
-      if (!createRes.ok || !orderData.approveUrl) {
-        throw new Error(orderData.error || 'Failed to initialize PayPal order');
+      if (!createRes.ok || !orderData.url) {
+        throw new Error(orderData.error || 'Failed to initialise secure checkout');
       }
 
-      // 3. Redirect customer to official PayPal approval page
-      window.location.href = orderData.approveUrl;
+      // 3. Redirect customer to Stripe's secure hosted payment page (Card, Apple Pay, Google Pay)
+      window.location.href = orderData.url;
     } catch (err: any) {
       console.error('Checkout error:', err);
       setErrorMessage(err.message || 'Payment initialization failed. Please check your connection and try again.');
@@ -228,7 +228,7 @@ function CheckoutContent() {
           EXPRESS SECURE CHECKOUT
         </h1>
         <p className="text-xs font-semibold text-[#ffffff] mt-1 font-sans">
-          Complete your order with PayPal or Debit/Credit Card. Tracked dispatch to the UK &amp; USA.
+          Pay securely by Debit/Credit Card, Apple Pay or Google Pay. Tracked dispatch to the UK &amp; USA.
         </p>
       </div>
 
@@ -290,7 +290,7 @@ function CheckoutContent() {
                 </div>
                 {countryCode === 'US' && (
                   <p className="mt-2 text-[11px] text-[#c5c9cf] bg-[#0a0b0d] border border-[#2d3137] rounded px-3 py-2">
-                    <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Any US import duties or customs fees are the buyer&apos;s responsibility. PayPal automatically converts GBP to USD at checkout.
+                    <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Any US import duties or customs fees are the buyer&apos;s responsibility. Your card issuer converts GBP to USD automatically.
                   </p>
                 )}
                 {Date.now() < Date.UTC(2027, 0, 4, 9, 0, 0) && (
@@ -421,7 +421,7 @@ function CheckoutContent() {
             <div className="flex items-center justify-between border-b border-[#2d3137] pb-4">
               <h2 className="text-2xl font-normal text-white uppercase tracking-wider font-bebas flex items-center gap-2">
                 <Lock className="w-5 h-5 text-white" />
-                <span>2. PAYMENT — CARD OR PAYPAL</span>
+                <span>2. SECURE PAYMENT</span>
               </h2>
               <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="w-4 h-4" />
@@ -429,22 +429,23 @@ function CheckoutContent() {
               </span>
             </div>
 
-            {/* Clear No-PayPal-Account-Needed Callout */}
+            {/* Accepted payment methods */}
             <div className="rounded-lg bg-emerald-950/35 border border-emerald-500/40 p-4 space-y-2.5 font-sans">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
                   <CreditCard className="w-4 h-4 text-emerald-400" />
-                  <span>Debit &amp; Credit Cards Accepted — No PayPal Account Needed</span>
+                  <span>Card, Apple Pay &amp; Google Pay — No Account Needed</span>
                 </span>
                 <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider">
                   <span className="px-2 py-0.5 rounded bg-white text-[#1a1f71]">VISA</span>
                   <span className="px-2 py-0.5 rounded bg-white text-[#eb001b]">Mastercard</span>
                   <span className="px-2 py-0.5 rounded bg-white text-[#016fd0]">AMEX</span>
-                  <span className="px-2 py-0.5 rounded bg-[#0070BA] text-white">PayPal</span>
                 </div>
               </div>
               <p className="text-xs text-[#e5e7eb] leading-relaxed">
-                You do <strong className="text-white">not</strong> need a PayPal account to order. Simply click either button below — on the next secure screen you can choose to <strong className="text-white">pay directly with any Debit or Credit Card</strong> (guest checkout) or <strong className="text-white">log in to PayPal</strong>.
+                Guest checkout — no account or sign-up required. On the next secure screen pay with any{' '}
+                <strong className="text-white">Debit or Credit Card</strong>, <strong className="text-white">Apple Pay</strong> or{' '}
+                <strong className="text-white">Google Pay</strong>.
               </p>
             </div>
 
@@ -478,9 +479,9 @@ function CheckoutContent() {
             <div className="space-y-3 pt-2">
               <button
                 type="button"
-                onClick={() => executePayment(true)}
+                onClick={() => executePayment()}
                 disabled={isProcessing}
-                className="w-full h-[54px] px-6 bg-white hover:bg-gray-100 active:bg-gray-200 text-black rounded-full font-extrabold flex items-center justify-center gap-2.5 shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-all disabled:opacity-50 disabled:pointer-events-none font-sans"
+                className="w-full h-[56px] px-6 bg-white hover:bg-gray-100 active:bg-gray-200 text-black rounded-full font-extrabold flex items-center justify-center gap-2.5 shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-all disabled:opacity-50 disabled:pointer-events-none font-sans"
               >
                 {isProcessing ? (
                   <span className="flex items-center gap-2 text-sm font-sans text-black">
@@ -489,52 +490,22 @@ function CheckoutContent() {
                   </span>
                 ) : (
                   <>
-                    <CreditCard className="w-5 h-5 text-black" />
-                    <span className="text-[15px] tracking-wide">
-                      Pay by Debit or Credit Card
-                    </span>
+                    <Lock className="w-5 h-5 text-black" />
+                    <span className="text-[15px] tracking-wide">Pay £{activeTotalPrice.toFixed(2)} Securely</span>
                     <span className="hidden sm:inline text-[11px] font-bold text-gray-600">
-                      (No PayPal Account Needed)
+                      (Card • Apple Pay • Google Pay)
                     </span>
                   </>
                 )}
               </button>
 
-              <button
-                type="button"
-                onClick={() => executePayment(false)}
-                disabled={isProcessing}
-                className="w-full h-[52px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] transition-all disabled:opacity-50 disabled:pointer-events-none font-sans"
-              >
-                {isProcessing ? (
-                  <span className="flex items-center gap-2 text-sm font-sans text-white">
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Connecting securely to PayPal...</span>
-                  </span>
-                ) : (
-                  <div className="flex items-center justify-center gap-2 pointer-events-none">
-                    <span className="text-[15px] font-semibold tracking-wide">
-                      Pay with
-                    </span>
-                    <img
-                      src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
-                      alt="PayPal"
-                      className="h-5 w-auto brightness-0 invert"
-                    />
-                    <span className="text-xs font-medium text-blue-100">
-                      or Card
-                    </span>
-                  </div>
-                )}
-              </button>
-
               <p className="text-[11px] text-center text-[#c5c9cf] font-sans">
-                Both buttons open our secure PayPal payment screen where you can enter your <strong className="text-white">Visa / Mastercard / Amex</strong> directly or log in to PayPal.
+                You&apos;ll be taken to our secure payment page powered by <strong className="text-white">Stripe</strong> to enter your card details, then brought straight back here.
               </p>
 
               <div className="text-[11px] text-center text-[#aeb2b8] flex items-center justify-center gap-1.5 pt-1">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Eligible for PayPal Buyer Protection on full purchase amount</span>
+                <span>256-bit encrypted • We never see or store your card details</span>
               </div>
             </div>
           </div>

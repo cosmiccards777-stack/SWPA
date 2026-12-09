@@ -115,7 +115,7 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
             </span>
             <h2 style="font-size: 22px; color: #ffffff; margin: 0 0 12px 0;">Thank you for your order, ${params.customerName}!</h2>
             <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0;">
-              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> has been received and securely paid via PayPal. Your gear is now registered for premium UK printing and tracked dispatch.
+              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> has been received and securely paid. Your gear is now registered for premium UK printing and tracked dispatch.
             </p>
           </div>
 

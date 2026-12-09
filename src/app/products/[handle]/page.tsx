@@ -338,13 +338,8 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 className="w-full h-[50px] px-6 bg-[#0070BA] hover:bg-[#005ea6] active:bg-[#004c87] text-white transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] hover:shadow-[0_4px_10px_rgba(0,0,0,0.3)] font-sans"
               >
                 <span className="text-sm font-semibold tracking-wide">
-                  Buy Now — Card or
+                  Buy Now — Card, Apple Pay or Google Pay
                 </span>
-                <img
-                  src="https://www.paypalobjects.com/digitalassets/c/website/logo/full-text/pp_fc_hl.svg"
-                  alt="PayPal"
-                  className="h-5 w-auto brightness-0 invert"
-                />
               </Link>
             )}
           </div>
@@ -355,7 +350,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               <div className="flex items-start sm:items-center gap-2 min-w-0">
                 <CreditCard className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5 sm:mt-0" />
                 <span className="leading-snug">
-                  <strong className="text-emerald-400">Debit &amp; Credit Cards Accepted</strong> — no PayPal account needed
+                  <strong className="text-emerald-400">Debit &amp; Credit Cards, Apple Pay &amp; Google Pay</strong> — no account needed
                 </span>
               </div>
               <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider pl-6 sm:pl-0 shrink-0">
@@ -372,7 +367,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
             <div className="flex items-start sm:items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5 sm:mt-0" />
-              <span className="leading-snug">100% Protected with PayPal Buyer Protection</span>
+              <span className="leading-snug">100% secure encrypted checkout powered by Stripe</span>
             </div>
           </div>
 

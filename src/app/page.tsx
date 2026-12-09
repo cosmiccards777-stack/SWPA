@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     siteName: 'SWPA Merch',
     locale: 'en_GB',
     title: 'SWPA Merch | Official Store | South West Patriots Alliance',
-    description: 'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and PayPal checkout.',
+    description: 'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and secure card checkout.',
     images: [{ url: OG_IMAGE, width: 1200, height: 1200, alt: 'SWPA Merch crest' }],
   },
 };

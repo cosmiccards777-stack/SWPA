@@ -28,14 +28,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'SWPA Merch | Official Store | South West Patriots Alliance',
   description:
-    'Official high-grade apparel, Night Patrol hoodies, and supporters gear. Direct UK tracked fulfillment and PayPal express checkout.',
+    'Official high-grade apparel, Night Patrol hoodies, and supporters gear. Direct UK tracked fulfillment and secure card checkout.',
   openGraph: {
     type: 'website',
     siteName: 'SWPA Merch',
     locale: 'en_GB',
     title: 'SWPA Merch | Official Store | South West Patriots Alliance',
     description:
-      'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and PayPal checkout.',
+      'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and secure card checkout.',
     images: [{ url: OG_IMAGE, width: 1200, height: 1200, alt: 'SWPA Merch – South West Patriots Alliance crest' }],
   },
   twitter: {
@@ -83,8 +83,8 @@ export default function RootLayout({
     <html lang="en" className={`dark ${inter.variable} ${bebasNeue.variable}`}>
       <head>
         <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://www.paypal.com" />
-        <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
+        <link rel="dns-prefetch" href="https://checkout.stripe.com" />
+        
         <script defer src="https://clearrank.uk/t.js" data-site="swpamerch.uk" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(SITE_JSON_LD) }} />
       </head>

@@ -1059,7 +1059,7 @@ export default function PrivateAdminDashboard() {
               <span className="text-white font-semibold">£{totals.shippingRevenue.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-[#d1d5db] border-t border-[#23262a] pt-2">
-              <span className="font-bold text-white">Total Gross Revenue (PayPal Verified)</span>
+              <span className="font-bold text-white">Total Gross Revenue (Payment Verified)</span>
               <strong className="text-white">£{totals.totalRevenue.toFixed(2)}</strong>
             </div>
             <div className="flex justify-between text-[#d1d5db]">
@@ -1069,7 +1069,7 @@ export default function PrivateAdminDashboard() {
               <strong className="text-red-300">-£{totals.inkCost.toFixed(2)}</strong>
             </div>
             <div className="flex justify-between text-[#d1d5db]">
-              <span>PayPal Business Fees (Live Verified)</span>
+              <span>Payment Processing Fees (Live Verified)</span>
               <strong className="text-red-300">-£{totals.paypalFees.toFixed(2)}</strong>
             </div>
             {totals.ref > 0 && (
@@ -1152,7 +1152,7 @@ export default function PrivateAdminDashboard() {
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="rounded-lg bg-[#0b0e14] border border-[#232833] p-3.5">
               <span className="text-[10px] uppercase tracking-wider font-bold text-sky-300 block">
-                {paypalBalance ? 'Live PayPal Balance' : 'Estimated Liquid Pot'}
+                {paypalBalance ? 'Live Payment Balance (Stripe + PayPal)' : 'Estimated Liquid Pot'}
               </span>
               <div className="text-3xl font-bebas text-white mt-1">
                 £{liquidPot.livePot.toFixed(2)}
@@ -1161,7 +1161,7 @@ export default function PrivateAdminDashboard() {
                 {paypalBalance
                   ? paypalBalance.withheld > 0
                     ? `£${paypalBalance.withheld.toFixed(2)} pending/held`
-                    : 'Available GBP in PayPal'
+                    : 'Available GBP (Stripe + PayPal)'
                   : `All-time profit − withdrawals`}
               </span>
             </div>

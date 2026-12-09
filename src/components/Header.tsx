@@ -79,7 +79,7 @@ export default function Header() {
           <div className="flex items-center gap-3.5">
             <div className="hidden xl:flex items-center gap-1.5 text-[11px] font-semibold text-[#aeb2b8] border border-[#2d3137] bg-[#101215] px-2.5 py-1 rounded">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>PayPal Protected</span>
+              <span>Secure Checkout</span>
             </div>
 
             <button

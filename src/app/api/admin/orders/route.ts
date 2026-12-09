@@ -7,6 +7,12 @@ import {
   PayPalOrderFinancials,
   PayPalBalanceInfo,
 } from '@/lib/paypal';
+import {
+  getStripeBalance,
+  getStripeOrderFinancials,
+  isStripeConfigured,
+  StripeBalanceInfo,
+} from '@/lib/stripe';
 
 export const runtime = 'edge';
 
@@ -100,18 +106,49 @@ export async function GET(req: Request) {
         const ext = String(o?.external_id || o?.externalId || '').trim().toUpperCase();
         // Exclude Inkthreadable credit top-ups (no SWPA- external_id) and internal test/dry-run orders
         if (!ext.startsWith('SWPA-')) return false;
-        if (ext.includes('DRYRUN') || ext.includes('TEST')) return false;
+        if (ext.includes('DRYRUN') || ext.includes('-TEST-')) return false;
         return true;
       });
 
-    // Enrich with REAL PayPal captured totals, discounts, exact PayPal fees & live PayPal GBP balance
+    // Enrich with REAL captured totals, discounts & exact processor fees (Stripe for new orders, PayPal for older orders)
     const paypalMap = new Map<string, PayPalOrderFinancials>();
     let paypalBalance: PayPalBalanceInfo | null = null;
     let paypalBalanceNote: string | null = null;
+
+    const allExtIds = activeOrders.map((o) => String(o?.external_id || o?.externalId || ''));
+
+    // --- Stripe orders: external_id = SWPA-pi_xxxxx ---
+    let stripeBalance: StripeBalanceInfo | null = null;
+    if (isStripeConfigured()) {
+      try {
+        const stripeIds = allExtIds.filter((ext) => ext.startsWith('SWPA-pi_')).map((ext) => ext.slice(5));
+        const [bal] = await Promise.all([
+          getStripeBalance(),
+          Promise.allSettled(
+            stripeIds.map(async (piId) => {
+              const fin = await getStripeOrderFinancials(piId);
+              if (fin) {
+                paypalMap.set(piId, {
+                  grossPaid: fin.grossPaid,
+                  paypalFee: fin.fee,
+                  netReceived: fin.net,
+                  discount: fin.discount,
+                  shippingPaid: fin.shippingPaid,
+                });
+              }
+            })
+          ),
+        ]);
+        stripeBalance = bal;
+      } catch (stripeErr) {
+        console.error('[Admin Stripe Reconcile Skipped]', stripeErr);
+      }
+    }
+
+    // --- Legacy PayPal orders (account may now be restricted — failures are non-fatal) ---
     try {
       const ppToken = await getPayPalAccessToken();
-      const idsToLookup = activeOrders
-        .map((o) => String(o?.external_id || o?.externalId || ''))
+      const idsToLookup = allExtIds
         .filter((ext) => ext.startsWith('SWPA-') && !ext.startsWith('SWPA-DRYRUN-'))
         .map((ext) => ext.slice(5))
         .filter((id) => /^[A-Z0-9]{10,25}$/i.test(id));
@@ -129,6 +166,20 @@ export async function GET(req: Request) {
       paypalBalanceNote = balRes.note || null;
     } catch (ppErr) {
       console.error('[Admin PayPal Reconcile Skipped]', ppErr);
+    }
+
+    // Combine live balances: Stripe (available now / pending payout) + PayPal (older funds)
+    if (stripeBalance) {
+      const available = (paypalBalance?.available || 0) + stripeBalance.available;
+      const withheld = (paypalBalance?.withheld || 0) + stripeBalance.pending;
+      paypalBalance = {
+        currency: 'GBP',
+        available: Number(available.toFixed(2)),
+        withheld: Number(withheld.toFixed(2)),
+        total: Number((available + withheld).toFixed(2)),
+        asOfTime: new Date().toISOString(),
+      };
+      paypalBalanceNote = null;
     }
 
     const orders = activeOrders.map((o) => {

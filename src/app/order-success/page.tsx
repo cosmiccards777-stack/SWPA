@@ -12,7 +12,8 @@ import GoogleReviewsBadge from '@/components/GoogleReviewsBadge';
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
-  const token = searchParams.get('token'); // PayPal Order ID
+  const token = searchParams.get('token'); // legacy PayPal Order ID
+  const sessionId = searchParams.get('session_id'); // Stripe Checkout Session
   const { clearCart } = useCart();
 
   const [order, setOrder] = useState<any>(null);
@@ -24,6 +25,60 @@ function OrderSuccessContent() {
     // If we already have a confirmed order in storage matching this PayPal token, display it immediately without double-capturing
     const existingOrderRaw = sessionStorage.getItem('swpa_latest_order') || localStorage.getItem('swpa_latest_order');
     const existingOrder = existingOrderRaw ? (() => { try { return JSON.parse(existingOrderRaw); } catch { return null; } })() : null;
+
+    // ---- Stripe return: verify payment with Stripe, fulfil (idempotent) and show confirmation ----
+    if (sessionId) {
+      if (captureAttempted.current) return;
+      captureAttempted.current = true;
+
+      (async () => {
+        try {
+          const res = await fetch(`/api/stripe/confirm?session_id=${encodeURIComponent(sessionId)}`, {
+            cache: 'no-store',
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            throw new Error(data.error || 'Failed to verify payment');
+          }
+
+          const pendingRaw = sessionStorage.getItem('swpa_pending_order') || localStorage.getItem('swpa_pending_order');
+          let pendingCustomer: any = null;
+          try { pendingCustomer = pendingRaw ? JSON.parse(pendingRaw).customer : null; } catch {}
+
+          const finalOrder = {
+            orderNumber: data.orderNumber,
+            customer: { ...data.customer, ...(pendingCustomer || {}) , email: data.customer?.email || pendingCustomer?.email },
+            items: data.items,
+            total: data.total,
+            fulfillment: data.fulfillment,
+          };
+
+          clearCart();
+          sessionStorage.removeItem('swpa_pending_order');
+          try {
+            localStorage.removeItem('swpa_pending_order');
+            localStorage.setItem('swpa_latest_order', JSON.stringify(finalOrder));
+            if (data.promoCode) {
+              const code = String(data.promoCode).toUpperCase();
+              const used: string[] = JSON.parse(localStorage.getItem('swpa_used_promos') || '[]');
+              if (Array.isArray(used) && !used.includes(code)) {
+                localStorage.setItem('swpa_used_promos', JSON.stringify([...used, code]));
+              }
+              localStorage.removeItem('swpa_promo_code');
+            }
+          } catch {}
+          sessionStorage.setItem('swpa_latest_order', JSON.stringify(finalOrder));
+
+          setOrder(finalOrder);
+          setLoading(false);
+        } catch (err: any) {
+          console.error('Stripe confirmation error:', err);
+          setError(err.message || 'Payment confirmation failed.');
+          setLoading(false);
+        }
+      })();
+      return;
+    }
 
     if (!token) {
       if (existingOrder) {
@@ -113,14 +168,14 @@ function OrderSuccessContent() {
     }
 
     completeOrder();
-  }, [token, clearCart]);
+  }, [token, sessionId, clearCart]);
 
   if (loading) {
     return (
       <div className="max-w-xl mx-auto px-4 py-28 text-center space-y-4">
         <Loader2 className="w-12 h-12 text-[#ffc439] animate-spin mx-auto" />
         <h2 className="text-3xl font-normal text-white uppercase font-bebas tracking-wider">
-          CONFIRMING YOUR PAYMENT WITH PAYPAL...
+          CONFIRMING YOUR PAYMENT...
         </h2>
         <p className="text-xs font-semibold text-[#c5c9cf]">
           Please do not refresh or close this window while we verify your payment.
@@ -167,7 +222,7 @@ function OrderSuccessContent() {
             THANK YOU FOR YOUR ORDER!
           </h1>
           <p className="text-xs sm:text-sm text-[#d1d5db] max-w-md mx-auto font-sans leading-relaxed">
-            Your payment via PayPal was received and verified. Your order has been registered for production and tracked dispatch.
+            Your payment was received and verified. Your order has been registered for production and tracked dispatch.
           </p>
         </div>
 

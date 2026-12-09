@@ -294,16 +294,16 @@ export default function CartDrawer() {
                   onClick={() => setIsDrawerOpen(false)}
                   className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
                 >
-                  <span>Proceed to Checkout — Card or PayPal</span>
+                  <span>Proceed to Secure Checkout</span>
                 </Link>
                 <p className="text-[10px] text-center text-[#aeb2b8] font-sans">
-                  Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> (no PayPal account needed) or PayPal
+                  Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> — or Apple Pay / Google Pay (no account needed)
                 </p>
               </div>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#737981]">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Encrypted 256-Bit SSL & PayPal Protection</span>
+                <span>Encrypted 256-Bit SSL & Secure Stripe Payments</span>
               </div>
             </div>
           )}
