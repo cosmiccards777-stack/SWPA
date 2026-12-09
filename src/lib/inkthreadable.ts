@@ -121,6 +121,9 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   'swpa-classic-crest-mug': [
     { title: 'Printing Mug', src: `${R2_BASE}/mug-classic-crest-200x90mm.png` },
   ],
+  'swpa-test-mug': [
+    { title: 'Printing Mug', src: `${R2_BASE}/mug-classic-crest-200x90mm.png` },
+  ],
   'swpa-womens-lioness-mug': [
     { title: 'Printing Mug', src: `${R2_BASE}/mug-womens-lioness-200x90mm.png` },
   ],

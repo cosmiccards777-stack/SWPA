@@ -303,7 +303,7 @@ export async function sendAdminOrderAlertEmail(params: {
   `;
 
   return sendEmailViaResendRest({
-    to: ['sales@swpamerch.uk'],
+    to: ['sales@swpamerch.uk', 'swpamerch@gmail.com'],
     subject: `[NEW SALE £${Number(params.total).toFixed(2)}] Order #${params.orderNumber} — ${params.customerName}`,
     html,
   });

@@ -8761,8 +8761,71 @@ const ALL_PRODUCTS: Product[] = [
 
 export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !PAUSED_HANDLES.has(p.handle));
 
+/**
+ * HIDDEN / UNLISTED products: purchasable only via direct link (never shown in collections, homepage,
+ * sitemap or Google Merchant feed, and marked noindex). Used for real-money end-to-end payment tests.
+ * Priced at ~supplier cost so a live test order costs almost nothing.
+ * Direct link: https://swpamerch.uk/products/swpa-test-mug
+ */
+export const HIDDEN_PRODUCTS: Product[] = [
+  {
+    id: 15980001000099,
+    title: 'SWPA Test Mug (Internal Payment Test)',
+    handle: 'swpa-test-mug',
+    body_html:
+      '<p>Internal live-payment test item. Official SWPA Classic Crest 11oz ceramic mug, printed and dispatched by our UK supplier.</p>',
+    vendor: 'SWPA Merch',
+    product_type: 'Accessories',
+    tags: ['Internal', 'Test'],
+    options: [{ name: 'Size', position: 1, values: ['11oz'] }],
+    images: [
+      {
+        id: 87061990099,
+        position: 1,
+        alt: 'SWPA Classic Crest 11oz Ceramic Mug',
+        width: 1200,
+        height: 1200,
+        src: '/images/products/mug-classic-crest.jpg',
+      },
+    ],
+    variants: [
+      {
+        id: 610001099,
+        title: '11oz',
+        option1: '11oz',
+        option2: null,
+        option3: null,
+        sku: 'MUG-CER-WHI',
+        price: '3.50',
+        requires_shipping: true,
+        taxable: true,
+        available: true,
+        featured_image: {
+          id: 87061990099,
+          position: 1,
+          alt: 'SWPA Classic Crest 11oz Ceramic Mug',
+          width: 1200,
+          height: 1200,
+          src: '/images/products/mug-classic-crest.jpg',
+        },
+      },
+    ],
+    featuredImage: '/images/products/mug-classic-crest.jpg',
+    startingPrice: '3.50',
+  } as Product,
+];
+
+export function isHiddenProduct(handle: string): boolean {
+  return HIDDEN_PRODUCTS.some((p) => p.handle === handle);
+}
+
+/** Looks up ANY purchasable product (listed or hidden) by id — used by checkout/fulfilment validation. */
+export function findPurchasableProductById(id: number): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id) || HIDDEN_PRODUCTS.find((p) => p.id === id);
+}
+
 export function getProductByHandle(handle: string): Product | undefined {
-  return PRODUCTS.find((p) => p.handle === handle);
+  return PRODUCTS.find((p) => p.handle === handle) || HIDDEN_PRODUCTS.find((p) => p.handle === handle);
 }
 
 export function getProductsByType(type: string): Product[] {
