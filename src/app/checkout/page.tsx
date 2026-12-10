@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { calculateShipping, SupportedCountry } from '@/lib/shipping';
+import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
 import {
   ALLOWED_BOOST_AMOUNTS,
   calculateDiscounts,
@@ -200,6 +201,38 @@ function CheckoutContent() {
       setIsProcessing(false);
     }
   };
+
+  if (isStorePaused()) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16 sm:py-24 text-center">
+        <div className="bg-[#141618] border-2 border-[#7f1d1d] rounded-2xl p-6 sm:p-10 space-y-5">
+          <div className="inline-flex items-center gap-2 bg-[#c8102e] text-white text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded">
+            <Lock className="w-3.5 h-3.5" />
+            <span>Supplier Holiday Break</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
+            ORDERS PAUSED FOR HOLIDAY BREAK
+          </h1>
+          <p className="text-sm text-[#e5e7eb] font-sans leading-relaxed">
+            Our UK printing suppliers are currently closed for the Christmas &amp; New Year holiday break.
+            Checkout and payments will reopen automatically on{' '}
+            <strong className="text-white">{STORE_REOPEN_LABEL}</strong>.
+          </p>
+          <p className="text-xs text-[#aeb2b8] font-sans leading-relaxed">
+            You can still browse the full collection and join our VIP Dispatch List at the bottom of the page for 10% off when orders reopen.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/"
+              className="inline-block bg-white text-black font-bebas text-2xl tracking-wider uppercase px-8 py-3 rounded hover:bg-gray-200 transition-colors"
+            >
+              BROWSE STORE
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

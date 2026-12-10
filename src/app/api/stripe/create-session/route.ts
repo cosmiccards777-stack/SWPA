@@ -4,6 +4,7 @@ import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem 
 import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
 import { stripeRequest, StripeApiError, isStripeConfigured } from '@/lib/stripe';
 import { encodeCartMetadata } from '@/lib/stripe-fulfilment';
+import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
 
 export const runtime = 'edge';
 
@@ -12,6 +13,14 @@ const clip = (v: unknown, n = 200) => String(v ?? '').trim().slice(0, n);
 
 export async function POST(req: Request) {
   try {
+    if (isStorePaused()) {
+      return NextResponse.json(
+        {
+          error: `Our UK printing suppliers are currently closed for the Christmas & New Year holiday break. Orders reopen automatically on ${STORE_REOPEN_LABEL}.`,
+        },
+        { status: 503 }
+      );
+    }
     if (!isStripeConfigured()) {
       return NextResponse.json(
         { error: 'Card payments are being set up and will be live shortly. Please try again soon.' },

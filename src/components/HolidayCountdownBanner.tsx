@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Clock, X, Calendar, Truck } from 'lucide-react';
+import { isStorePaused, STORE_REOPEN_TIMESTAMP } from '@/lib/store-status';
 
 // Exact 2026 Christmas cutoffs & supplier holiday break (GMT/UTC)
 const USA_CUTOFF = Date.UTC(2026, 11, 3, 23, 59, 59); // 3 Dec 2026, 11:59 PM GMT
@@ -19,6 +20,16 @@ interface Phase {
 
 function getPhase(now: number): Phase | null {
   if (now >= SUPPLIER_REOPEN) return null;
+
+  if (isStorePaused(now)) {
+    return {
+      badge: 'HOLIDAY BREAK — ORDERS PAUSED',
+      headline:
+        'Our UK printing suppliers are currently on their Christmas & New Year holiday break. Orders reopen 4 Jan 2027:',
+      target: STORE_REOPEN_TIMESTAMP,
+      subnote: 'Orders reopen 4 Jan',
+    };
+  }
 
   if (now < USA_CUTOFF) {
     return {

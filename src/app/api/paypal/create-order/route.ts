@@ -3,11 +3,20 @@ import { createPayPalOrder } from '@/lib/paypal';
 import { PRODUCTS } from '@/data/products';
 import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
 import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
+import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
 
 export const runtime = 'edge';
 
 export async function POST(req: Request) {
   try {
+    if (isStorePaused()) {
+      return NextResponse.json(
+        {
+          error: `Our UK printing suppliers are currently closed for the Christmas & New Year holiday break. Orders reopen automatically on ${STORE_REOPEN_LABEL}.`,
+        },
+        { status: 503 }
+      );
+    }
     const body = await req.json();
     const { items, countryCode: rawCountry, promoCode, supporterBoost: rawBoost, preferCard } = body;
 

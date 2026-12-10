@@ -6,6 +6,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PRODUCTS, getProductByHandle, ProductVariant } from '@/data/products';
+import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
 import { getCategory, CATEGORY_LABELS } from '@/data/collections';
 import { useCart } from '@/context/CartContext';
 import SizeGuideModal from '@/components/SizeGuideModal';
@@ -44,6 +45,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   // Exclusive Attendee-Only Access Gate (Dover 400 — "We Were There")
   const isDoverExclusive = product.handle === 'swpa-dover-400-exclusive-hoodie';
   const isSnood = product.handle === 'swpa-snood';
+  const storePaused = isStorePaused();
   const [accessInput, setAccessInput] = useState('');
   const [accessUnlocked, setAccessUnlocked] = useState(false);
   const [accessError, setAccessError] = useState('');
@@ -324,18 +326,38 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           )}
 
+          {/* Holiday Break — Orders Paused Notice */}
+          {storePaused && (
+            <div className="border-2 border-[#7f1d1d] bg-[#2a090d]/70 rounded-lg p-4 space-y-1.5 font-sans text-xs">
+              <div className="text-[#fca5a5] font-extrabold uppercase tracking-wider">
+                Orders Paused — Supplier Holiday Break
+              </div>
+              <p className="text-[#f3f4f6] leading-relaxed">
+                Our UK printing suppliers are currently closed for the Christmas &amp; New Year holiday break.
+                Ordering &amp; payments will reopen automatically on{' '}
+                <strong className="text-white">{STORE_REOPEN_LABEL}</strong>. Feel free to browse and join our VIP
+                Dispatch List below for 10% off when we reopen!
+              </p>
+            </div>
+          )}
+
           {/* Action Buttons */}
           <div className="space-y-3 pt-4">
             <button
               onClick={() => handleAddToCart(true)}
-              disabled={isDoverExclusive && !accessUnlocked}
+              disabled={storePaused || (isDoverExclusive && !accessUnlocked)}
               className={`w-full border-2 text-white font-bebas text-2xl tracking-wider uppercase py-3.5 rounded transition-all flex items-center justify-center gap-2 ${
-                isDoverExclusive && !accessUnlocked
+                storePaused || (isDoverExclusive && !accessUnlocked)
                   ? 'bg-[#1a1d21] border-[#373c44] text-[#6b7280] cursor-not-allowed'
                   : 'bg-[#272b32] hover:bg-[#343942] border-white'
               }`}
             >
-              {isDoverExclusive && !accessUnlocked ? (
+              {storePaused ? (
+                <>
+                  <Lock className="w-5 h-5" />
+                  <span>ORDERS PAUSED — REOPENS 4 JAN 2027</span>
+                </>
+              ) : isDoverExclusive && !accessUnlocked ? (
                 <>
                   <Lock className="w-5 h-5" />
                   <span>ENTER ATTENDEE CODE TO UNLOCK</span>
@@ -348,7 +370,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
               )}
             </button>
 
-            {(!isDoverExclusive || accessUnlocked) && (
+            {!storePaused && (!isDoverExclusive || accessUnlocked) && (
               <Link
                 href="/checkout"
                 onClick={() => handleAddToCart(false)}

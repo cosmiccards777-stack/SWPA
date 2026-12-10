@@ -6,6 +6,7 @@ import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-rea
 import { useCart } from '@/context/CartContext';
 import { PRODUCTS } from '@/data/products';
 import { calculateDiscounts } from '@/lib/promos';
+import { isStorePaused } from '@/lib/store-status';
 
 const STICKER_HANDLES = [
   'swpa-weatherproof-car-sticker-3-4in',
@@ -311,16 +312,33 @@ export default function CartDrawer() {
               </div>
 
               <div className="pt-2 space-y-2">
-                <Link
-                  href="/checkout"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
-                >
-                  <span>Proceed to Secure Checkout</span>
-                </Link>
-                <p className="text-[10px] text-center text-[#aeb2b8] font-sans">
-                  Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> — or Apple Pay / Google Pay (no account needed)
-                </p>
+                {isStorePaused() ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled
+                      className="w-full h-[48px] px-6 bg-[#23262c] text-[#9ca3af] border border-[#373c44] rounded-full flex items-center justify-center font-sans font-extrabold text-xs sm:text-sm tracking-wide uppercase cursor-not-allowed"
+                    >
+                      Orders Paused — Reopens 4 Jan 2027
+                    </button>
+                    <p className="text-[10px] text-center text-[#fca5a5] font-sans">
+                      Our UK printing suppliers are closed for the holiday break. Checkout reopens 4 Jan at 9am GMT.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/checkout"
+                      onClick={() => setIsDrawerOpen(false)}
+                      className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
+                    >
+                      <span>Proceed to Secure Checkout</span>
+                    </Link>
+                    <p className="text-[10px] text-center text-[#aeb2b8] font-sans">
+                      Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> — or Apple Pay / Google Pay (no account needed)
+                    </p>
+                  </>
+                )}
               </div>
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#737981]">
