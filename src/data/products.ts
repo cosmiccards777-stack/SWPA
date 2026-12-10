@@ -111,7 +111,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Dover 400 Exclusive Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+        "src": "/images/products/dover-400-hoodie-front.webp?v=4"
       },
       {
         "id": 8720003002,
@@ -143,7 +143,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -165,7 +165,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -187,7 +187,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -209,7 +209,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -231,7 +231,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -253,7 +253,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -275,7 +275,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -297,7 +297,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       },
       {
@@ -319,11 +319,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Dover 400 Exclusive Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "/images/products/dover-400-hoodie-front.webp?v=3"
+          "src": "/images/products/dover-400-hoodie-front.webp?v=4"
         }
       }
     ],
-    "featuredImage": "/images/products/dover-400-hoodie-front.webp?v=3",
+    "featuredImage": "/images/products/dover-400-hoodie-front.webp?v=4",
     "startingPrice": "44.99"
   },
   {
