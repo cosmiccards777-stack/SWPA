@@ -28,10 +28,68 @@ function checkAdminAuth(req: Request): NextResponse | null {
   return null;
 }
 
+function extractItems(o: any): any[] {
+  if (Array.isArray(o?.items)) return o.items;
+  if (o?.items?.item) return Array.isArray(o.items.item) ? o.items.item : [o.items.item];
+  return [];
+}
+
+function formatOrder(o: any) {
+  const rawItems = extractItems(o);
+  const sa = o?.shipping_address || o?.shippingAddress || {};
+  const sh = o?.shipping || {};
+  return {
+    inkId: o?.id ?? null,
+    externalId: o?.external_id || o?.externalId || null,
+    status: o?.status || null,
+    createdAt: o?.created_at || o?.date || null,
+    updatedAt: o?.updated_at || null,
+    inkTotal: o?.summary?.total || o?.total || null,
+    customer: `${sa?.firstName || ''} ${sa?.lastName || ''}`.trim() || null,
+    email: sa?.email || o?.email || null,
+    phone: sa?.phone1 || sa?.phone || null,
+    postcode: sa?.postcode || null,
+    trackingNumber: sh?.trackingNumber || o?.tracking_number || null,
+    trackingUrl: sh?.trackingUrl || o?.tracking_url || null,
+    shippingMethod: sh?.shippingMethod || null,
+    shippingRaw: sh,
+    items: rawItems.map((it: any) => ({
+      pn: it?.pn ?? null,
+      quantity: it?.quantity ?? null,
+      price: it?.price ?? null,
+      retailPrice: it?.retailPrice ?? null,
+      status: it?.status || null,
+      designs: it?.designs || null,
+      mockups: it?.mockups || null,
+    })),
+  };
+}
+
+async function fetchInkOrderById(orderId: string | number) {
+  const appId = (process.env.INKTHREADABLE_APP_ID || '').trim();
+  const apiKey = (process.env.INKTHREADABLE_API_KEY || '').trim();
+  if (!appId || !apiKey) return null;
+
+  const queryStr = `AppId=${encodeURIComponent(appId)}&ids=${encodeURIComponent(String(orderId))}&format=json`;
+  const signature = await sha1Hex(queryStr + apiKey);
+  const url = `https://www.inkthreadable.co.uk/api/orders.php?${queryStr}&Signature=${signature}`;
+
+  const res = await fetch(url, {
+    method: 'GET',
+    cache: 'no-store',
+    headers: { Accept: 'application/json', 'User-Agent': 'SWPAMerch-Admin/1.0' },
+  });
+  if (!res.ok) return null;
+  const data: any = await res.json();
+  const raw = Array.isArray(data?.orders) ? data.orders[0] : data?.order;
+  const order = raw?.order || raw;
+  return order ? formatOrder(order) : null;
+}
+
 /**
  * POST /api/admin/test-dover
  * Submits a safe UNPAID dry-run order (disableAutoPay: true) for the Dover 400 Hoodie (Front + Back only)
- * using the exact live Inkthreadable API client so you can inspect it in Inkthreadable with £0 charged.
+ * using the exact live Inkthreadable API client and immediately reads it back from Inkthreadable to verify designs.
  */
 export async function POST(req: Request) {
   const authError = checkAdminAuth(req);
@@ -65,6 +123,15 @@ export async function POST(req: Request) {
     ],
   });
 
+  let verifiedInkOrder: ReturnType<typeof formatOrder> | null = null;
+  if (result.success && result.inkthreadableOrderId) {
+    try {
+      verifiedInkOrder = await fetchInkOrderById(result.inkthreadableOrderId);
+    } catch {
+      verifiedInkOrder = null;
+    }
+  }
+
   return NextResponse.json({
     success: result.success,
     dryRun: true,
@@ -72,12 +139,14 @@ export async function POST(req: Request) {
     orderId,
     sentDesigns: PRODUCT_DESIGN_MAP['swpa-dover-400-exclusive-hoodie'],
     result,
+    verifiedInkOrder,
   });
 }
 
 /**
  * GET /api/admin/test-dover
- * Inspects live Inkthreadable statuses for all BB900-WHI Snood orders (paid/shipped/tracking/status).
+ * Inspects live Inkthreadable orders for all BB900-WHI Snood orders, all Dover 400 Hoodie orders,
+ * and any SWPA orders currently sitting in "Received" (unpaid) status.
  */
 export async function GET(req: Request) {
   const authError = checkAdminAuth(req);
@@ -103,43 +172,44 @@ export async function GET(req: Request) {
   try {
     data = JSON.parse(text);
   } catch {
-    return NextResponse.json({ error: `Non-JSON Inkthreadable response (${res.status})`, raw: text.slice(0, 300) }, { status: 502 });
+    return NextResponse.json(
+      { error: `Non-JSON Inkthreadable response (${res.status})`, raw: text.slice(0, 300) },
+      { status: 502 }
+    );
   }
 
   const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
-  const snoodOrders = rawOrders
+  const activeOrders = rawOrders
     .map((entry) => entry?.order || entry)
     .filter((o) => {
       if (!o || String(o?.deleted).toLowerCase() === 'true') return false;
-      const rawItems = Array.isArray(o?.items) ? o.items : o?.items?.item ? (Array.isArray(o.items.item) ? o.items.item : [o.items.item]) : [];
-      return rawItems.some((it: any) => String(it?.pn || '').toUpperCase().startsWith('BB900'));
+      const ext = String(o?.external_id || o?.externalId || '').toUpperCase();
+      if (ext.includes('-TEST-') || ext.includes('DRYRUN')) return false;
+      return true;
     })
-    .map((o) => {
-      const rawItems = Array.isArray(o?.items) ? o.items : o?.items?.item ? (Array.isArray(o.items.item) ? o.items.item : [o.items.item]) : [];
-      const sa = o?.shipping_address || o?.shippingAddress || {};
-      const sh = o?.shipping || {};
-      return {
-        inkId: o?.id,
-        externalId: o?.external_id || o?.externalId || null,
-        status: o?.status || null,
-        createdAt: o?.created_at || o?.date || null,
-        paidAt: o?.paid_at || o?.paid || null,
-        shippedAt: o?.shipped_at || o?.dispatched || null,
-        trackingNumber: sh?.trackingNumber || o?.tracking_number || null,
-        shippingMethod: sh?.shippingMethod || null,
-        customer: `${sa?.firstName || ''} ${sa?.lastName || ''}`.trim() || null,
-        items: rawItems.map((it: any) => ({
-          pn: it?.pn,
-          quantity: it?.quantity,
-          status: it?.status || null,
-          designs: it?.designs || null,
-        })),
-      };
-    });
+    .map(formatOrder);
+
+  const snoodOrders = activeOrders.filter((o) =>
+    o.items.some((it) => String(it.pn || '').toUpperCase().startsWith('BB900'))
+  );
+
+  const doverOrders = activeOrders.filter((o) =>
+    JSON.stringify(o.items).toLowerCase().includes('dover-400')
+  );
+
+  const unpaidReceivedOrders = activeOrders.filter(
+    (o) =>
+      String(o.externalId || '').toUpperCase().startsWith('SWPA-') &&
+      String(o.status || '').toLowerCase() === 'received'
+  );
 
   return NextResponse.json({
     success: true,
     snoodOrderCount: snoodOrders.length,
     snoodOrders,
+    doverOrderCount: doverOrders.length,
+    doverOrders,
+    unpaidReceivedCount: unpaidReceivedOrders.length,
+    unpaidReceivedOrders,
   });
 }
