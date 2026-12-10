@@ -222,7 +222,7 @@ function OrderSuccessContent() {
             THANK YOU FOR YOUR ORDER!
           </h1>
           <p className="text-xs sm:text-sm text-[#d1d5db] max-w-md mx-auto font-sans leading-relaxed">
-            Your payment was received and verified. Your order has been registered for production and tracked dispatch.
+            Your payment was received and verified. Your order has been registered for production and tracked dispatch (typical UK delivery: 3–7 working days).
           </p>
         </div>
 
@@ -269,6 +269,14 @@ function OrderSuccessContent() {
                     </div>
                   ))}
                 </div>
+                {order.items.some((it: any) => String(it?.title || '').toLowerCase().includes('snood')) && (
+                  <div className="mt-4 rounded-lg border border-amber-500/40 bg-amber-950/30 p-3 text-[11px] text-amber-100 leading-relaxed">
+                    <strong className="text-amber-300">Note on Your SWPA Snood:</strong> Dye-sublimation snoods take{' '}
+                    <strong className="text-white">5 working days</strong> to produce and dispatch from our{' '}
+                    <strong className="text-white">second supplier</strong>. If you also ordered hoodies or other items, your snood will arrive in{' '}
+                    <strong className="text-white">separate postage on a different day later</strong>.
+                  </div>
+                )}
               </div>
             )}
           </div>

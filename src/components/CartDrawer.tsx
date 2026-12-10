@@ -158,62 +158,74 @@ export default function CartDrawer() {
                 </button>
               </div>
             ) : (
-              items.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex gap-3 p-3 rounded-lg bg-[#181a1b] border border-[#2b2e33] relative"
-                >
-                  <div className="w-16 h-16 bg-[#08090a] rounded overflow-hidden flex-shrink-0">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
+              items.map((item) => {
+                const isSnood =
+                  item.handle === 'swpa-snood' ||
+                  item.title.toLowerCase().includes('snood') ||
+                  (item.sku || '').toUpperCase().startsWith('BB900');
 
-                  <div className="flex-1 flex flex-col justify-between">
-                    <div>
-                      <h4 className="text-xs font-bold text-white line-clamp-1 pr-6">{item.title}</h4>
-                      <div className="text-[11px] text-[#737981] mt-0.5 flex flex-wrap gap-2">
-                        {item.size && <span>Size: <strong className="text-gray-300">{item.size}</strong></span>}
-                        {item.color && <span>Colour: <strong className="text-gray-300">{item.color}</strong></span>}
+                return (
+                  <div key={item.id} className="space-y-1.5">
+                    <div className="flex gap-3 p-3 rounded-lg bg-[#181a1b] border border-[#2b2e33] relative">
+                      <div className="w-16 h-16 bg-[#08090a] rounded overflow-hidden flex-shrink-0">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
+
+                      <div className="flex-1 flex flex-col justify-between">
+                        <div>
+                          <h4 className="text-xs font-bold text-white line-clamp-1 pr-6">{item.title}</h4>
+                          <div className="text-[11px] text-[#737981] mt-0.5 flex flex-wrap gap-2">
+                            {item.size && <span>Size: <strong className="text-gray-300">{item.size}</strong></span>}
+                            {item.color && <span>Colour: <strong className="text-gray-300">{item.color}</strong></span>}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between mt-2">
+                          <div className="flex items-center border border-[#373b43] bg-[#0e1013] rounded">
+                            <button
+                              onClick={() => updateQuantity(item.id, -1)}
+                              className="px-2 py-0.5 hover:text-white text-gray-400"
+                            >
+                              <Minus className="w-3 h-3" />
+                            </button>
+                            <span className="text-xs font-bold px-2">{item.quantity}</span>
+                            <button
+                              onClick={() => updateQuantity(item.id, 1)}
+                              className="px-2 py-0.5 hover:text-white text-gray-400"
+                            >
+                              <Plus className="w-3 h-3" />
+                            </button>
+                          </div>
+
+                          <div className="text-right">
+                            <span className="text-xs font-black text-white">
+                              £{(item.price * item.quantity).toFixed(2)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() => removeFromCart(item.id)}
+                        className="absolute top-2.5 right-2.5 text-gray-500 hover:text-red-400 p-1"
+                        aria-label="Remove item"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
 
-                    <div className="flex items-center justify-between mt-2">
-                      <div className="flex items-center border border-[#373b43] bg-[#0e1013] rounded">
-                        <button
-                          onClick={() => updateQuantity(item.id, -1)}
-                          className="px-2 py-0.5 hover:text-white text-gray-400"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="text-xs font-bold px-2">{item.quantity}</span>
-                        <button
-                          onClick={() => updateQuantity(item.id, 1)}
-                          className="px-2 py-0.5 hover:text-white text-gray-400"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-
-                      <div className="text-right">
-                        <span className="text-xs font-black text-white">
-                          £{(item.price * item.quantity).toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
+                    {isSnood && (
+                      <p className="rounded border border-amber-500/35 bg-amber-950/25 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug font-sans">
+                        <strong className="text-amber-300">Separate postage (different day):</strong> 5-day dye-sublimation production from a second supplier — arrives separately from hoodies &amp; other items.
+                      </p>
+                    )}
                   </div>
-
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className="absolute top-2.5 right-2.5 text-gray-500 hover:text-red-400 p-1"
-                    aria-label="Remove item"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              ))
+                );
+              })
             )}
 
             {/* 1-Click Impulse Add-Ons (Zero Extra Shipping!) */}

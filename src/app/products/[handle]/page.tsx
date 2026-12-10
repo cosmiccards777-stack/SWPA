@@ -43,6 +43,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
 
   // Exclusive Attendee-Only Access Gate (Dover 400 — "We Were There")
   const isDoverExclusive = product.handle === 'swpa-dover-400-exclusive-hoodie';
+  const isSnood = product.handle === 'swpa-snood';
   const [accessInput, setAccessInput] = useState('');
   const [accessUnlocked, setAccessUnlocked] = useState(false);
   const [accessError, setAccessError] = useState('');
@@ -307,6 +308,22 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             </div>
           )}
 
+          {/* Snood Separate Postage & 5-Day Dye-Sublimation Notice */}
+          {isSnood && (
+            <div className="border border-amber-500/40 bg-amber-950/30 rounded-lg p-3.5 sm:p-4 space-y-1.5 font-sans text-xs">
+              <div className="flex items-center gap-2 text-amber-300 font-bold uppercase tracking-wider">
+                <Truck className="w-4 h-4 flex-shrink-0" />
+                <span>Separate Postage • 5-Day Dye-Sublimation Production</span>
+              </div>
+              <p className="text-[#e5e7eb] leading-relaxed">
+                Our SWPA Snoods are custom-made using full-coverage <strong className="text-white">dye sublimation</strong>, which takes{' '}
+                <strong className="text-white">5 working days</strong> to produce and ships from a{' '}
+                <strong className="text-white">second supplier</strong>. If ordered with hoodies or other items, your snood will arrive in{' '}
+                <strong className="text-white">separate postage on a different day later</strong> at no extra postage cost.
+              </p>
+            </div>
+          )}
+
           {/* Action Buttons */}
           <div className="space-y-3 pt-4">
             <button
@@ -362,7 +379,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
             <div className="flex items-start sm:items-center gap-2.5">
               <Truck className="w-4 h-4 text-white flex-shrink-0 mt-0.5 sm:mt-0" />
               <span className="leading-snug">
-                Fast Tracked Delivery — <strong className="text-emerald-400">FREE over £60 (UK orders only)</strong> • Tracked USA shipping at checkout
+                Tracked UK Delivery (<strong className="text-white">3–7 working days</strong>) — <strong className="text-emerald-400">FREE over £60 (UK orders only)</strong> • Tracked USA shipping at checkout
               </span>
             </div>
             <div className="flex items-start sm:items-center gap-2.5">

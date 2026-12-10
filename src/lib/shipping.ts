@@ -89,7 +89,7 @@ export function calculateShipping(params: {
       isFree,
       totalGrams,
       label: 'Tracked UK Shipping (Royal Mail 24)',
-      eta: '1–3 working days after dispatch',
+      eta: '3–7 working days (UK tracked)',
       inkthreadableMethod: 'recorded',
     };
   }

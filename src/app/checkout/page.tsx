@@ -519,32 +519,49 @@ function CheckoutContent() {
             </h2>
 
             {/* Item List */}
-            <div className="space-y-4 max-h-[350px] overflow-y-auto pr-2 scrollbar-thin">
-              {items.map((item) => (
-                <div key={item.id} className="flex gap-3 text-xs">
-                  <div className="w-16 h-16 rounded bg-[#0a0b0d] border border-[#2d3137] p-1 flex-shrink-0">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="font-bold text-white line-clamp-1">{item.title}</h4>
-                    <p className="text-[#aeb2b8] mt-0.5">
-                      {item.size && `Size: ${item.size}`}
-                      {item.size && item.color && ' • '}
-                      {item.color && `Colour: ${item.color}`}
-                    </p>
-                    <div className="flex justify-between items-center mt-1">
-                      <span className="text-[#c5c9cf]">Qty: {item.quantity}</span>
-                      <span className="text-white font-bold">
-                        £{(item.price * item.quantity).toFixed(2)}
-                      </span>
+            <div className="space-y-4 max-h-[380px] overflow-y-auto pr-2 scrollbar-thin">
+              {items.map((item) => {
+                const isSnood =
+                  item.handle === 'swpa-snood' ||
+                  item.title.toLowerCase().includes('snood') ||
+                  (item.sku || '').toUpperCase().startsWith('BB900');
+
+                return (
+                  <div key={item.id} className="space-y-2">
+                    <div className="flex gap-3 text-xs">
+                      <div className="w-16 h-16 rounded bg-[#0a0b0d] border border-[#2d3137] p-1 flex-shrink-0">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-white line-clamp-1">{item.title}</h4>
+                        <p className="text-[#aeb2b8] mt-0.5">
+                          {item.size && `Size: ${item.size}`}
+                          {item.size && item.color && ' • '}
+                          {item.color && `Colour: ${item.color}`}
+                        </p>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-[#c5c9cf]">Qty: {item.quantity}</span>
+                          <span className="text-white font-bold">
+                            £{(item.price * item.quantity).toFixed(2)}
+                          </span>
+                        </div>
+                      </div>
                     </div>
+
+                    {isSnood && (
+                      <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] text-amber-100 leading-relaxed font-sans">
+                        <strong className="text-amber-300">Separate Postage (Arrives on a Different Day):</strong>{' '}
+                        Dye-sublimation snoods take <strong className="text-white">5 working days</strong> to produce and ship from a{' '}
+                        <strong className="text-white">second supplier</strong>, so this will arrive separately on a later day to hoodies and other items (no extra postage charged).
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Promo / Ambassador Code */}
@@ -636,7 +653,7 @@ function CheckoutContent() {
               <p>
                 {countryCode === 'US'
                   ? 'Your order is printed in the UK and dispatched tracked to the United States.'
-                  : 'Your order is printed, hand-finished, and dispatched tracked across the UK.'}
+                  : 'Your order is printed, hand-finished, and dispatched tracked across the UK (typical UK delivery: 3–7 working days).'}
               </p>
             </div>
           </div>

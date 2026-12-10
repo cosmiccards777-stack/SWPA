@@ -105,6 +105,15 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
     )
     .join('');
 
+  const hasSnood = params.items.some((item) => String(item.title || '').toLowerCase().includes('snood'));
+  const snoodNoticeHtml = hasSnood
+    ? `
+          <div style="background-color: #291d0a; border: 1px solid #92400e; border-radius: 8px; padding: 16px; margin-bottom: 24px; font-size: 13px; color: #fde68a; line-height: 1.6;">
+            <strong style="color: #fbbf24; display: block; margin-bottom: 4px; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">Separate Postage Notice — SWPA Snood</strong>
+            Custom dye-sublimation snoods take <strong style="color: #ffffff;">5 working days</strong> to produce and ship from our <strong style="color: #ffffff;">second supplier</strong>. If you ordered hoodies or other items too, your snood will arrive in <strong style="color: #ffffff;">separate postage on a different day later</strong> at no extra cost.
+          </div>`
+    : '';
+
   const html = `
     <!DOCTYPE html>
     <html>
@@ -126,7 +135,7 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
             </span>
             <h2 style="font-size: 22px; color: #ffffff; margin: 0 0 12px 0;">Thank you for your order, ${params.customerName}!</h2>
             <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0;">
-              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> has been received and securely paid. Your gear is now registered for premium UK printing and tracked dispatch.
+              Your order <strong style="color: #ffffff;">#${params.orderNumber}</strong> has been received and securely paid. Your gear is now registered for premium UK printing and tracked dispatch (typical UK delivery: <strong style="color: #ffffff;">3–7 working days</strong>).
             </p>
           </div>
 
@@ -150,6 +159,8 @@ export async function sendOrderConfirmationEmail(params: OrderConfirmationEmailP
               <span style="font-size: 20px; font-weight: 900; color: #ffffff; margin-left: auto;">£${Number(params.total).toFixed(2)}</span>
             </div>
           </div>
+
+          ${snoodNoticeHtml}
 
           <div style="background-color: #0d0e11; border: 1px solid #23272f; border-radius: 8px; padding: 16px; margin-bottom: 28px; font-size: 13px;">
             <strong style="color: #ffffff; display: block; margin-bottom: 4px; text-transform: uppercase; font-size: 11px; letter-spacing: 1px;">Delivery Address:</strong>

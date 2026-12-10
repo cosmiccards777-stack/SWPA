@@ -13,7 +13,7 @@ export default function Footer() {
             <Truck className="w-6 h-6 text-white flex-shrink-0" />
             <div>
               <div className="text-white font-bold uppercase text-xs font-sans">Free Delivery Over £60 (UK Only)</div>
-              <div className="text-[11px] text-[#c5c9cf]">£4.99 UK under £60 • Tracked USA shipping at checkout</div>
+              <div className="text-[11px] text-[#c5c9cf]">£4.99 UK under £60 • 3–7 working days UK delivery • Tracked USA shipping</div>
             </div>
           </div>
           <div className="flex items-center justify-center sm:justify-start gap-3">
@@ -116,7 +116,7 @@ export default function Footer() {
               PAYMENT & FULFILLMENT
             </h4>
             <p className="text-xs text-[#ffffff] font-medium mb-3 leading-relaxed font-sans">
-              We process payments securely via Stripe (Visa, Mastercard, Amex, Apple Pay &amp; Google Pay). Every order is prepared and printed with premium garments and tracked UK dispatch.
+              We process payments securely via Stripe (Visa, Mastercard, Amex, Apple Pay &amp; Google Pay). Every order is prepared and printed with premium garments and tracked UK delivery (3–7 working days). Dye-sublimation snoods take 5 working days to produce and dispatch in separate postage from a second supplier.
             </p>
             <div className="inline-flex items-center gap-2 bg-[#181a1b] border-2 border-[#373c44] px-3.5 py-2 rounded text-xs text-white font-bold">
               <span className="text-emerald-400 font-black tracking-wide">Stripe</span>
