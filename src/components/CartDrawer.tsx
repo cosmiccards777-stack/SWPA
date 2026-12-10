@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -87,23 +87,32 @@ export default function CartDrawer() {
     }
   };
 
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isDrawerOpen]);
+
   if (!isDrawerOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div className="fixed inset-0 z-50 h-[100dvh] overflow-hidden">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
         onClick={() => setIsDrawerOpen(false)}
       />
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#111315] border-l border-[#2b2e33] text-white flex flex-col shadow-2xl">
+      <div className="fixed inset-y-0 right-0 w-full sm:max-w-md h-[100dvh] flex">
+        <div className="w-full h-full bg-[#111315] sm:border-l border-[#2b2e33] text-white flex flex-col shadow-2xl">
           {/* Top Patriot Ribbon Accent */}
-          <div className="swpa-patriot-accent w-full" />
+          <div className="swpa-patriot-accent w-full shrink-0" />
 
           {/* Header */}
-          <div className="p-4 border-b border-[#23262a] flex items-center justify-between bg-[#181a1b]">
+          <div className="shrink-0 p-3.5 sm:p-4 border-b border-[#23262a] flex items-center justify-between bg-[#181a1b]">
             <div className="flex items-center gap-2">
               <h2 className="text-base font-black uppercase tracking-wider font-display">Your Cart</h2>
               <span className="text-xs bg-white text-black font-extrabold px-2 py-0.5 rounded">
@@ -112,14 +121,15 @@ export default function CartDrawer() {
             </div>
             <button
               onClick={() => setIsDrawerOpen(false)}
-              className="p-1.5 text-gray-400 hover:text-white rounded hover:bg-[#202326] transition-colors"
+              className="p-2 text-gray-300 hover:text-white rounded-lg hover:bg-[#202326] transition-colors"
+              aria-label="Close cart"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Free shipping progress bar */}
-          <div className="bg-[#141618] px-4 py-3 border-b border-[#23262a]">
+          <div className="shrink-0 bg-[#141618] px-3.5 sm:px-4 py-2.5 sm:py-3 border-b border-[#23262a]">
             <div className="flex items-center justify-between text-xs mb-1.5 font-medium">
               <span className="flex items-center gap-1.5 text-gray-300">
                 <Truck className="w-4 h-4 text-white" />
@@ -146,7 +156,7 @@ export default function CartDrawer() {
           </div>
 
           {/* Item List */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-4 space-y-3">
             {items.length === 0 ? (
               <div className="text-center py-16 space-y-3">
                 <p className="text-sm font-bold text-gray-300 uppercase">Your cart is empty</p>
@@ -276,7 +286,7 @@ export default function CartDrawer() {
 
           {/* Footer & Checkout */}
           {items.length > 0 && (
-            <div className="p-4 border-t border-[#23262a] bg-[#141618] space-y-3">
+            <div className="shrink-0 p-3.5 sm:p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#23262a] bg-[#141618] space-y-2.5">
               <div className="space-y-1 text-xs">
                 <div className="flex justify-between text-gray-400">
                   <span>Subtotal</span>

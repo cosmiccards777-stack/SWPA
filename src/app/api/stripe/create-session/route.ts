@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { findPurchasableProductById } from '@/data/products';
+import { PRODUCTS } from '@/data/products';
 import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem } from '@/lib/shipping';
 import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
 import { stripeRequest, StripeApiError, isStripeConfigured } from '@/lib/stripe';
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       if (!quantity || quantity < 1 || quantity > 50) {
         return NextResponse.json({ error: 'Invalid item quantity' }, { status: 400 });
       }
-      const product = findPurchasableProductById(Number(item.productId));
+      const product = PRODUCTS.find((p) => p.id === Number(item.productId));
       const variant = product?.variants.find((v) => v.id === Number(item.variantId));
       if (!product || !variant) {
         return NextResponse.json(

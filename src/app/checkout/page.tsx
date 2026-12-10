@@ -23,6 +23,9 @@ import {
   Tag,
   HeartHandshake,
   CreditCard,
+  ChevronDown,
+  ChevronUp,
+  ShoppingBag,
 } from 'lucide-react';
 
 function CheckoutContent() {
@@ -38,6 +41,7 @@ function CheckoutContent() {
   const [promoError, setPromoError] = useState<string | null>(null);
   const [supporterBoost, setSupporterBoost] = useState<number>(0);
   const [referralCode, setReferralCode] = useState<string | null>(null);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -214,38 +218,212 @@ function CheckoutContent() {
     );
   }
 
+  const totalItemCount = items.reduce((s, i) => s + i.quantity, 0);
+
+  const renderOrderSummaryContent = () => (
+    <>
+      {/* Item List */}
+      <div className="space-y-4 max-h-[340px] overflow-y-auto pr-1 scrollbar-thin">
+        {items.map((item) => {
+          const isSnood =
+            item.handle === 'swpa-snood' ||
+            item.title.toLowerCase().includes('snood') ||
+            (item.sku || '').toUpperCase().startsWith('BB900');
+
+          return (
+            <div key={item.id} className="space-y-2">
+              <div className="flex gap-3 text-xs">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded bg-[#0a0b0d] border border-[#2d3137] p-1 flex-shrink-0">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-bold text-white line-clamp-1">{item.title}</h4>
+                  <p className="text-[#aeb2b8] mt-0.5 truncate">
+                    {item.size && `Size: ${item.size}`}
+                    {item.size && item.color && ' • '}
+                    {item.color && `Colour: ${item.color}`}
+                  </p>
+                  <div className="flex justify-between items-center mt-1">
+                    <span className="text-[#c5c9cf]">Qty: {item.quantity}</span>
+                    <span className="text-white font-bold">
+                      £{(item.price * item.quantity).toFixed(2)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {isSnood && (
+                <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] text-amber-100 leading-relaxed font-sans">
+                  <strong className="text-amber-300">Separate Postage (Arrives on a Different Day):</strong>{' '}
+                  Dye-sublimation snoods take <strong className="text-white">5 working days</strong> to produce and ship from a{' '}
+                  <strong className="text-white">second supplier</strong>, so this will arrive separately on a later day to hoodies and other items (no extra postage charged).
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Promo / Ambassador Code */}
+      <div className="border-t border-[#2d3137] pt-4 space-y-2">
+        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans flex items-center gap-1.5">
+          <Tag className="w-3.5 h-3.5" />
+          <span>Promo or Supporter Code</span>
+        </label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            value={promoInput}
+            onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+            placeholder="e.g. WELCOME10 or STEEL10"
+            className="flex-1 min-w-0 bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2.5 text-base sm:text-xs text-white placeholder-gray-500 font-mono uppercase focus:outline-none focus:border-white"
+          />
+          <button
+            type="button"
+            onClick={handleApplyPromo}
+            className="px-4 py-2.5 rounded bg-[#23272f] hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider border border-[#454a52] transition-colors font-sans shrink-0"
+          >
+            Apply
+          </button>
+        </div>
+        {promoError && <p className="text-[11px] text-red-400 font-sans">{promoError}</p>}
+        {discounts.promoCode && (
+          <div className="flex items-center justify-between text-[11px] text-emerald-400 font-sans font-semibold">
+            <span>✓ {discounts.promoCode} applied ({discounts.promoLabel})</span>
+            <button
+              type="button"
+              onClick={() => {
+                setAppliedPromo(null);
+                setPromoInput('');
+                try { localStorage.removeItem('swpa_promo_code'); } catch {}
+              }}
+              className="text-gray-400 hover:text-white underline"
+            >
+              Remove
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Calculations */}
+      <div className="border-t border-[#2d3137] pt-4 space-y-2 text-xs font-sans">
+        <div className="flex justify-between text-[#c5c9cf]">
+          <span>Items Subtotal:</span>
+          <span className="text-white font-bold">£{subtotal.toFixed(2)}</span>
+        </div>
+        {discounts.bundleDiscount > 0 && (
+          <div className="flex justify-between text-emerald-400 font-semibold">
+            <span>{discounts.bundleLabels.join(' + ')}:</span>
+            <span>-£{discounts.bundleDiscount.toFixed(2)}</span>
+          </div>
+        )}
+        {discounts.promoDiscount > 0 && (
+          <div className="flex justify-between text-emerald-400 font-semibold">
+            <span>Promo ({discounts.promoCode}):</span>
+            <span>-£{discounts.promoDiscount.toFixed(2)}</span>
+          </div>
+        )}
+        {supporterBoost > 0 && (
+          <div className="flex justify-between text-emerald-300 font-semibold">
+            <span>SWPA Supporter Boost:</span>
+            <span>+£{supporterBoost.toFixed(2)}</span>
+          </div>
+        )}
+        <div className="flex justify-between text-[#c5c9cf] gap-2">
+          <span>{shippingQuote.label}:</span>
+          <span className={`font-bold shrink-0 ${shippingQuote.isFree ? 'text-emerald-400' : 'text-white'}`}>
+            {shippingQuote.isFree ? 'FREE' : `£${activeShippingFee.toFixed(2)}`}
+          </span>
+        </div>
+        <div className="text-[11px] text-[#8f959d] flex justify-between gap-2">
+          <span>Estimated delivery:</span>
+          <span className="text-right">{shippingQuote.eta}</span>
+        </div>
+        <div className="border-t border-[#2d3137] pt-3 flex justify-between items-baseline">
+          <span className="text-sm font-bold text-white uppercase">Total Due (GBP):</span>
+          <span className="text-3xl font-normal text-white font-bebas">
+            £{activeTotalPrice.toFixed(2)}
+          </span>
+        </div>
+      </div>
+
+      {/* Stand with Steel pledge */}
+      <div className="rounded-lg bg-[#0c0d10] border border-[#2d3137] p-3 text-[11px] text-[#c5c9cf] space-y-1">
+        <span className="text-white font-bold block uppercase font-sans">Stand With Steel</span>
+        <p>
+          {countryCode === 'US'
+            ? 'Your order is printed in the UK and dispatched tracked to the United States.'
+            : 'Your order is printed, hand-finished, and dispatched tracked across the UK (typical UK delivery: 3–7 working days).'}
+        </p>
+      </div>
+    </>
+  );
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-      <div className="mb-8">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-6 sm:py-12 overflow-x-hidden">
+      <div className="mb-5 sm:mb-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c5c9cf] hover:text-white transition-colors mb-3 uppercase font-sans"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c5c9cf] hover:text-white transition-colors mb-2.5 uppercase font-sans"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Continue Shopping</span>
         </Link>
-        <h1 className="text-4xl sm:text-5xl font-normal text-white uppercase font-bebas tracking-wide">
+        <h1 className="text-3xl sm:text-5xl font-normal text-white uppercase font-bebas tracking-wide leading-none">
           EXPRESS SECURE CHECKOUT
         </h1>
-        <p className="text-xs font-semibold text-[#ffffff] mt-1 font-sans">
+        <p className="text-xs font-semibold text-[#c5c9cf] mt-1 font-sans">
           Pay securely by Debit/Credit Card, Apple Pay or Google Pay. Tracked dispatch to the UK &amp; USA.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      {/* Mobile Collapsible Order Summary Bar (visible on phones/tablets) */}
+      <div className="lg:hidden mb-5 bg-[#141618] border-2 border-[#33373e] rounded-xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setMobileSummaryOpen((prev) => !prev)}
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left bg-[#181b1f] active:bg-[#1e2228] transition-colors"
+        >
+          <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white font-sans min-w-0">
+            <ShoppingBag className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span className="truncate">
+              {mobileSummaryOpen ? 'Hide' : 'Show'} Order Summary ({totalItemCount} {totalItemCount === 1 ? 'item' : 'items'})
+            </span>
+          </span>
+          <span className="flex items-center gap-2 shrink-0">
+            <span className="font-bebas text-2xl text-white leading-none">£{activeTotalPrice.toFixed(2)}</span>
+            {mobileSummaryOpen ? (
+              <ChevronUp className="w-4 h-4 text-[#c5c9cf]" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-[#c5c9cf]" />
+            )}
+          </span>
+        </button>
+        {mobileSummaryOpen && (
+          <div className="p-4 border-t border-[#2d3137] space-y-5">
+            {renderOrderSummaryContent()}
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
         {/* Shipping Form */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="bg-[#141618] border-2 border-[#33373e] rounded-xl p-6 sm:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#2d3137] pb-4">
-              <h2 className="text-2xl font-normal text-white uppercase tracking-wider font-bebas flex items-center gap-2">
-                <Truck className="w-5 h-5 text-white" />
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+          <div className="bg-[#141618] border-2 border-[#33373e] rounded-xl p-4 sm:p-8 space-y-5 sm:space-y-6">
+            <div className="flex items-center justify-between gap-2 border-b border-[#2d3137] pb-3.5 sm:pb-4">
+              <h2 className="text-xl sm:text-2xl font-normal text-white uppercase tracking-wider font-bebas flex items-center gap-2">
+                <Truck className="w-5 h-5 text-white shrink-0" />
                 <span>1. DELIVERY ADDRESS ({countryCode === 'GB' ? 'UK' : 'USA'})</span>
               </h2>
-              <span className="text-xs font-bold text-[#c5c9cf] uppercase">* Required</span>
+              <span className="text-[11px] font-bold text-[#c5c9cf] uppercase shrink-0">* Required</span>
             </div>
 
             {errorMessage && (
-              <div className="p-4 rounded bg-red-950/80 border border-red-600 flex items-start gap-3 text-white text-xs font-bold">
+              <div className="p-3.5 rounded bg-red-950/80 border border-red-600 flex items-start gap-2.5 text-white text-xs font-bold">
                 <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
@@ -258,32 +436,32 @@ function CheckoutContent() {
                   <Globe className="w-3.5 h-3.5 text-[#c5c9cf]" />
                   <span>Delivery Country *</span>
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setCountryCode('GB')}
-                    className={`px-4 py-3 rounded border text-left transition-all ${
+                    className={`px-3 py-2.5 sm:px-4 sm:py-3 rounded border text-left transition-all ${
                       countryCode === 'GB'
                         ? 'bg-white text-black border-white font-black'
                         : 'bg-[#0a0b0d] text-white border-[#454a52] hover:border-white font-semibold'
                     }`}
                   >
                     <span className="block text-xs uppercase tracking-wider">United Kingdom</span>
-                    <span className={`block text-[10px] mt-0.5 ${countryCode === 'GB' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
+                    <span className={`block text-[10px] mt-0.5 leading-snug ${countryCode === 'GB' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
                       FREE over £60 • £4.99 under £60
                     </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setCountryCode('US')}
-                    className={`px-4 py-3 rounded border text-left transition-all ${
+                    className={`px-3 py-2.5 sm:px-4 sm:py-3 rounded border text-left transition-all ${
                       countryCode === 'US'
                         ? 'bg-white text-black border-white font-black'
                         : 'bg-[#0a0b0d] text-white border-[#454a52] hover:border-white font-semibold'
                     }`}
                   >
                     <span className="block text-xs uppercase tracking-wider">United States</span>
-                    <span className={`block text-[10px] mt-0.5 ${countryCode === 'US' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
+                    <span className={`block text-[10px] mt-0.5 leading-snug ${countryCode === 'US' ? 'text-gray-700' : 'text-[#aeb2b8]'}`}>
                       Tracked UK→US • From £11.99
                     </span>
                   </button>
@@ -294,7 +472,7 @@ function CheckoutContent() {
                   </p>
                 )}
                 {Date.now() < Date.UTC(2027, 0, 4, 9, 0, 0) && (
-                  <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2">
+                  <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2 leading-relaxed">
                     <strong className="text-white">Christmas 2026 Dispatch:</strong>{' '}
                     {countryCode === 'US'
                       ? 'Last order date for USA Christmas delivery is 3rd December (11:59pm GMT).'
@@ -310,10 +488,11 @@ function CheckoutContent() {
                 <input
                   type="text"
                   required
+                  autoComplete="name"
                   placeholder="e.g. John Smith"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                 />
               </div>
 
@@ -325,10 +504,11 @@ function CheckoutContent() {
                   <input
                     type="email"
                     required
+                    autoComplete="email"
                     placeholder="john@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                   />
                 </div>
                 <div>
@@ -337,10 +517,11 @@ function CheckoutContent() {
                   </label>
                   <input
                     type="tel"
+                    autoComplete="tel"
                     placeholder="07123 456789"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                   />
                 </div>
               </div>
@@ -352,10 +533,11 @@ function CheckoutContent() {
                 <input
                   type="text"
                   required
+                  autoComplete="address-line1"
                   placeholder="House number and street name"
                   value={formData.address1}
                   onChange={(e) => setFormData({ ...formData, address1: e.target.value })}
-                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                 />
               </div>
 
@@ -365,14 +547,15 @@ function CheckoutContent() {
                 </label>
                 <input
                   type="text"
+                  autoComplete="address-line2"
                   placeholder="Apartment, suite, unit, etc."
                   value={formData.address2}
                   onChange={(e) => setFormData({ ...formData, address2: e.target.value })}
-                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                  className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                 />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-white font-bold uppercase tracking-wider mb-1">
                     Town / City *
@@ -380,10 +563,11 @@ function CheckoutContent() {
                   <input
                     type="text"
                     required
+                    autoComplete="address-level2"
                     placeholder="City"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                   />
                 </div>
                 <div>
@@ -393,10 +577,11 @@ function CheckoutContent() {
                   <input
                     type="text"
                     required={countryCode === 'US'}
+                    autoComplete="address-level1"
                     placeholder={countryCode === 'US' ? 'e.g. TX, FL, NY' : 'County'}
                     value={formData.county}
                     onChange={(e) => setFormData({ ...formData, county: e.target.value })}
-                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                   />
                 </div>
                 <div className="col-span-2 sm:col-span-1">
@@ -406,10 +591,11 @@ function CheckoutContent() {
                   <input
                     type="text"
                     required
+                    autoComplete="postal-code"
                     placeholder={countryCode === 'US' ? 'e.g. 10001' : 'e.g. SW1A 1AA'}
                     value={formData.postcode}
                     onChange={(e) => setFormData({ ...formData, postcode: e.target.value })}
-                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-4 py-3 text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
+                    className="w-full bg-[#0a0b0d] border border-[#454a52] rounded px-3.5 py-3 text-base sm:text-sm text-white placeholder-gray-500 font-medium focus:outline-none focus:border-white"
                   />
                 </div>
               </div>
@@ -417,7 +603,7 @@ function CheckoutContent() {
           </div>
 
           {/* Payment Section */}
-          <div className="bg-[#141618] border-2 border-[#33373e] rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="bg-[#141618] border-2 border-[#33373e] rounded-xl p-4 sm:p-8 space-y-5 sm:space-y-6">
             <div className="flex items-center justify-between border-b border-[#2d3137] pb-4">
               <h2 className="text-2xl font-normal text-white uppercase tracking-wider font-bebas flex items-center gap-2">
                 <Lock className="w-5 h-5 text-white" />
@@ -511,151 +697,13 @@ function CheckoutContent() {
           </div>
         </div>
 
-        {/* Order Summary */}
-        <div className="lg:col-span-5">
+        {/* Order Summary (Desktop sticky sidebar — mobile uses collapsible bar above) */}
+        <div className="hidden lg:block lg:col-span-5">
           <div className="bg-[#141618] border-2 border-[#33373e] rounded-xl p-6 sm:p-8 space-y-6 sticky top-28">
             <h2 className="text-2xl font-normal text-white uppercase tracking-wider font-bebas border-b border-[#2d3137] pb-4">
               ORDER SUMMARY
             </h2>
-
-            {/* Item List */}
-            <div className="space-y-4 max-h-[380px] overflow-y-auto pr-2 scrollbar-thin">
-              {items.map((item) => {
-                const isSnood =
-                  item.handle === 'swpa-snood' ||
-                  item.title.toLowerCase().includes('snood') ||
-                  (item.sku || '').toUpperCase().startsWith('BB900');
-
-                return (
-                  <div key={item.id} className="space-y-2">
-                    <div className="flex gap-3 text-xs">
-                      <div className="w-16 h-16 rounded bg-[#0a0b0d] border border-[#2d3137] p-1 flex-shrink-0">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-bold text-white line-clamp-1">{item.title}</h4>
-                        <p className="text-[#aeb2b8] mt-0.5">
-                          {item.size && `Size: ${item.size}`}
-                          {item.size && item.color && ' • '}
-                          {item.color && `Colour: ${item.color}`}
-                        </p>
-                        <div className="flex justify-between items-center mt-1">
-                          <span className="text-[#c5c9cf]">Qty: {item.quantity}</span>
-                          <span className="text-white font-bold">
-                            £{(item.price * item.quantity).toFixed(2)}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {isSnood && (
-                      <div className="rounded-lg border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] text-amber-100 leading-relaxed font-sans">
-                        <strong className="text-amber-300">Separate Postage (Arrives on a Different Day):</strong>{' '}
-                        Dye-sublimation snoods take <strong className="text-white">5 working days</strong> to produce and ship from a{' '}
-                        <strong className="text-white">second supplier</strong>, so this will arrive separately on a later day to hoodies and other items (no extra postage charged).
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Promo / Ambassador Code */}
-            <div className="border-t border-[#2d3137] pt-4 space-y-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5" />
-                <span>Promo or Supporter Code</span>
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={promoInput}
-                  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                  placeholder="e.g. WELCOME10 or STEEL10"
-                  className="flex-1 bg-[#0a0b0d] border border-[#454a52] rounded px-3 py-2 text-xs text-white placeholder-gray-500 font-mono uppercase focus:outline-none focus:border-white"
-                />
-                <button
-                  type="button"
-                  onClick={handleApplyPromo}
-                  className="px-4 py-2 rounded bg-[#23272f] hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider border border-[#454a52] transition-colors font-sans"
-                >
-                  Apply
-                </button>
-              </div>
-              {promoError && <p className="text-[11px] text-red-400 font-sans">{promoError}</p>}
-              {discounts.promoCode && (
-                <div className="flex items-center justify-between text-[11px] text-emerald-400 font-sans font-semibold">
-                  <span>✓ {discounts.promoCode} applied ({discounts.promoLabel})</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAppliedPromo(null);
-                      setPromoInput('');
-                      try { localStorage.removeItem('swpa_promo_code'); } catch {}
-                    }}
-                    className="text-gray-400 hover:text-white underline"
-                  >
-                    Remove
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Calculations */}
-            <div className="border-t border-[#2d3137] pt-4 space-y-2 text-xs font-sans">
-              <div className="flex justify-between text-[#c5c9cf]">
-                <span>Items Subtotal:</span>
-                <span className="text-white font-bold">£{subtotal.toFixed(2)}</span>
-              </div>
-              {discounts.bundleDiscount > 0 && (
-                <div className="flex justify-between text-emerald-400 font-semibold">
-                  <span>{discounts.bundleLabels.join(' + ')}:</span>
-                  <span>-£{discounts.bundleDiscount.toFixed(2)}</span>
-                </div>
-              )}
-              {discounts.promoDiscount > 0 && (
-                <div className="flex justify-between text-emerald-400 font-semibold">
-                  <span>Promo ({discounts.promoCode}):</span>
-                  <span>-£{discounts.promoDiscount.toFixed(2)}</span>
-                </div>
-              )}
-              {supporterBoost > 0 && (
-                <div className="flex justify-between text-emerald-300 font-semibold">
-                  <span>SWPA Supporter Boost:</span>
-                  <span>+£{supporterBoost.toFixed(2)}</span>
-                </div>
-              )}
-              <div className="flex justify-between text-[#c5c9cf]">
-                <span>{shippingQuote.label}:</span>
-                <span className={`font-bold ${shippingQuote.isFree ? 'text-emerald-400' : 'text-white'}`}>
-                  {shippingQuote.isFree ? 'FREE' : `£${activeShippingFee.toFixed(2)}`}
-                </span>
-              </div>
-              <div className="text-[11px] text-[#8f959d] flex justify-between">
-                <span>Estimated delivery:</span>
-                <span>{shippingQuote.eta}</span>
-              </div>
-              <div className="border-t border-[#2d3137] pt-3 flex justify-between items-baseline">
-                <span className="text-sm font-bold text-white uppercase">Total Due (GBP):</span>
-                <span className="text-3xl font-normal text-white font-bebas">
-                  £{activeTotalPrice.toFixed(2)}
-                </span>
-              </div>
-            </div>
-
-            {/* Stand with Steel pledge */}
-            <div className="rounded-lg bg-[#0c0d10] border border-[#2d3137] p-3 text-[11px] text-[#c5c9cf] space-y-1">
-              <span className="text-white font-bold block uppercase font-sans">Stand With Steel</span>
-              <p>
-                {countryCode === 'US'
-                  ? 'Your order is printed in the UK and dispatched tracked to the United States.'
-                  : 'Your order is printed, hand-finished, and dispatched tracked across the UK (typical UK delivery: 3–7 working days).'}
-              </p>
-            </div>
+            {renderOrderSummaryContent()}
           </div>
         </div>
       </div>

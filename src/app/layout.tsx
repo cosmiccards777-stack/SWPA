@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import { Inter, Bebas_Neue } from 'next/font/google';
 import './globals.css';
@@ -23,6 +23,12 @@ const bebasNeue = Bebas_Neue({
   variable: '--font-bebas',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -80,7 +86,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${bebasNeue.variable}`}>
+    <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${bebasNeue.variable}`}>
       <head>
         <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://checkout.stripe.com" />
@@ -88,12 +94,12 @@ export default function RootLayout({
         <script defer src="https://clearrank.uk/t.js" data-site="swpamerch.uk" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(SITE_JSON_LD) }} />
       </head>
-      <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased selection:bg-[#d71920] selection:text-white">
+      <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased overflow-x-hidden selection:bg-[#d71920] selection:text-white">
         <CartProvider>
           <ReferralCapture />
           <Header />
           <CartDrawer />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full overflow-x-hidden">{children}</main>
           <VipSignup />
           <Footer />
         </CartProvider>

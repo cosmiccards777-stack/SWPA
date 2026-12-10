@@ -82,9 +82,7 @@ export function calculateShipping(params: {
   const totalGrams = itemsGrams > 0 ? itemsGrams + 25 : 0; // +25g mailer bag buffer
 
   if (countryCode === 'GB') {
-    const isInternalReplacementOnly =
-      items.length > 0 && items.every((it) => it.handle === 'swpa-dover-400-replacement');
-    const isFree = isInternalReplacementOnly || subtotal >= UK_FREE_SHIPPING_THRESHOLD || subtotal <= 0;
+    const isFree = subtotal >= UK_FREE_SHIPPING_THRESHOLD || subtotal <= 0;
     return {
       countryCode: 'GB',
       cost: isFree ? 0.0 : UK_STANDARD_SHIPPING_FEE,
