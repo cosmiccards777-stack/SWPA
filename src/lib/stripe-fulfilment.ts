@@ -1,4 +1,4 @@
-import { PRODUCTS } from '@/data/products';
+import { findPurchasableProductById } from '@/data/products';
 import { submitOrderToInkthreadable } from '@/lib/inkthreadable';
 import {
   sendOrderConfirmationEmail,
@@ -75,7 +75,7 @@ export function buildOrderFromSession(session: any): StripeOrderSummary {
   const discountable: DiscountableItem[] = [];
 
   for (const line of cart) {
-    const product = PRODUCTS.find((p) => p.id === line.productId);
+    const product = findPurchasableProductById(line.productId);
     const variant = product?.variants.find((v) => v.id === line.variantId);
     if (!product || !variant) continue;
     const quantity = Math.min(50, Math.max(1, Math.floor(line.quantity)));

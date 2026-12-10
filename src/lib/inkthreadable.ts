@@ -56,6 +56,10 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/dover-400-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/dover-400-back.png` },
   ],
+  'swpa-dover-400-replacement': [
+    { title: 'Printing Front', src: `${R2_BASE}/dover-400-front.png` },
+    { title: 'Printing Back', src: `${R2_BASE}/dover-400-back.png` },
+  ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
     { title: 'Printing Back DTG', src: `${R2_BASE}/7033-7033-back.png` },
