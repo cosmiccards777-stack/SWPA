@@ -45,17 +45,16 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
   'swpa-heavyweight-440gsm-hoodie': [
-    { title: 'Printing Front', src: `${R2_BASE}/7033-7039-front.png` },
-    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
+    { title: 'Printing DTG - Front', src: `${R2_BASE}/7033-7039-front.png` },
+    { title: 'Printing DTG - Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
   'swpa-womens-heavyweight-440gsm-hoodie': [
-    { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
-    { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
+    { title: 'Printing DTG - Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
+    { title: 'Printing DTG - Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
   ],
   'swpa-dover-400-exclusive-hoodie': [
     { title: 'Printing Front', src: `${R2_BASE}/dover-400-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/dover-400-back.png` },
-    { title: 'Printing Left Sleeve', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
   ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
@@ -90,10 +89,10 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/swpa-womens-night-patrol-hoodie-back.png` },
   ],
-  // EMB-STPU222-BLK-* (Prepster Polo 2.0 — DTF Left Chest + Back)
+  // EMB-STPU222-BLK-* (Prepster Polo 2.0 — DTF Left Chest + DTF Back; note literal double space in Inkthreadable title)
   'swpa-classic-polo-shirt': [
     { title: 'Printing DTF - Left Chest', src: `${R2_BASE}/mens-cargo-crest-100x100mm.png` },
-    { title: 'Printing Back', src: `${R2_BASE}/7033-7033-back.png` },
+    { title: 'Printing DTF  Back', src: `${R2_BASE}/7033-7033-back.png` },
   ],
 
   // Joggers & Cargo (all 4 titles confirmed verbatim by Inkthreadable Support)
@@ -119,9 +118,6 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
     { title: 'Printing Front', src: `${R2_BASE}/embroidered-logo-tracksuit-bottoms-back.png` },
   ],
   'swpa-classic-crest-mug': [
-    { title: 'Printing Mug', src: `${R2_BASE}/mug-classic-crest-200x90mm.png` },
-  ],
-  'swpa-test-mug': [
     { title: 'Printing Mug', src: `${R2_BASE}/mug-classic-crest-200x90mm.png` },
   ],
   'swpa-womens-lioness-mug': [
@@ -158,7 +154,7 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
 
 // Explicit print-only instructions so Inkthreadable NEVER defaults multi-method SKUs to embroidery
 export const PRINT_INSTRUCTIONS_MAP: Record<string, string> = {
-  'swpa-classic-polo-shirt': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Left Chest (100x100mm).',
+  'swpa-classic-polo-shirt': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Left Chest (100x100mm) + DTF Back (300x400mm).',
   'womens-plain-black-stretch-cargo-trousers': 'DECORATION: PRINTING ONLY (DO NOT EMBROIDER). Placement: Left Leg (100x100mm).',
   'mens-plain-black-stretch-cargo-trousers': 'DECORATION: PRINTING ONLY (DO NOT EMBROIDER). Placement: Left Leg (100x100mm).',
   'swpa-printed-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
@@ -187,6 +183,7 @@ export interface InkthreadableOrderItem {
   color?: string | null;
   price?: number | string;
   mockup?: string;
+  backMockup?: string;
   designs?: InkthreadableDesignSpec;
 }
 
@@ -312,18 +309,34 @@ export async function submitOrderToInkthreadable(params: SubmitOrderParams) {
     items: inkItems.map((item) => {
       const resolvedDesigns = item.designs || (item.handle ? PRODUCT_DESIGN_MAP[item.handle] : undefined);
       const printInstructions = item.handle ? PRINT_INSTRUCTIONS_MAP[item.handle] : undefined;
-      // Match mockups structure to designs structure (array with exact same title when designs is an array!)
-      const resolvedMockups = item.mockup
-        ? Array.isArray(resolvedDesigns) && resolvedDesigns.length > 0
-          ? [{ title: resolvedDesigns[0].title, src: item.mockup }]
-          : { front: item.mockup }
-        : undefined;
+      // Match mockups structure to designs structure (include both front & back mockups when available!)
+      let resolvedMockups: InkthreadableDesignEntry[] | { front?: string; back?: string } | undefined;
+      if (Array.isArray(resolvedDesigns) && resolvedDesigns.length > 0) {
+        const mockupList: InkthreadableDesignEntry[] = [];
+        if (item.mockup) {
+          mockupList.push({ title: resolvedDesigns[0].title, src: item.mockup });
+        }
+        if (item.backMockup && resolvedDesigns.length > 1) {
+          mockupList.push({ title: resolvedDesigns[1].title, src: item.backMockup });
+        }
+        if (mockupList.length > 0) resolvedMockups = mockupList;
+      } else if (item.mockup || item.backMockup) {
+        resolvedMockups = {
+          ...(item.mockup ? { front: item.mockup } : {}),
+          ...(item.backMockup ? { back: item.backMockup } : {}),
+        };
+      }
+
+      const defaultDescription =
+        Array.isArray(resolvedDesigns) && resolvedDesigns.length > 1
+          ? 'DECORATION: DOUBLE-SIDED PRINTING (FRONT + BACK, DTG/DTF — DO NOT EMBROIDER).'
+          : 'DECORATION: PRINTING ONLY (DTG/DTF — DO NOT EMBROIDER).';
 
       return {
         pn: item.sku,
         quantity: item.quantity,
         ...(item.price ? { retailPrice: Number(item.price).toFixed(2) } : {}),
-        description: printInstructions || 'DECORATION: PRINTING ONLY (DTG/DTF — DO NOT EMBROIDER).',
+        description: printInstructions || defaultDescription,
         ...(resolvedDesigns ? { designs: resolvedDesigns } : {}),
         ...(resolvedMockups ? { mockups: resolvedMockups } : {}),
       };

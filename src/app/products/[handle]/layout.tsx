@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getProductByHandle, isHiddenProduct } from '@/data/products';
+import { getProductByHandle } from '@/data/products';
 import { SITE_URL, absoluteUrl, jsonLd } from '@/lib/site';
 
 interface Props {
@@ -20,9 +20,6 @@ function plainText(html: string, max = 160): string {
 export function generateMetadata({ params }: { params: { handle: string } }): Metadata {
   const p = getProductByHandle(params.handle);
   if (!p) return {};
-  if (isHiddenProduct(p.handle)) {
-    return { title: 'SWPA Test Item', robots: { index: false, follow: false } };
-  }
   const path = `/products/${p.handle}`;
   const title = `${p.title} | Official SWPA Merch`;
   const description = plainText(p.body_html) || `${p.title} – official SWPA merchandise with UK tracked delivery.`;

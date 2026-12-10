@@ -1,5 +1,16 @@
 // Edge-native Resend Client (Direct REST API, 100% Edge compatible with 0 heavy node dependencies)
 
+const ADMIN_ALERT_EMAILS = ['sales@swpamerch.uk', 'swpamerch@gmail.com'];
+
+function escapeHtml(str: string): string {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 interface OrderConfirmationEmailParams {
   to: string;
   customerName: string;
@@ -303,7 +314,7 @@ export async function sendAdminOrderAlertEmail(params: {
   `;
 
   return sendEmailViaResendRest({
-    to: ['sales@swpamerch.uk', 'swpamerch@gmail.com'],
+    to: ADMIN_ALERT_EMAILS,
     subject: `[NEW SALE £${Number(params.total).toFixed(2)}] Order #${params.orderNumber} — ${params.customerName}`,
     html,
   });
@@ -415,9 +426,9 @@ export async function sendVipSignupEmails(email: string) {
       html: subscriberHtml,
     }),
     sendEmailViaResendRest({
-      to: ['sales@swpamerch.uk'],
+      to: ADMIN_ALERT_EMAILS,
       subject: `[VIP SUBSCRIBER] ${email}`,
-      html: `<p style="font-family:sans-serif;">New VIP subscriber saved for future drop broadcasts: <strong>${email}</strong><br>Code dispatched: <code>WELCOME10</code></p>`,
+      html: `<p style="font-family:sans-serif;">New VIP subscriber saved for future drop broadcasts: <strong>${escapeHtml(email)}</strong><br>Code dispatched: <code>WELCOME10</code></p>`,
     }),
   ]);
 }
@@ -449,7 +460,7 @@ export async function sendBulkOrderInquiryEmail(params: {
   `;
 
   return sendEmailViaResendRest({
-    to: ['sales@swpamerch.uk'],
+    to: ADMIN_ALERT_EMAILS,
     replyTo: params.email,
     subject: `[BULK QUOTE ${params.quantity} ITEMS] ${params.name} — SWPA Merch`,
     html,
@@ -485,9 +496,99 @@ export async function sendAmbassadorApplicationEmail(params: {
   `;
 
   return sendEmailViaResendRest({
-    to: ['sales@swpamerch.uk'],
+    to: ADMIN_ALERT_EMAILS,
     replyTo: params.email,
     subject: `[AMBASSADOR APPLICATION] ${params.name} (${params.platform})`,
     html,
   });
+}
+
+/**
+ * Sends customer Return / Exchange / Refund request to sales@swpamerch.uk + swpamerch@gmail.com
+ * and sends an instant acknowledgement email to the customer (so they can reply with photos if needed).
+ */
+export async function sendReturnRequestEmail(params: {
+  name: string;
+  email: string;
+  orderNumber: string;
+  requestType: string;
+  itemDetails: string;
+  reason: string;
+}) {
+  const safeName = escapeHtml(params.name);
+  const safeEmail = escapeHtml(params.email);
+  const safeOrder = escapeHtml(params.orderNumber);
+  const safeType = escapeHtml(params.requestType);
+  const safeItem = escapeHtml(params.itemDetails);
+  const safeReason = escapeHtml(params.reason).replace(/\n/g, '<br>');
+
+  const adminHtml = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #111827;">
+      <h2 style="margin: 0 0 12px 0;">${safeType} — Order ${safeOrder}</h2>
+      <p style="font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">
+        <strong>Customer:</strong> ${safeName}<br>
+        <strong>Email:</strong> ${safeEmail}<br>
+        <strong>Order Reference:</strong> ${safeOrder}<br>
+        <strong>Request Type:</strong> ${safeType}<br>
+        <strong>Item(s) Affected:</strong> ${safeItem}
+      </p>
+      <div style="background:#f3f4f6;padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.6;">
+        <strong>Customer Details / Notes:</strong><br>${safeReason}
+      </div>
+      <p style="font-size: 12px; color: #6b7280; margin-top: 16px;">Hit Reply in Gmail to respond directly to ${safeEmail}.</p>
+    </div>
+  `;
+
+  const customerHtml = `
+    <!DOCTYPE html>
+    <html>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #0b0c0e; color: #ffffff; margin: 0; padding: 40px 20px;">
+        <div style="max-width: 580px; margin: 0 auto; background-color: #121418; border: 1px solid #282c34; border-radius: 12px; padding: 32px;">
+          <div style="text-align: center; padding-bottom: 18px; border-bottom: 1px solid #282c34;">
+            <h1 style="font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffffff; margin: 0 0 4px 0; text-transform: uppercase;">SWPA MERCH</h1>
+            <p style="color: #9ca3af; font-size: 11px; margin: 0; text-transform: uppercase; letter-spacing: 1px;">Customer Support • United Kingdom</p>
+          </div>
+          <div style="padding: 22px 0;">
+            <h2 style="font-size: 20px; color: #ffffff; margin: 0 0 12px 0;">We&apos;ve received your request, ${safeName}</h2>
+            <p style="color: #d1d5db; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0;">
+              Thank you for getting in touch about order <strong style="color: #ffffff;">${safeOrder}</strong>. Our UK support team has received your <strong style="color: #ffffff;">${safeType}</strong> request and will reply within <strong style="color: #ffffff;">1–2 working days</strong>.
+            </p>
+            <div style="background-color: #0d0e11; border: 1px solid #23272f; border-radius: 8px; padding: 16px; margin-bottom: 18px; font-size: 13px; color: #d1d5db; line-height: 1.6;">
+              <strong style="color: #ffffff;">Summary:</strong><br>
+              Order: ${safeOrder}<br>
+              Request: ${safeType}<br>
+              Item(s): ${safeItem}
+            </div>
+            <p style="color: #c5c9cf; font-size: 13px; line-height: 1.6; margin: 0;">
+              <strong style="color: #ffffff;">Have a photo of a damaged or misprinted item?</strong> Just reply directly to this email with your photo attached so we can sort out a free replacement or refund as quickly as possible.
+            </p>
+          </div>
+          <div style="text-align: center; padding-top: 14px; border-top: 1px solid #282c34; color: #6b7280; font-size: 11px;">
+            <p style="margin: 0; text-transform: uppercase; letter-spacing: 1px;">Stand With Steel • swpamerch.uk</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
+  const adminRes = await sendEmailViaResendRest({
+    to: ADMIN_ALERT_EMAILS,
+    replyTo: params.email,
+    subject: `[${params.requestType.toUpperCase()}] Order ${params.orderNumber} — ${params.name}`,
+    html: adminHtml,
+  });
+
+  // Fire customer acknowledgement without failing the request if customer confirmation has an issue
+  try {
+    await sendEmailViaResendRest({
+      to: [params.email],
+      replyTo: 'sales@swpamerch.uk',
+      subject: `We've received your ${params.requestType.toLowerCase()} request (${params.orderNumber}) — SWPA Merch`,
+      html: customerHtml,
+    });
+  } catch (err) {
+    console.error('[Return Request Customer Ack Error]', err);
+  }
+
+  return adminRes;
 }

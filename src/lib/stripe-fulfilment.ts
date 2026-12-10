@@ -1,4 +1,4 @@
-import { findPurchasableProductById } from '@/data/products';
+import { PRODUCTS } from '@/data/products';
 import { submitOrderToInkthreadable } from '@/lib/inkthreadable';
 import {
   sendOrderConfirmationEmail,
@@ -48,6 +48,7 @@ export interface StripeOrderSummary {
     color: string | null;
     price: number;
     mockup?: string;
+    backMockup?: string;
   }[];
   shippingMethod: ReturnType<typeof calculateShipping>['inkthreadableMethod'];
   discounts: ReturnType<typeof calculateDiscounts>;
@@ -74,15 +75,21 @@ export function buildOrderFromSession(session: any): StripeOrderSummary {
   const discountable: DiscountableItem[] = [];
 
   for (const line of cart) {
-    const product = findPurchasableProductById(line.productId);
+    const product = PRODUCTS.find((p) => p.id === line.productId);
     const variant = product?.variants.find((v) => v.id === line.variantId);
     if (!product || !variant) continue;
     const quantity = Math.min(50, Math.max(1, Math.floor(line.quantity)));
     const price = parseFloat(variant.price);
 
-    // Print supplier needs a PNG/absolute mockup URL
-    const rawMockup = (variant.featured_image?.src || product.featuredImage || '').replace(/\.webp$/i, '.png');
-    const mockup = rawMockup.startsWith('/') ? `https://swpamerch.uk${rawMockup}` : rawMockup || undefined;
+    // Print supplier needs PNG/absolute mockup URLs (front + back when available)
+    const toSupplierUrl = (src: string | undefined) => {
+      if (!src) return undefined;
+      const cleaned = src.replace(/\.webp(\?.*)?$/i, '.png');
+      return cleaned.startsWith('/') ? `https://swpamerch.uk${cleaned}` : cleaned;
+    };
+    const mockup = toSupplierUrl(variant.featured_image?.src || product.featuredImage);
+    const secondImg = product.images && product.images.length > 1 ? toSupplierUrl(product.images[1]?.src) : undefined;
+    const backMockup = secondImg && secondImg !== mockup ? secondImg : undefined;
 
     items.push({
       handle: product.handle,
@@ -93,6 +100,7 @@ export function buildOrderFromSession(session: any): StripeOrderSummary {
       color: variant.option1 || null,
       price,
       mockup,
+      ...(backMockup ? { backMockup } : {}),
     });
     shippable.push({ sku: variant.sku, productType: product.product_type, handle: product.handle, quantity });
     discountable.push({

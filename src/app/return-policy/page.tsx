@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { RotateCcw, ShieldCheck, Mail, Clock, PackageCheck } from 'lucide-react';
+import { RotateCcw, ShieldCheck, Mail, Clock } from 'lucide-react';
 import { SITE_URL, OG_IMAGE } from '@/lib/site';
+import ReturnRequestForm from '@/components/ReturnRequestForm';
 
 export const metadata: Metadata = {
   title: 'Return & Refund Policy | Official SWPA Merch',
@@ -35,6 +36,15 @@ export default function ReturnPolicyPage() {
         <p className="text-sm text-[#c5c9cf] font-sans max-w-2xl leading-relaxed">
           We stand behind the quality of every SWPA garment and accessory. If something isn&apos;t right — or you simply need a different size — we make returns and exchanges straightforward.
         </p>
+        <div className="pt-2">
+          <a
+            href="#return-request-form"
+            className="inline-flex items-center justify-center gap-2 bg-white text-black font-bold uppercase text-xs tracking-wider px-5 py-3 rounded hover:bg-gray-200 transition-colors"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Request a Return, Exchange or Refund ↓</span>
+          </a>
+        </div>
       </div>
 
       {/* Quick Summary Cards */}
@@ -88,7 +98,7 @@ export default function ReturnPolicyPage() {
           <p>All returns are handled by post/mail. To start a return or exchange:</p>
           <ol className="list-decimal pl-5 space-y-1.5 text-[#c5c9cf]">
             <li>
-              Email <a href="mailto:sales@swpamerch.uk" className="text-white underline hover:text-[#d71920]">sales@swpamerch.uk</a> within 30 days of delivery with your <strong className="text-white">Order Reference</strong> (e.g. <code className="text-white">SWPA-XXXXXXXX</code>) and whether you would like a refund or size exchange.
+              Submit our <a href="#return-request-form" className="text-white underline hover:text-[#d71920]">Return &amp; Refund Request Form below</a> within 30 days of delivery with your <strong className="text-white">Order Reference</strong> (e.g. <code className="text-white">SWPA-XXXXXXXX</code>) and whether you would like a refund or size exchange.
             </li>
             <li>
               If the item arrived damaged, misprinted, or incorrect, please attach a clear photo so we can arrange an immediate free replacement or refund without making you wait.
@@ -130,27 +140,12 @@ export default function ReturnPolicyPage() {
             5. Exchanges
           </h2>
           <p>
-            Need a different size? Email <a href="mailto:sales@swpamerch.uk" className="text-white underline hover:text-[#d71920]">sales@swpamerch.uk</a> with your order number and the size you need. Once your unworn item is returned, we will dispatch your replacement size via tracked UK delivery.
+            Need a different size? Use the <a href="#return-request-form" className="text-white underline hover:text-[#d71920]">return &amp; exchange form below</a> with your order number and the size you need. Once your unworn item is returned, we will dispatch your replacement size via tracked UK delivery.
           </p>
         </section>
 
-        <section className="bg-[#111318] border border-[#252932] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-white font-bold uppercase text-xs tracking-wider">
-              <PackageCheck className="w-4 h-4 text-emerald-400" />
-              <span>Need help with an order?</span>
-            </div>
-            <p className="text-xs text-[#c5c9cf]">
-              Contact SWPA Merch Support in the United Kingdom — we reply to every message promptly.
-            </p>
-          </div>
-          <a
-            href="mailto:sales@swpamerch.uk?subject=SWPA%20Merch%20Return%20or%20Exchange"
-            className="inline-flex items-center justify-center gap-2 bg-white text-black font-bold uppercase text-xs tracking-wider px-5 py-3 rounded hover:bg-gray-200 transition-colors whitespace-nowrap"
-          >
-            <Mail className="w-4 h-4" />
-            <span>sales@swpamerch.uk</span>
-          </a>
+        <section id="return-request-form" className="scroll-mt-24 pt-2">
+          <ReturnRequestForm />
         </section>
 
         <div className="pt-2">
