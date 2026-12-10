@@ -8825,14 +8825,14 @@ export const HIDDEN_PRODUCTS: Product[] = [
       option2: null,
       option3: null,
       sku,
-      price: '25.50',
+      price: '1.00',
       requires_shipping: true,
       taxable: true,
       available: true,
       featured_image: DOVER_REPLACEMENT_FRONT_IMAGE,
     })),
     featuredImage: '/images/products/dover-400-hoodie-front.webp?v=4',
-    startingPrice: '25.50',
+    startingPrice: '1.00',
   } as Product,
 ];
 
