@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { submitOrderToInkthreadable, PRODUCT_DESIGN_MAP } from '@/lib/inkthreadable';
+import { getPayPalAccessToken } from '@/lib/paypal';
+import { stripeRequest, isStripeConfigured } from '@/lib/stripe';
 
 export const runtime = 'edge';
 
@@ -205,8 +207,86 @@ export async function GET(req: Request) {
       String(o.status || '').toLowerCase() === 'received'
   );
 
+  // Resolve missing customer emails from Resend sent-email history, Stripe PaymentIntent metadata, and PayPal Orders v2
+  const targetOrdersMap = new Map<string, ReturnType<typeof formatOrder>>();
+  for (const o of [...snoodOrders, ...doverOrders, ...unpaidReceivedOrders]) {
+    if (o.inkId) targetOrdersMap.set(String(o.inkId), o);
+  }
+  const targetOrders = Array.from(targetOrdersMap.values());
+
+  const resendDebug: { fetchedCount: number; error?: string } = { fetchedCount: 0 };
+  const resendKey = (process.env.RESEND_API_KEY || '').trim();
+  if (resendKey && resendKey !== 're_test') {
+    try {
+      const rRes = await fetch('https://api.resend.com/emails?limit=100', {
+        headers: { Authorization: `Bearer ${resendKey}`, Accept: 'application/json' },
+      });
+      if (rRes.ok) {
+        const rJson: any = await rRes.json();
+        const sentList: any[] = Array.isArray(rJson?.data) ? rJson.data : [];
+        resendDebug.fetchedCount = sentList.length;
+        for (const o of targetOrders) {
+          if (o.email || !o.externalId) continue;
+          const suffix = String(o.externalId).slice(-8).toUpperCase();
+          const match = sentList.find((em) => {
+            const subj = String(em?.subject || '').toUpperCase();
+            const toArr: string[] = Array.isArray(em?.to) ? em.to : [];
+            const firstTo = String(toArr[0] || '').toLowerCase();
+            if (!firstTo || firstTo === 'sales@swpamerch.uk' || firstTo === 'swpamerch@gmail.com') return false;
+            return subj.includes(suffix);
+          });
+          if (match?.to?.[0]) o.email = String(match.to[0]);
+        }
+      } else {
+        resendDebug.error = `HTTP ${rRes.status}: ${(await rRes.text()).slice(0, 140)}`;
+      }
+    } catch (e: any) {
+      resendDebug.error = String(e?.message || e);
+    }
+  }
+
+  if (isStripeConfigured()) {
+    await Promise.allSettled(
+      targetOrders
+        .filter((o) => !o.email && String(o.externalId || '').startsWith('SWPA-pi_'))
+        .map(async (o) => {
+          const piId = String(o.externalId).slice(5);
+          const pi = await stripeRequest<any>('GET', `/payment_intents/${encodeURIComponent(piId)}`);
+          const found = pi?.metadata?.email || pi?.receipt_email || null;
+          if (found) o.email = String(found);
+        })
+    );
+  }
+
+  const paypalMissing = targetOrders.filter(
+    (o) => !o.email && String(o.externalId || '').startsWith('SWPA-') && !String(o.externalId || '').startsWith('SWPA-pi_')
+  );
+  if (paypalMissing.length > 0) {
+    try {
+      const ppToken = await getPayPalAccessToken();
+      const env = (process.env.PAYPAL_ENVIRONMENT || 'sandbox').trim().toLowerCase();
+      const baseUrl = env === 'production' || env === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+      await Promise.allSettled(
+        paypalMissing.map(async (o) => {
+          const ppId = String(o.externalId).slice(5);
+          const pRes = await fetch(`${baseUrl}/v2/checkout/orders/${encodeURIComponent(ppId)}`, {
+            headers: { Authorization: `Bearer ${ppToken}`, Accept: 'application/json' },
+          });
+          if (pRes.ok) {
+            const ppOrder: any = await pRes.json();
+            const found = ppOrder?.payer?.email_address || ppOrder?.payment_source?.paypal?.email_address || null;
+            if (found) o.email = String(found);
+          }
+        })
+      );
+    } catch {
+      // PayPal account may be restricted
+    }
+  }
+
   return NextResponse.json({
     success: true,
+    resendDebug,
     snoodOrderCount: snoodOrders.length,
     snoodOrders,
     doverOrderCount: doverOrders.length,
