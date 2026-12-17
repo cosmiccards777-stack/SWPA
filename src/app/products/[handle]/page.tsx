@@ -6,7 +6,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PRODUCTS, getProductByHandle, ProductVariant } from '@/data/products';
-import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
+import { isStorePaused, isHolidayScheduleActive, STORE_REOPEN_LABEL } from '@/lib/store-status';
 import { getCategory, CATEGORY_LABELS } from '@/data/collections';
 import { useCart } from '@/context/CartContext';
 import SizeGuideModal from '@/components/SizeGuideModal';
@@ -46,6 +46,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const isDoverExclusive = product.handle === 'swpa-dover-400-exclusive-hoodie';
   const isSnood = product.handle === 'swpa-snood';
   const storePaused = isStorePaused();
+  const holidayNotice = !storePaused && isHolidayScheduleActive();
   const [accessInput, setAccessInput] = useState('');
   const [accessUnlocked, setAccessUnlocked] = useState(false);
   const [accessError, setAccessError] = useState('');
@@ -337,6 +338,21 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 Ordering &amp; payments will reopen automatically on{' '}
                 <strong className="text-white">{STORE_REOPEN_LABEL}</strong>. Feel free to browse and join our VIP
                 Dispatch List below for 10% off when we reopen!
+              </p>
+            </div>
+          )}
+
+          {/* Supplier Holiday Closure Notice (while sales are open) */}
+          {holidayNotice && (
+            <div className="border border-amber-500/45 bg-amber-950/30 rounded-lg p-3.5 sm:p-4 space-y-1.5 font-sans text-xs">
+              <div className="text-amber-300 font-extrabold uppercase tracking-wider">
+                Supplier Holiday Closure Notice
+              </div>
+              <p className="text-[#f3f4f6] leading-relaxed">
+                Orders are open 24/7, but please note our UK printing suppliers close{' '}
+                <strong className="text-white">23rd Dec (12pm)</strong> and are{' '}
+                <strong className="text-white">closed 24th–28th Dec &amp; 1st Jan</strong> (limited production 29th–31st Dec). Normal production &amp; dispatch resume{' '}
+                <strong className="text-white">Monday 4th January</strong> — orders placed now will arrive after Christmas.
               </p>
             </div>
           )}

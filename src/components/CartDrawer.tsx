@@ -6,7 +6,7 @@ import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-rea
 import { useCart } from '@/context/CartContext';
 import { PRODUCTS } from '@/data/products';
 import { calculateDiscounts } from '@/lib/promos';
-import { isStorePaused } from '@/lib/store-status';
+import { isStorePaused, isHolidayScheduleActive } from '@/lib/store-status';
 
 const STICKER_HANDLES = [
   'swpa-weatherproof-car-sticker-3-4in',
@@ -327,6 +327,13 @@ export default function CartDrawer() {
                   </>
                 ) : (
                   <>
+                    {isHolidayScheduleActive() && (
+                      <p className="rounded border border-amber-500/40 bg-amber-950/30 px-2.5 py-1.5 text-[10px] text-amber-200 leading-snug text-center font-sans">
+                        <strong className="text-amber-300">Holiday Notice:</strong> Suppliers closed{' '}
+                        <strong className="text-white">24–28 Dec &amp; 1 Jan</strong> (limited 29–31 Dec, normal dispatch resumes{' '}
+                        <strong className="text-white">4 Jan</strong>).
+                      </p>
+                    )}
                     <Link
                       href="/checkout"
                       onClick={() => setIsDrawerOpen(false)}

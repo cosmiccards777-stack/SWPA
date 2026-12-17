@@ -51,18 +51,20 @@ function getPhase(now: number): Phase | null {
 
   if (now < SUPPLIER_CLOSE) {
     return {
-      badge: 'HOLIDAY BREAK SOON',
-      headline: 'Our UK supplier closes for the holidays on 23 Dec (12pm) — order now for earliest dispatch:',
+      badge: 'SUPPLIER HOLIDAY DATES',
+      headline:
+        'Our UK suppliers are CLOSED 24–28 Dec & 1 Jan (limited production 29–31 Dec; back as normal 4 Jan). Closes 23 Dec 12pm in:',
       target: SUPPLIER_CLOSE,
-      subnote: 'Until closure',
+      subnote: 'Closed 24–28 Dec & 1 Jan',
     };
   }
 
   return {
-    badge: 'HOLIDAY SCHEDULE',
-    headline: 'Our supplier is resting for the holidays (closed 24–28 Dec & 1 Jan). Normal production resumes in:',
+    badge: 'SUPPLIER HOLIDAY CLOSURE',
+    headline:
+      'Orders open 24/7 — UK suppliers are CLOSED 24–28 Dec & 1 Jan (limited production 29–31 Dec). Normal dispatch resumes 4 Jan in:',
     target: SUPPLIER_REOPEN,
-    subnote: 'Back 4 Jan',
+    subnote: 'Closed 24–28 Dec & 1 Jan',
   };
 }
 

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { calculateShipping, SupportedCountry } from '@/lib/shipping';
-import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
+import { isStorePaused, isHolidayScheduleActive, STORE_REOPEN_LABEL } from '@/lib/store-status';
 import {
   ALLOWED_BOOST_AMOUNTS,
   calculateDiscounts,
@@ -504,13 +504,12 @@ function CheckoutContent() {
                     <strong className="text-white">USA Delivery Note:</strong> Orders ship tracked from the UK ({shippingQuote.eta}). Any US import duties or customs fees are the buyer&apos;s responsibility. Your card issuer converts GBP to USD automatically.
                   </p>
                 )}
-                {Date.now() < Date.UTC(2027, 0, 4, 9, 0, 0) && (
-                  <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2 leading-relaxed">
-                    <strong className="text-white">Christmas 2026 Dispatch:</strong>{' '}
-                    {countryCode === 'US'
-                      ? 'Last order date for USA Christmas delivery is 3rd December (11:59pm GMT).'
-                      : 'Last order date for UK Christmas delivery is 14th December (5-day items) / 16th December (3-day items) by 11:59pm GMT.'}{' '}
-                    Our supplier closes for the holidays 24–28 Dec &amp; 1 Jan (limited production 29–31 Dec, back as normal 4 Jan).
+                {isHolidayScheduleActive() && (
+                  <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2.5 leading-relaxed">
+                    <strong className="text-white">Supplier Holiday Closure Dates:</strong> You can place orders 24/7, but please note our UK printing suppliers close{' '}
+                    <strong className="text-white">23rd Dec (12pm)</strong> and are{' '}
+                    <strong className="text-white">CLOSED 24th–28th Dec &amp; 1st Jan</strong> (limited production 29th–31st Dec; normal production &amp; dispatch resume{' '}
+                    <strong className="text-white">Monday 4th January</strong>). Orders placed now will arrive after Christmas.
                   </p>
                 )}
               </div>
