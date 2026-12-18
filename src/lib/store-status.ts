@@ -5,6 +5,9 @@ export const STORE_REOPEN_LABEL = 'Monday 4th January 2027 (9:00am GMT)';
 // Sales are LIVE. Set to true only if you want to hard-pause checkout again.
 export const STORE_PAUSED = false;
 
+// Maximum allowed order total per checkout (£ GBP). Set to null/Infinity when ready to lift.
+export const MAX_ORDER_TOTAL_GBP = 200;
+
 export function isStorePaused(now: number = Date.now()): boolean {
   return STORE_PAUSED && now < STORE_REOPEN_TIMESTAMP;
 }

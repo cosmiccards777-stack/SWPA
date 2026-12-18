@@ -6,7 +6,7 @@ import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-rea
 import { useCart } from '@/context/CartContext';
 import { PRODUCTS } from '@/data/products';
 import { calculateDiscounts } from '@/lib/promos';
-import { isStorePaused, isHolidayScheduleActive } from '@/lib/store-status';
+import { isStorePaused, isHolidayScheduleActive, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
 
 const STICKER_HANDLES = [
   'swpa-weatherproof-car-sticker-3-4in',
@@ -335,13 +335,30 @@ export default function CartDrawer() {
                         <strong className="text-white">4 Jan</strong>).
                       </p>
                     )}
-                    <Link
-                      href="/checkout"
-                      onClick={() => setIsDrawerOpen(false)}
-                      className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
-                    >
-                      <span>Proceed to Secure Checkout</span>
-                    </Link>
+                    {drawerTotal > MAX_ORDER_TOTAL_GBP ? (
+                      <>
+                        <div className="rounded border border-[#7f1d1d] bg-[#2a090d]/80 px-3 py-2 text-[11px] text-[#fca5a5] leading-snug text-center font-sans">
+                          <strong className="text-white">£{MAX_ORDER_TOTAL_GBP} Order Limit:</strong> Orders are currently capped at{' '}
+                          <strong className="text-white">£{MAX_ORDER_TOTAL_GBP}</strong> per checkout. Please reduce your basket by{' '}
+                          <strong className="text-white">£{(drawerTotal - MAX_ORDER_TOTAL_GBP).toFixed(2)}</strong> or split into two orders.
+                        </div>
+                        <button
+                          type="button"
+                          disabled
+                          className="w-full h-[48px] px-6 bg-[#23262c] text-[#9ca3af] border border-[#373c44] rounded-full flex items-center justify-center font-sans font-extrabold text-xs sm:text-sm tracking-wide uppercase cursor-not-allowed"
+                        >
+                          Order Over £{MAX_ORDER_TOTAL_GBP} Limit
+                        </button>
+                      </>
+                    ) : (
+                      <Link
+                        href="/checkout"
+                        onClick={() => setIsDrawerOpen(false)}
+                        className="w-full h-[48px] px-6 bg-white hover:bg-gray-200 text-black transition-all rounded-full flex items-center justify-center gap-2 shadow-[0_2px_4px_rgba(0,0,0,0.2)] font-sans font-extrabold text-sm tracking-wide uppercase"
+                      >
+                        <span>Proceed to Secure Checkout</span>
+                      </Link>
+                    )}
                     <p className="text-[10px] text-center text-[#aeb2b8] font-sans">
                       Pay by <strong className="text-white">Visa / Mastercard / Amex</strong> — or Apple Pay / Google Pay (no account needed)
                     </p>

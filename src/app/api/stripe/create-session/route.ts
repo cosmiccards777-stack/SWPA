@@ -4,7 +4,7 @@ import { calculateShipping, isSupportedCountry, normalizeCountry, ShippableItem 
 import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib/promos';
 import { stripeRequest, StripeApiError, isStripeConfigured } from '@/lib/stripe';
 import { encodeCartMetadata } from '@/lib/stripe-fulfilment';
-import { isStorePaused, STORE_REOPEN_LABEL } from '@/lib/store-status';
+import { isStorePaused, STORE_REOPEN_LABEL, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
 
 export const runtime = 'edge';
 
@@ -136,6 +136,18 @@ export async function POST(req: Request) {
       subtotal: discounts.netGoodsSubtotal,
       items: shippable,
     });
+
+    const authoritativeOrderTotal = Number(
+      (discounts.netGoodsSubtotal + supporterBoost + shippingQuote.cost).toFixed(2)
+    );
+    if (MAX_ORDER_TOTAL_GBP && authoritativeOrderTotal > MAX_ORDER_TOTAL_GBP) {
+      return NextResponse.json(
+        {
+          error: `Orders are currently capped at £${MAX_ORDER_TOTAL_GBP.toFixed(2)} per checkout (your order total is £${authoritativeOrderTotal.toFixed(2)}). Please remove an item or split your order into separate checkouts.`,
+        },
+        { status: 400 }
+      );
+    }
 
     const host = req.headers.get('host') || 'swpamerch.uk';
     const proto = req.headers.get('x-forwarded-proto') || 'https';

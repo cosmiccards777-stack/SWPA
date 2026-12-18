@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
 import { calculateShipping, SupportedCountry } from '@/lib/shipping';
-import { isStorePaused, isHolidayScheduleActive, STORE_REOPEN_LABEL } from '@/lib/store-status';
+import { isStorePaused, isHolidayScheduleActive, STORE_REOPEN_LABEL, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
 import {
   ALLOWED_BOOST_AMOUNTS,
   calculateDiscounts,
@@ -696,13 +696,30 @@ function CheckoutContent() {
             </div>
 
             <div className="space-y-3 pt-2">
+              {activeTotalPrice > MAX_ORDER_TOTAL_GBP && (
+                <div className="rounded-lg border border-[#7f1d1d] bg-[#2a090d]/85 px-4 py-3 text-xs text-[#fca5a5] leading-relaxed font-sans flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#f87171] flex-shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="text-white">£{MAX_ORDER_TOTAL_GBP} Maximum Order Cap:</strong> Orders are currently capped at{' '}
+                    <strong className="text-white">£{MAX_ORDER_TOTAL_GBP.toFixed(2)}</strong> per checkout. Your current total is{' '}
+                    <strong className="text-white">£{activeTotalPrice.toFixed(2)}</strong> — please remove{' '}
+                    <strong className="text-white">£{(activeTotalPrice - MAX_ORDER_TOTAL_GBP).toFixed(2)}</strong> or split into separate orders.
+                  </div>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={() => executePayment()}
-                disabled={isProcessing}
+                disabled={isProcessing || activeTotalPrice > MAX_ORDER_TOTAL_GBP}
                 className="w-full h-[56px] px-6 bg-white hover:bg-gray-100 active:bg-gray-200 text-black rounded-full font-extrabold flex items-center justify-center gap-2.5 shadow-[0_2px_6px_rgba(0,0,0,0.25)] transition-all disabled:opacity-50 disabled:pointer-events-none font-sans"
               >
-                {isProcessing ? (
+                {activeTotalPrice > MAX_ORDER_TOTAL_GBP ? (
+                  <>
+                    <Lock className="w-5 h-5 text-black" />
+                    <span className="text-[15px] tracking-wide">Order Exceeds £{MAX_ORDER_TOTAL_GBP} Limit</span>
+                  </>
+                ) : isProcessing ? (
                   <span className="flex items-center gap-2 text-sm font-sans text-black">
                     <Loader2 className="w-5 h-5 animate-spin" />
                     <span>Opening secure checkout...</span>
