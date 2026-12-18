@@ -135,8 +135,8 @@ export async function POST(req: Request) {
           size: 'Large',
           color: 'Black',
           price: 21.99,
-          mockup: 'https://swpamerch.uk/images/products/defund-bbc-tee-front.png',
-          backMockup: 'https://swpamerch.uk/images/products/defund-bbc-tee-back.png',
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-t-shirt-front.png',
+          backMockup: 'https://swpamerch.uk/images/products/defund-bbc-t-shirt-back.png',
         },
         {
           handle: 'defund-bbc-cap',
@@ -146,7 +146,7 @@ export async function POST(req: Request) {
           size: 'One Size',
           color: 'Black',
           price: 24.99,
-          mockup: 'https://swpamerch.uk/images/products/defund-bbc-cap.png',
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-cap-black.png',
         },
         {
           handle: 'defund-bbc-mug',
