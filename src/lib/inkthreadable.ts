@@ -5,6 +5,7 @@
  */
 
 const R2_BASE = 'https://assets.swpamerch.uk';
+const SITE_DESIGN_BASE = 'https://swpamerch.uk/images/designs';
 
 export interface InkthreadableDesignEntry {
   title: string;
@@ -55,6 +56,21 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   'swpa-dover-400-exclusive-hoodie': [
     { title: 'Printing Front', src: `${R2_BASE}/dover-400-front.png` },
     { title: 'Printing Back', src: `${R2_BASE}/dover-400-back.png` },
+  ],
+  // Independent Defund The BBC Range (No SWPA branding, trademark-safe typography)
+  'defund-bbc-hoodie': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/defund-bbc-hoodie-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/defund-bbc-hoodie-back.png` },
+  ],
+  'defund-bbc-t-shirt': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/defund-bbc-tee-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/defund-bbc-hoodie-back.png` },
+  ],
+  'defund-bbc-cap': [
+    { title: 'Printing Front - DTF', src: `${SITE_DESIGN_BASE}/defund-bbc-cap-front.png` },
+  ],
+  'defund-bbc-mug': [
+    { title: 'Printing Mug', src: `${SITE_DESIGN_BASE}/defund-bbc-mug-wrap.png` },
   ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },

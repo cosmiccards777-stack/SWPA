@@ -327,6 +327,210 @@ const ALL_PRODUCTS: Product[] = [
     "startingPrice": "44.99"
   },
   {
+    "id": 15980001000040,
+    "title": "Defund The BBC Hoodie",
+    "handle": "defund-bbc-hoodie",
+    "body_html": "<p><strong>Heavyweight 2-Sided Statement Hoodie.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; front kangaroo pouch pocket</li><li>Soft cotton-faced fabric with twin-needle stitching</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "X-Small",
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large",
+          "4X-Large",
+          "5X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004001,
+        "product_id": 15980001000040,
+        "position": 1,
+        "alt": "Defund The BBC Hoodie Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-hoodie-front.webp"
+      },
+      {
+        "id": 8720004002,
+        "product_id": 15980001000040,
+        "position": 2,
+        "alt": "Defund The BBC Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-hoodie-back.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004001, "product_id": 15980001000040, "title": "X-Small", "option1": "X-Small", "option2": null, "option3": null, "sku": "JH001-DBL-XS", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004002, "product_id": 15980001000040, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "JH001-DBL-S", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004003, "product_id": 15980001000040, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "JH001-DBL-M", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004004, "product_id": 15980001000040, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "JH001-DBL-L", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004005, "product_id": 15980001000040, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004006, "product_id": 15980001000040, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-2XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004007, "product_id": 15980001000040, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-3XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004008, "product_id": 15980001000040, "title": "4X-Large", "option1": "4X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-4XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
+      { "id": 610004009, "product_id": 15980001000040, "title": "5X-Large", "option1": "5X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-5XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-hoodie-front.webp",
+    "startingPrice": "39.99"
+  },
+  {
+    "id": 15980001000041,
+    "title": "Defund The BBC Classic T-Shirt",
+    "handle": "defund-bbc-t-shirt",
+    "body_html": "<p><strong>Premium 2-Sided Ringspun Cotton T-Shirt.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>100% ringspun combed organic cotton (180gsm)</li><li>Classic crew neck fit with taped neck and shoulders</li><li>Soft-touch breathable finish</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "T-Shirts",
+    "tags": [
+      "T-Shirt",
+      "Tees",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004101,
+        "product_id": 15980001000041,
+        "position": 1,
+        "alt": "Defund The BBC Classic T-Shirt Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-t-shirt-front.webp"
+      },
+      {
+        "id": 8720004102,
+        "product_id": 15980001000041,
+        "position": 2,
+        "alt": "Defund The BBC Classic T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-t-shirt-back.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004101, "product_id": 15980001000041, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "STTU964-BLK-S", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
+      { "id": 610004102, "product_id": 15980001000041, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "STTU964-BLK-M", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
+      { "id": 610004103, "product_id": 15980001000041, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "STTU964-BLK-L", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
+      { "id": 610004104, "product_id": 15980001000041, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
+      { "id": 610004105, "product_id": 15980001000041, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-2XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
+      { "id": 610004106, "product_id": 15980001000041, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-3XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-t-shirt-front.webp",
+    "startingPrice": "21.99"
+  },
+  {
+    "id": 15980001000042,
+    "title": "Defund The BBC Surf Cap",
+    "handle": "defund-bbc-cap",
+    "body_html": "<p><strong>Structured 5-Panel DTF Printed Cap.</strong> Features crisp, durable Direct-to-Film (DTF) printed &ldquo;DEFUND THE BBC&rdquo; distressed typography with crimson strikethrough across the front crown.</p><ul><li>High-definition DTF front print (crisp detail &amp; fast UK dispatch — not embroidered)</li><li>100% cotton mid-weight structured 5-panel surf cap</li><li>Curved peak with tonal stitched eyelets</li><li>Adjustable snapback / strap closure — One Size Fits Most</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Cap",
+      "Hat",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "One Size"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004201,
+        "product_id": 15980001000042,
+        "position": 1,
+        "alt": "Defund The BBC Black Surf Cap",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-cap-black.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004201, "product_id": 15980001000042, "title": "One Size", "option1": "One Size", "option2": null, "option3": null, "sku": "AS-1114-BLK", "price": "24.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004201, "product_id": 15980001000042, "position": 1, "alt": "Defund The BBC Black Surf Cap", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cap-black.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-cap-black.webp",
+    "startingPrice": "24.99"
+  },
+  {
+    "id": 15980001000043,
+    "title": "Defund The BBC 11oz Ceramic Mug",
+    "handle": "defund-bbc-mug",
+    "body_html": "<p><strong>Heavyweight 11oz Gloss Ceramic Mug.</strong> Full-bleed pitch-black wraparound print featuring bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough on both sides.</p><ul><li>11oz (325ml) high-gloss ceramic with crisp white interior &amp; handle</li><li>Double-sided full-colour dye-sublimation black wrap (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul><p><small>Independent commentary merchandise — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Gift",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004301,
+        "product_id": 15980001000043,
+        "position": 1,
+        "alt": "Defund The BBC 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-mug.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004301, "product_id": 15980001000043, "title": "11oz", "option1": "11oz", "option2": null, "option3": null, "sku": "MUG-CER-WHI", "price": "12.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004301, "product_id": 15980001000043, "position": 1, "alt": "Defund The BBC 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/defund-bbc-mug.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-mug.webp",
+    "startingPrice": "12.99"
+  },
+  {
     "id": 15975639318912,
     "title": "Original SWPA NIGHT PATROL HOODIE.",
     "handle": "original-swpa-night-patrol-hoodie",
