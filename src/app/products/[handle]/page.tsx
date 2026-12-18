@@ -346,13 +346,13 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           {holidayNotice && (
             <div className="border border-amber-500/45 bg-amber-950/30 rounded-lg p-3.5 sm:p-4 space-y-1.5 font-sans text-xs">
               <div className="text-amber-300 font-extrabold uppercase tracking-wider">
-                Supplier Holiday Closure Notice
+                Holiday Delivery Notice — Currently 1–2 Weeks
               </div>
               <p className="text-[#f3f4f6] leading-relaxed">
-                Orders are open 24/7, but please note our UK printing suppliers close{' '}
+                Due to the busy holiday season and UK supplier breaks, <strong className="text-white">delivery is currently 1–2 weeks</strong>. Orders are open 24/7 — our UK printing suppliers close{' '}
                 <strong className="text-white">23rd Dec (12pm)</strong> and are{' '}
                 <strong className="text-white">closed 24th–28th Dec &amp; 1st Jan</strong> (limited production 29th–31st Dec). Normal production &amp; dispatch resume{' '}
-                <strong className="text-white">Monday 4th January</strong> — orders placed now will arrive after Christmas.
+                <strong className="text-white">Monday 4th January</strong>.
               </p>
             </div>
           )}

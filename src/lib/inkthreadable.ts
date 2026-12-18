@@ -72,6 +72,12 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   'defund-bbc-mug': [
     { title: 'Printing Mug', src: `${SITE_DESIGN_BASE}/defund-bbc-mug-wrap.png` },
   ],
+  'defund-bbc-leg-joggers': [
+    { title: 'Printing DTF - Front Right Leg', src: `${SITE_DESIGN_BASE}/defund-bbc-joggers-leg.png` },
+  ],
+  'defund-bbc-cuffed-joggers': [
+    { title: 'Printing Front Right Leg', src: `${SITE_DESIGN_BASE}/defund-bbc-joggers-leg.png` },
+  ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
     { title: 'Printing Back DTG', src: `${R2_BASE}/7033-7033-back.png` },
@@ -175,6 +181,8 @@ export const PRINT_INSTRUCTIONS_MAP: Record<string, string> = {
   'mens-plain-black-stretch-cargo-trousers': 'DECORATION: PRINTING ONLY (DO NOT EMBROIDER). Placement: Left Leg (100x100mm).',
   'swpa-printed-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
   'swpa-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
+  'defund-bbc-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
+  'defund-bbc-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
   'swpa-snood': 'DECORATION: FULL-BLEED DYE SUBLIMATION (300x550mm). Pitch-black wrap with centered SWPA crest.',
 };
 

@@ -158,6 +158,26 @@ export async function POST(req: Request) {
           price: 12.99,
           mockup: 'https://swpamerch.uk/images/products/defund-bbc-mug.png',
         },
+        {
+          handle: 'defund-bbc-leg-joggers',
+          sku: 'JH128-DBL-L',
+          quantity: 1,
+          title: 'Defund The BBC Heavyweight Joggers',
+          size: 'Large',
+          color: 'Deep Black',
+          price: 35.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-leg-joggers.png',
+        },
+        {
+          handle: 'defund-bbc-cuffed-joggers',
+          sku: 'STBU185-BLK-L',
+          quantity: 1,
+          title: 'Defund The BBC Premium Cuffed Joggers',
+          size: 'Large',
+          color: 'Black',
+          price: 44.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-cuffed-joggers.png',
+        },
       ],
     });
 

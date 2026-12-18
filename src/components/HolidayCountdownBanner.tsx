@@ -51,20 +51,20 @@ function getPhase(now: number): Phase | null {
 
   if (now < SUPPLIER_CLOSE) {
     return {
-      badge: 'SUPPLIER HOLIDAY DATES',
+      badge: 'HOLIDAY DELIVERY: 1–2 WEEKS',
       headline:
-        'Our UK suppliers are CLOSED 24–28 Dec & 1 Jan (limited production 29–31 Dec; back as normal 4 Jan). Closes 23 Dec 12pm in:',
+        'Due to the busy holiday season & supplier breaks (CLOSED 24–28 Dec & 1 Jan), delivery is currently 1–2 weeks. Suppliers close 23 Dec 12pm in:',
       target: SUPPLIER_CLOSE,
-      subnote: 'Closed 24–28 Dec & 1 Jan',
+      subnote: 'Delivery currently 1–2 weeks',
     };
   }
 
   return {
-    badge: 'SUPPLIER HOLIDAY CLOSURE',
+    badge: 'HOLIDAY DELIVERY: 1–2 WEEKS',
     headline:
-      'Orders open 24/7 — UK suppliers are CLOSED 24–28 Dec & 1 Jan (limited production 29–31 Dec). Normal dispatch resumes 4 Jan in:',
+      'Orders open 24/7 — delivery is currently 1–2 weeks due to the busy holiday season & supplier breaks (CLOSED 24–28 Dec & 1 Jan). Normal dispatch resumes 4 Jan in:',
     target: SUPPLIER_REOPEN,
-    subnote: 'Closed 24–28 Dec & 1 Jan',
+    subnote: 'Delivery currently 1–2 weeks',
   };
 }
 

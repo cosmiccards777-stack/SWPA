@@ -329,8 +329,9 @@ export default function CartDrawer() {
                   <>
                     {isHolidayScheduleActive() && (
                       <p className="rounded border border-amber-500/40 bg-amber-950/30 px-2.5 py-1.5 text-[10px] text-amber-200 leading-snug text-center font-sans">
-                        <strong className="text-amber-300">Holiday Notice:</strong> Suppliers closed{' '}
-                        <strong className="text-white">24–28 Dec &amp; 1 Jan</strong> (limited 29–31 Dec, normal dispatch resumes{' '}
+                        <strong className="text-amber-300">Holiday Delivery Notice:</strong> Current delivery is{' '}
+                        <strong className="text-white">1–2 weeks</strong> due to the busy holiday season &amp; supplier breaks (closed{' '}
+                        <strong className="text-white">24–28 Dec &amp; 1 Jan</strong>, limited 29–31 Dec, normal dispatch resumes{' '}
                         <strong className="text-white">4 Jan</strong>).
                       </p>
                     )}

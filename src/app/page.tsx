@@ -50,6 +50,8 @@ export default function HomePage() {
     'defund-bbc-t-shirt',
     'defund-bbc-cap',
     'defund-bbc-mug',
+    'defund-bbc-leg-joggers',
+    'defund-bbc-cuffed-joggers',
     'original-swpa-night-patrol-hoodie',
     'awdis-college-hoodie-swpa-womens-night-patrol-hoodie',
     'swpa-classic-t-shirt',

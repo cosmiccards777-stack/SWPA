@@ -389,8 +389,8 @@ function CheckoutContent() {
         <span className="text-white font-bold block uppercase font-sans">Stand With Steel</span>
         <p>
           {countryCode === 'US'
-            ? 'Your order is printed in the UK and dispatched tracked to the United States.'
-            : 'Your order is printed, hand-finished, and dispatched tracked across the UK (typical UK delivery: 3–7 working days).'}
+            ? 'Your order is printed in the UK and dispatched tracked to the United States (please allow 1–2+ weeks during the busy holiday season).'
+            : 'Your order is printed, hand-finished, and dispatched tracked across the UK (current delivery: 1–2 weeks due to the busy holiday season & supplier breaks).'}
         </p>
       </div>
     </>
@@ -506,7 +506,8 @@ function CheckoutContent() {
                 )}
                 {isHolidayScheduleActive() && (
                   <p className="mt-2 text-[11px] text-[#fde68a] bg-[#2a090d]/70 border border-[#7f1d1d]/70 rounded px-3 py-2.5 leading-relaxed">
-                    <strong className="text-white">Supplier Holiday Closure Dates:</strong> You can place orders 24/7, but please note our UK printing suppliers close{' '}
+                    <strong className="text-white">Holiday Delivery Notice (1–2 Weeks):</strong> Due to the busy holiday season and UK supplier breaks, delivery is currently{' '}
+                    <strong className="text-white">1–2 weeks</strong>. You can place orders 24/7 — our UK printing suppliers close{' '}
                     <strong className="text-white">23rd Dec (12pm)</strong> and are{' '}
                     <strong className="text-white">CLOSED 24th–28th Dec &amp; 1st Jan</strong> (limited production 29th–31st Dec; normal production &amp; dispatch resume{' '}
                     <strong className="text-white">Monday 4th January</strong>). Orders placed now will arrive after Christmas.

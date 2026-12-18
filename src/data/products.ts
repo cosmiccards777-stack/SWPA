@@ -531,6 +531,109 @@ const ALL_PRODUCTS: Product[] = [
     "startingPrice": "12.99"
   },
   {
+    "id": 15980001000044,
+    "title": "Defund The BBC Heavyweight Joggers",
+    "handle": "defund-bbc-leg-joggers",
+    "body_html": "<p><strong>Heavyweight 280gsm Straight-Leg Statement Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s fit featuring bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the upper front right leg.</p><ul><li>Crisp DTF upper right thigh print (no embroidery delays)</li><li>Heavyweight 280gsm soft cotton-faced fleece</li><li>Elasticated waistband with inner drawcord &amp; side entry pockets</li><li>Straight hem leg opening — unisex fit for men &amp; women</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004401,
+        "product_id": 15980001000044,
+        "position": 1,
+        "alt": "Defund The BBC Heavyweight Joggers Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-leg-joggers.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004401, "product_id": 15980001000044, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "JH128-DBL-S", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } },
+      { "id": 610004402, "product_id": 15980001000044, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "JH128-DBL-M", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } },
+      { "id": 610004403, "product_id": 15980001000044, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "JH128-DBL-L", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } },
+      { "id": 610004404, "product_id": 15980001000044, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "JH128-DBL-XL", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } },
+      { "id": 610004405, "product_id": 15980001000044, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "JH128-DBL-2XL", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } },
+      { "id": 610004406, "product_id": 15980001000044, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "JH128-DBL-3XL", "price": "35.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004401, "product_id": 15980001000044, "position": 1, "alt": "Defund The BBC Heavyweight Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-leg-joggers.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-leg-joggers.webp",
+    "startingPrice": "35.99"
+  },
+  {
+    "id": 15980001000045,
+    "title": "Defund The BBC Premium Cuffed Joggers",
+    "handle": "defund-bbc-cuffed-joggers",
+    "body_html": "<p><strong>Premium 300gsm Organic Cotton Cuffed Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s tapered fit with elasticated ankle cuffs and bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the upper front right leg.</p><ul><li>High-definition upper right thigh print (fast UK dispatch)</li><li>Heavyweight 300gsm brushed organic cotton fleece</li><li>Elasticated ribbed ankle cuffs &amp; metal-tipped drawstrings</li><li>Deep side pockets &amp; back pocket — unisex fit for men &amp; women</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Cuffed Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 8720004501,
+        "product_id": 15980001000045,
+        "position": 1,
+        "alt": "Defund The BBC Premium Cuffed Joggers Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/defund-bbc-cuffed-joggers.webp"
+      }
+    ],
+    "variants": [
+      { "id": 610004501, "product_id": 15980001000045, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "STBU185-BLK-S", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } },
+      { "id": 610004502, "product_id": 15980001000045, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "STBU185-BLK-M", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } },
+      { "id": 610004503, "product_id": 15980001000045, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "STBU185-BLK-L", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } },
+      { "id": 610004504, "product_id": 15980001000045, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "STBU185-BLK-XL", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } },
+      { "id": 610004505, "product_id": 15980001000045, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "STBU185-BLK-2XL", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } },
+      { "id": 610004506, "product_id": 15980001000045, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "STBU185-BLK-3XL", "price": "44.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004501, "product_id": 15980001000045, "position": 1, "alt": "Defund The BBC Premium Cuffed Joggers Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cuffed-joggers.webp" } }
+    ],
+    "featuredImage": "/images/products/defund-bbc-cuffed-joggers.webp",
+    "startingPrice": "44.99"
+  },
+  {
     "id": 15975639318912,
     "title": "Original SWPA NIGHT PATROL HOODIE.",
     "handle": "original-swpa-night-patrol-hoodie",
