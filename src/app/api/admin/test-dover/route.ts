@@ -99,6 +99,88 @@ export async function POST(req: Request) {
   const authError = checkAdminAuth(req);
   if (authError) return authError;
 
+  const testType = (new URL(req.url).searchParams.get('test') || '').trim();
+
+  if (testType === 'defund-bbc') {
+    const orderId = `SWPA-DEFUND-BBC-TEST-${Date.now()}`;
+    const result = await submitOrderToInkthreadable({
+      orderId,
+      disableAutoPay: true,
+      shippingMethod: 'recorded',
+      shipping: {
+        fullName: 'SWPA Test Order',
+        address1: '10 Downing Street',
+        city: 'London',
+        postcode: 'SW1A 2AA',
+        countryCode: 'GB',
+        email: 'sales@swpamerch.uk',
+      },
+      items: [
+        {
+          handle: 'defund-bbc-hoodie',
+          sku: 'JH001-DBL-L',
+          quantity: 1,
+          title: 'Defund The BBC Heavyweight Hoodie',
+          size: 'Large',
+          color: 'Deep Black',
+          price: 39.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-hoodie-front.png',
+          backMockup: 'https://swpamerch.uk/images/products/defund-bbc-hoodie-back.png',
+        },
+        {
+          handle: 'defund-bbc-t-shirt',
+          sku: 'STTU964-BLK-L',
+          quantity: 1,
+          title: 'Defund The BBC Heavyweight T-Shirt',
+          size: 'Large',
+          color: 'Black',
+          price: 21.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-tee-front.png',
+          backMockup: 'https://swpamerch.uk/images/products/defund-bbc-tee-back.png',
+        },
+        {
+          handle: 'defund-bbc-cap',
+          sku: 'AS-1114-BLK',
+          quantity: 1,
+          title: 'Defund The BBC Classic Dad Cap',
+          size: 'One Size',
+          color: 'Black',
+          price: 24.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-cap.png',
+        },
+        {
+          handle: 'defund-bbc-mug',
+          sku: 'MUG-CER-WHI',
+          quantity: 1,
+          title: 'Defund The BBC 11oz Ceramic Mug',
+          size: '11oz',
+          color: 'Black',
+          price: 12.99,
+          mockup: 'https://swpamerch.uk/images/products/defund-bbc-mug.png',
+        },
+      ],
+    });
+
+    let verifiedInInkthreadable: ReturnType<typeof formatOrder> | null = null;
+    if (result.success && result.inkthreadableOrderId) {
+      try {
+        verifiedInInkthreadable = await fetchInkOrderById(result.inkthreadableOrderId);
+      } catch {
+        verifiedInInkthreadable = null;
+      }
+    }
+
+    return NextResponse.json({
+      ok: result.success,
+      test: 'defund-bbc',
+      dryRun: true,
+      autoPayDisabled: true,
+      orderId,
+      submitResult: result,
+      verifiedInInkthreadable,
+    });
+  }
+
   const orderId = `SWPA-DOVER400-TEST-${Date.now()}`;
   const result = await submitOrderToInkthreadable({
     orderId,

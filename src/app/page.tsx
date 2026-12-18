@@ -44,8 +44,12 @@ function sizedImg(src: string | undefined, width: number) {
 export default function HomePage() {
   const imageFor = (handle: string) => sizedImg(PRODUCTS.find((p) => p.handle === handle)?.featuredImage, 600);
 
-  // Featured: a hand-picked mix across men's, women's and categories (all 14 active bulletproof items)
+  // Featured: new Defund The BBC drop + hand-picked mix across men's, women's and categories
   const FEATURED_HANDLES = [
+    'defund-bbc-hoodie',
+    'defund-bbc-t-shirt',
+    'defund-bbc-cap',
+    'defund-bbc-mug',
     'original-swpa-night-patrol-hoodie',
     'awdis-college-hoodie-swpa-womens-night-patrol-hoodie',
     'swpa-classic-t-shirt',
