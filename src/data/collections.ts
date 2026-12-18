@@ -69,8 +69,10 @@ export const COLLECTIONS: Collection[] = [
     title: "Women's",
     navLabel: "Women's",
     description: "Women's-fit SWPA apparel — Lioness Edition hoodies, fitted tees, caps and stretch cargo trousers.",
-    // Women's = women's-cut adult garments only. Never kids/baby items.
-    filter: (p) => !isKidsOrBaby(p) && getGender(p) === 'womens',
+    // Women's = women's-cut adult garments + unisex items explicitly tagged Women's. Never kids/baby items.
+    filter: (p) =>
+      !isKidsOrBaby(p) &&
+      (getGender(p) === 'womens' || (p.tags || []).some((t) => t.toLowerCase() === "women's")),
   },
   {
     slug: 'kids',

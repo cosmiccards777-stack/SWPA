@@ -58,7 +58,7 @@ export interface Product {
 }
 
 /**
- * All 20 products active — exact DTF / Left Leg / Front Right Leg API titles confirmed directly by Inkthreadable Support.
+ * All 20 products active â€” exact DTF / Left Leg / Front Right Leg API titles confirmed directly by Inkthreadable Support.
  */
 export const PAUSED_HANDLES = new Set<string>([]);
 
@@ -74,7 +74,7 @@ export const CATEGORIES = [
 const ALL_PRODUCTS: Product[] = [
   {
     "id": 15980001000030,
-    "title": "SWPA Dover 400 Exclusive Hoodie — \"We Were There\"",
+    "title": "SWPA Dover 400 Exclusive Hoodie â€” \"We Were There\"",
     "handle": "swpa-dover-400-exclusive-hoodie",
     "body_html": "<p><strong>STRICTLY ATTENDEE-ONLY EXCLUSIVE RELEASE (05.09.26).</strong> This limited-edition commemorative hoodie is ONLY available to those who were physically there at Dover 400 and received the private attendee access code.</p><ul><li><strong>2-Sided Custom Print:</strong> Small Dover 400 crest on left chest and oversized full-dimension Dover 400 graphic across the back</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; kangaroo pouch pocket</li><li>Requires private attendee code to unlock checkout</li></ul>",
     "vendor": "SWPA Merch",
@@ -330,7 +330,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000040,
     "title": "Defund The BBC Hoodie",
     "handle": "defund-bbc-hoodie",
-    "body_html": "<p><strong>Heavyweight 2-Sided Statement Hoodie.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; front kangaroo pouch pocket</li><li>Soft cotton-faced fabric with twin-needle stitching</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "body_html": "<p><strong>Heavyweight 2-Sided Statement Hoodie.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; front kangaroo pouch pocket</li><li>Soft cotton-faced fabric with twin-needle stitching</li></ul><p><small>Independent commentary apparel â€” not affiliated with or endorsed by the BBC.</small></p>",
     "vendor": "Independent",
     "product_type": "Hoodies",
     "tags": [
@@ -365,7 +365,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/defund-bbc-hoodie-front.webp"
+        "src": "/images/products/defund-bbc-hoodie-front.webp?v=2"
       },
       {
         "id": 8720004002,
@@ -374,28 +374,28 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC Hoodie Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/defund-bbc-hoodie-back.webp"
+        "src": "/images/products/defund-bbc-hoodie-back.webp?v=2"
       }
     ],
     "variants": [
-      { "id": 610004001, "product_id": 15980001000040, "title": "X-Small", "option1": "X-Small", "option2": null, "option3": null, "sku": "JH001-DBL-XS", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004002, "product_id": 15980001000040, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "JH001-DBL-S", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004003, "product_id": 15980001000040, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "JH001-DBL-M", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004004, "product_id": 15980001000040, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "JH001-DBL-L", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004005, "product_id": 15980001000040, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004006, "product_id": 15980001000040, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-2XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004007, "product_id": 15980001000040, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-3XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004008, "product_id": 15980001000040, "title": "4X-Large", "option1": "4X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-4XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } },
-      { "id": 610004009, "product_id": 15980001000040, "title": "5X-Large", "option1": "5X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-5XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp" } }
+      { "id": 610004001, "product_id": 15980001000040, "title": "X-Small", "option1": "X-Small", "option2": null, "option3": null, "sku": "JH001-DBL-XS", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004002, "product_id": 15980001000040, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "JH001-DBL-S", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004003, "product_id": 15980001000040, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "JH001-DBL-M", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004004, "product_id": 15980001000040, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "JH001-DBL-L", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004005, "product_id": 15980001000040, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004006, "product_id": 15980001000040, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-2XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004007, "product_id": 15980001000040, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-3XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004008, "product_id": 15980001000040, "title": "4X-Large", "option1": "4X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-4XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } },
+      { "id": 610004009, "product_id": 15980001000040, "title": "5X-Large", "option1": "5X-Large", "option2": null, "option3": null, "sku": "JH001-DBL-5XL", "price": "39.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004001, "product_id": 15980001000040, "position": 1, "alt": "Defund The BBC Hoodie Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-hoodie-front.webp?v=2" } }
     ],
-    "featuredImage": "/images/products/defund-bbc-hoodie-front.webp",
+    "featuredImage": "/images/products/defund-bbc-hoodie-front.webp?v=2",
     "startingPrice": "39.99"
   },
   {
     "id": 15980001000041,
     "title": "Defund The BBC Classic T-Shirt",
     "handle": "defund-bbc-t-shirt",
-    "body_html": "<p><strong>Premium 2-Sided Ringspun Cotton T-Shirt.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>100% ringspun combed organic cotton (180gsm)</li><li>Classic crew neck fit with taped neck and shoulders</li><li>Soft-touch breathable finish</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "body_html": "<p><strong>Premium 2-Sided Ringspun Cotton T-Shirt.</strong> Features bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>100% ringspun combed organic cotton (180gsm)</li><li>Classic crew neck fit with taped neck and shoulders</li><li>Soft-touch breathable finish</li></ul><p><small>Independent commentary apparel â€” not affiliated with or endorsed by the BBC.</small></p>",
     "vendor": "Independent",
     "product_type": "T-Shirts",
     "tags": [
@@ -428,7 +428,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC Classic T-Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/defund-bbc-t-shirt-front.webp"
+        "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2"
       },
       {
         "id": 8720004102,
@@ -437,25 +437,25 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC Classic T-Shirt Back",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/defund-bbc-t-shirt-back.webp"
+        "src": "/images/products/defund-bbc-t-shirt-back.webp?v=2"
       }
     ],
     "variants": [
-      { "id": 610004101, "product_id": 15980001000041, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "STTU964-BLK-S", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
-      { "id": 610004102, "product_id": 15980001000041, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "STTU964-BLK-M", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
-      { "id": 610004103, "product_id": 15980001000041, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "STTU964-BLK-L", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
-      { "id": 610004104, "product_id": 15980001000041, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
-      { "id": 610004105, "product_id": 15980001000041, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-2XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } },
-      { "id": 610004106, "product_id": 15980001000041, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-3XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp" } }
+      { "id": 610004101, "product_id": 15980001000041, "title": "Small", "option1": "Small", "option2": null, "option3": null, "sku": "STTU964-BLK-S", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } },
+      { "id": 610004102, "product_id": 15980001000041, "title": "Medium", "option1": "Medium", "option2": null, "option3": null, "sku": "STTU964-BLK-M", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } },
+      { "id": 610004103, "product_id": 15980001000041, "title": "Large", "option1": "Large", "option2": null, "option3": null, "sku": "STTU964-BLK-L", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } },
+      { "id": 610004104, "product_id": 15980001000041, "title": "X-Large", "option1": "X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } },
+      { "id": 610004105, "product_id": 15980001000041, "title": "2X-Large", "option1": "2X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-2XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } },
+      { "id": 610004106, "product_id": 15980001000041, "title": "3X-Large", "option1": "3X-Large", "option2": null, "option3": null, "sku": "STTU964-BLK-3XL", "price": "21.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004101, "product_id": 15980001000041, "position": 1, "alt": "Defund The BBC Classic T-Shirt Front", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-t-shirt-front.webp?v=2" } }
     ],
-    "featuredImage": "/images/products/defund-bbc-t-shirt-front.webp",
+    "featuredImage": "/images/products/defund-bbc-t-shirt-front.webp?v=2",
     "startingPrice": "21.99"
   },
   {
     "id": 15980001000042,
     "title": "Defund The BBC Surf Cap",
     "handle": "defund-bbc-cap",
-    "body_html": "<p><strong>Structured 5-Panel DTF Printed Cap.</strong> Features crisp, durable Direct-to-Film (DTF) printed &ldquo;DEFUND THE BBC&rdquo; distressed typography with crimson strikethrough across the front crown.</p><ul><li>High-definition DTF front print (crisp detail &amp; fast UK dispatch — not embroidered)</li><li>100% cotton mid-weight structured 5-panel surf cap</li><li>Curved peak with tonal stitched eyelets</li><li>Adjustable snapback / strap closure — One Size Fits Most</li></ul><p><small>Independent commentary apparel — not affiliated with or endorsed by the BBC.</small></p>",
+    "body_html": "<p><strong>Structured 5-Panel DTF Printed Cap.</strong> Features crisp, durable Direct-to-Film (DTF) printed &ldquo;DEFUND THE BBC&rdquo; distressed typography with crimson strikethrough across the front crown.</p><ul><li>High-definition DTF front print (crisp detail &amp; fast UK dispatch â€” not embroidered)</li><li>100% cotton mid-weight structured 5-panel surf cap</li><li>Curved peak with tonal stitched eyelets</li><li>Adjustable snapback / strap closure â€” One Size Fits Most</li></ul><p><small>Independent commentary apparel â€” not affiliated with or endorsed by the BBC.</small></p>",
     "vendor": "Independent",
     "product_type": "Accessories",
     "tags": [
@@ -482,20 +482,20 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC Black Surf Cap",
         "width": 1024,
         "height": 1200,
-        "src": "/images/products/defund-bbc-cap-black.webp"
+        "src": "/images/products/defund-bbc-cap-black.webp?v=2"
       }
     ],
     "variants": [
-      { "id": 610004201, "product_id": 15980001000042, "title": "One Size", "option1": "One Size", "option2": null, "option3": null, "sku": "AS-1114-BLK", "price": "24.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004201, "product_id": 15980001000042, "position": 1, "alt": "Defund The BBC Black Surf Cap", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cap-black.webp" } }
+      { "id": 610004201, "product_id": 15980001000042, "title": "One Size", "option1": "One Size", "option2": null, "option3": null, "sku": "AS-1114-BLK", "price": "24.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004201, "product_id": 15980001000042, "position": 1, "alt": "Defund The BBC Black Surf Cap", "width": 1024, "height": 1200, "src": "/images/products/defund-bbc-cap-black.webp?v=2" } }
     ],
-    "featuredImage": "/images/products/defund-bbc-cap-black.webp",
+    "featuredImage": "/images/products/defund-bbc-cap-black.webp?v=2",
     "startingPrice": "24.99"
   },
   {
     "id": 15980001000043,
     "title": "Defund The BBC 11oz Ceramic Mug",
     "handle": "defund-bbc-mug",
-    "body_html": "<p><strong>Heavyweight 11oz Gloss Ceramic Mug.</strong> Full-bleed pitch-black wraparound print featuring bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough on both sides.</p><ul><li>11oz (325ml) high-gloss ceramic with crisp white interior &amp; handle</li><li>Double-sided full-colour dye-sublimation black wrap (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul><p><small>Independent commentary merchandise — not affiliated with or endorsed by the BBC.</small></p>",
+    "body_html": "<p><strong>Heavyweight 11oz Gloss Ceramic Mug.</strong> Full-bleed pitch-black wraparound print featuring bold distressed &ldquo;DEFUND THE BBC&rdquo; typography with crimson strikethrough on both sides.</p><ul><li>11oz (325ml) high-gloss ceramic with crisp white interior &amp; handle</li><li>Double-sided full-colour dye-sublimation black wrap (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul><p><small>Independent commentary merchandise â€” not affiliated with or endorsed by the BBC.</small></p>",
     "vendor": "Independent",
     "product_type": "Accessories",
     "tags": [
@@ -521,20 +521,20 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/defund-bbc-mug.webp"
+        "src": "/images/products/defund-bbc-mug.webp?v=2"
       }
     ],
     "variants": [
-      { "id": 610004301, "product_id": 15980001000043, "title": "11oz", "option1": "11oz", "option2": null, "option3": null, "sku": "MUG-CER-WHI", "price": "12.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004301, "product_id": 15980001000043, "position": 1, "alt": "Defund The BBC 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/defund-bbc-mug.webp" } }
+      { "id": 610004301, "product_id": 15980001000043, "title": "11oz", "option1": "11oz", "option2": null, "option3": null, "sku": "MUG-CER-WHI", "price": "12.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004301, "product_id": 15980001000043, "position": 1, "alt": "Defund The BBC 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/defund-bbc-mug.webp?v=2" } }
     ],
-    "featuredImage": "/images/products/defund-bbc-mug.webp",
+    "featuredImage": "/images/products/defund-bbc-mug.webp?v=2",
     "startingPrice": "12.99"
   },
   {
     "id": 15975639318912,
     "title": "Original SWPA NIGHT PATROL HOODIE.",
     "handle": "original-swpa-night-patrol-hoodie",
-    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "body_html": "<p><b>Material:Â </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight:Â </b>280 gsm</p>\n",
     "published_at": "2026-09-30T22:42:28+01:00",
     "created_at": "2026-09-30T22:42:28+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -984,9 +984,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15969930215808,
-    "title": "SWPA Women’s Lioness Crest Hoodie",
+    "title": "SWPA Womenâ€™s Lioness Crest Hoodie",
     "handle": "awdis-college-hoodie-7691-7691",
-    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "body_html": "<p><b>Material:Â </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight:Â </b>280 gsm</p>\n",
     "published_at": "2026-09-28T00:47:48+01:00",
     "created_at": "2026-09-28T00:47:48+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -2038,7 +2038,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000016,
     "title": "SWPA Women's Classic Crest Hoodie",
     "handle": "swpa-womens-classic-crest-hoodie",
-    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "body_html": "<p><b>Material:Â </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight:Â </b>280 gsm</p>\n",
     "published_at": "2026-09-28T00:47:48+01:00",
     "created_at": "2026-09-28T00:47:48+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -2788,9 +2788,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15969930150272,
-    "title": "SWPA Women’s Night Patrol Hoodie – Lioness Edition",
+    "title": "SWPA Womenâ€™s Night Patrol Hoodie â€“ Lioness Edition",
     "handle": "awdis-college-hoodie-swpa-womens-night-patrol-hoodie",
-    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "body_html": "<p><b>Material:Â </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight:Â </b>280 gsm</p>\n",
     "published_at": "2026-09-28T00:46:19+01:00",
     "created_at": "2026-09-28T00:46:19+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -3840,9 +3840,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15969929429376,
-    "title": "SWPA Night Patrol Hoodie – Black",
+    "title": "SWPA Night Patrol Hoodie â€“ Black",
     "handle": "awdis-college-hoodie-black-night-patrol-hoodie-mens",
-    "body_html": "<p><b>Material: </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight: </b>280 gsm</p>\n",
+    "body_html": "<p><b>Material:Â </b>80% ringspun cotton/20% polyester.</p>\n\n<ul>\n\t<li>Drop shoulder style.</li>\n\t<li>Soft cotton faced fabric.</li>\n\t<li>Double fabric hood with self colour drawcord.</li>\n\t<li>Front pouch pocket with small hidden opening for ear phone cord feed.</li>\n\t<li>Ribbed cuffs and hem.</li>\n\t<li>Twin needle stitching.</li>\n\t<li>WRAP Certified Production.</li>\n</ul>\n\n<p><b>Weight:Â </b>280 gsm</p>\n",
     "published_at": "2026-09-28T00:41:09+01:00",
     "created_at": "2026-09-28T00:41:09+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -4294,7 +4294,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15961085280640,
     "title": "Women's Stretch Cargo Trousers",
     "handle": "womens-plain-black-stretch-cargo-trousers",
-    "body_html": "<p>Women's stretch cargo trousers with a regular workwear fit. Breathable four-way stretch fabric keeps you comfortable and fresh all day, with durable easy-care construction and practical multi-pocket storage.</p><p><strong>Fabric:</strong> 42% Polyester, 33% Recycled Polyester, 19% Viscose, 6% Elastane.</p><p><strong>Fabric Weight:</strong> 210 gsm.</p><p><strong>Key Features:</strong></p><ul><li>Breathable four-way stretch for easy movement and all-day comfort</li><li>Durable, crease-resistant and easy-care</li><li>Buttoned waistband, drawcord and zip fly</li><li>Multiple mobile-friendly, coin and zip pockets</li><li>Hem vents for easier movement</li><li>Inside leg: 74 cm</li></ul><p><strong>Washing Instructions:</strong> Wash at 30°C. Do not tumble dry. Do not iron.</p>",
+    "body_html": "<p>Women's stretch cargo trousers with a regular workwear fit. Breathable four-way stretch fabric keeps you comfortable and fresh all day, with durable easy-care construction and practical multi-pocket storage.</p><p><strong>Fabric:</strong> 42% Polyester, 33% Recycled Polyester, 19% Viscose, 6% Elastane.</p><p><strong>Fabric Weight:</strong> 210 gsm.</p><p><strong>Key Features:</strong></p><ul><li>Breathable four-way stretch for easy movement and all-day comfort</li><li>Durable, crease-resistant and easy-care</li><li>Buttoned waistband, drawcord and zip fly</li><li>Multiple mobile-friendly, coin and zip pockets</li><li>Hem vents for easier movement</li><li>Inside leg: 74 cm</li></ul><p><strong>Washing Instructions:</strong> Wash at 30Â°C. Do not tumble dry. Do not iron.</p>",
     "published_at": "2026-09-22T03:55:12+01:00",
     "created_at": "2026-09-22T03:55:11+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -4928,7 +4928,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15961085247872,
     "title": "Men's Black Stretch Cargo Trousers",
     "handle": "mens-plain-black-stretch-cargo-trousers",
-    "body_html": "<p>Black men's stretch cargo trousers featuring the official Southwest Patriots Alliance crest on the left leg. Regular workwear fit with breathable four-way stretch fabric, durable easy-care construction, and practical multi-pocket storage.</p><p><strong>Fabric:</strong> 42% Polyester, 33% Recycled Polyester, 19% Viscose, 6% Elastane.</p><p><strong>Fabric Weight:</strong> 210 gsm.</p><p><strong>Key Features:</strong></p><ul><li>Official SWPA crest on left leg</li><li>Breathable four-way stretch for easy movement and all-day comfort</li><li>Durable, crease-resistant and easy-care</li><li>Buttoned waistband, drawcord and zip fly</li><li>Multiple mobile-friendly, coin and zip pockets</li><li>Hem vents for easier movement</li><li>Regular leg: 75 cm / Long leg: 86 cm</li></ul><p><strong>Washing Instructions:</strong> Wash at 30°C. Do not tumble dry. Do not iron.</p>",
+    "body_html": "<p>Black men's stretch cargo trousers featuring the official Southwest Patriots Alliance crest on the left leg. Regular workwear fit with breathable four-way stretch fabric, durable easy-care construction, and practical multi-pocket storage.</p><p><strong>Fabric:</strong> 42% Polyester, 33% Recycled Polyester, 19% Viscose, 6% Elastane.</p><p><strong>Fabric Weight:</strong> 210 gsm.</p><p><strong>Key Features:</strong></p><ul><li>Official SWPA crest on left leg</li><li>Breathable four-way stretch for easy movement and all-day comfort</li><li>Durable, crease-resistant and easy-care</li><li>Buttoned waistband, drawcord and zip fly</li><li>Multiple mobile-friendly, coin and zip pockets</li><li>Hem vents for easier movement</li><li>Regular leg: 75 cm / Long leg: 86 cm</li></ul><p><strong>Washing Instructions:</strong> Wash at 30Â°C. Do not tumble dry. Do not iron.</p>",
     "published_at": "2026-09-22T03:55:09+01:00",
     "created_at": "2026-09-22T03:55:08+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -5106,7 +5106,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15961082921344,
     "title": "SWPA Snood",
     "handle": "swpa-snood",
-    "body_html": "<p><strong>SWPA Snood</strong></p>\n<p>A pitch-black seamless multi-use neck gaiter featuring the centered Southwest Patriots Alliance lion crest. Wear it as a snood, neck warmer, headband, bandana or non-medical face covering.</p>\n<ul>\n<li>One size fits all — seamless tubular design for comfort</li>\n<li>100% breathable microfibre polyester</li>\n<li>Full-coverage dye-sublimation print in deep black with crisp centered SWPA crest</li>\n<li>Machine washable, quick-drying and reusable</li>\n<li><strong>Separate Postage &amp; 5-Day Production:</strong> Custom dye-sublimation takes <strong>5 working days</strong> to produce and dispatches from a <strong>second supplier</strong>. If ordered alongside hoodies or other items, your snood will arrive in <strong>separate postage on a different day later</strong> (at no extra shipping cost).</li>\n</ul>\n<p><small>Note: Because of the all-over dye-sublimation process, subtle print creasing along natural fold lines is normal. This product is not personal protective equipment (PPE) or a medical face covering.</small></p>",
+    "body_html": "<p><strong>SWPA Snood</strong></p>\n<p>A pitch-black seamless multi-use neck gaiter featuring the centered Southwest Patriots Alliance lion crest. Wear it as a snood, neck warmer, headband, bandana or non-medical face covering.</p>\n<ul>\n<li>One size fits all â€” seamless tubular design for comfort</li>\n<li>100% breathable microfibre polyester</li>\n<li>Full-coverage dye-sublimation print in deep black with crisp centered SWPA crest</li>\n<li>Machine washable, quick-drying and reusable</li>\n<li><strong>Separate Postage &amp; 5-Day Production:</strong> Custom dye-sublimation takes <strong>5 working days</strong> to produce and dispatches from a <strong>second supplier</strong>. If ordered alongside hoodies or other items, your snood will arrive in <strong>separate postage on a different day later</strong> (at no extra shipping cost).</li>\n</ul>\n<p><small>Note: Because of the all-over dye-sublimation process, subtle print creasing along natural fold lines is normal. This product is not personal protective equipment (PPE) or a medical face covering.</small></p>",
     "published_at": "2026-09-22T03:49:42+01:00",
     "created_at": "2026-09-22T03:49:35+01:00",
     "updated_at": "2026-11-28T18:05:00+00:00",
@@ -5185,7 +5185,7 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15961026691456,
-    "title": "SWPA Classic Crest Weatherproof Car Sticker – 3×4in",
+    "title": "SWPA Classic Crest Weatherproof Car Sticker â€“ 3Ã—4in",
     "handle": "swpa-weatherproof-car-sticker-3-4in",
     "body_html": "<p>Small SWPA kiss-cut vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
     "published_at": "2026-09-22T02:58:59+01:00",
@@ -5250,9 +5250,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15961044550016,
-    "title": "SWPA “Stop the Boats” Rectangular Car Sticker",
+    "title": "SWPA â€œStop the Boatsâ€ Rectangular Car Sticker",
     "handle": "swpa-stop-the-boats-rectangular-car-sticker",
-    "body_html": "<p>Rectangular SWPA car sticker featuring the “Stop the Boats” design with a Union Jack background, masked megaphone figure and British heraldic details. Vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
+    "body_html": "<p>Rectangular SWPA car sticker featuring the â€œStop the Boatsâ€ design with a Union Jack background, masked megaphone figure and British heraldic details. Vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
     "published_at": "2026-09-22T02:58:55+01:00",
     "created_at": "2026-09-22T02:43:54+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -5317,9 +5317,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15961044484480,
-    "title": "SWPA “Whose Streets? Our Streets!” Car Sticker",
+    "title": "SWPA â€œWhose Streets? Our Streets!â€ Car Sticker",
     "handle": "swpa-whose-streets-our-streets-car-sticker",
-    "body_html": "<p>SWPA car sticker featuring the “Whose Streets? Our Streets!” design with a Union Jack background, masked megaphone figure and British heraldic details. Kiss-cut vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
+    "body_html": "<p>SWPA car sticker featuring the â€œWhose Streets? Our Streets!â€ design with a Union Jack background, masked megaphone figure and British heraldic details. Kiss-cut vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
     "published_at": "2026-09-22T02:58:54+01:00",
     "created_at": "2026-09-22T02:43:48+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -5383,9 +5383,9 @@ const ALL_PRODUCTS: Product[] = [
   },
   {
     "id": 15961044517248,
-    "title": "SWPA “Stop the Boats” Round Car Sticker",
+    "title": "SWPA â€œStop the Boatsâ€ Round Car Sticker",
     "handle": "swpa-stop-the-boats-round-car-sticker",
-    "body_html": "<p>Round SWPA car sticker featuring the “Stop the Boats” design with a Union Jack background, masked megaphone figure and British heraldic details. Vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
+    "body_html": "<p>Round SWPA car sticker featuring the â€œStop the Boatsâ€ design with a Union Jack background, masked megaphone figure and British heraldic details. Vinyl sticker suitable for cars, windows and other smooth surfaces. Waterproof and designed for outdoor use for up to 18 months.</p>",
     "published_at": "2026-09-22T02:58:53+01:00",
     "created_at": "2026-09-22T02:43:51+01:00",
     "updated_at": "2026-11-13T23:30:50+00:00",
@@ -5452,7 +5452,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15960998871424,
     "title": "SWPA Bag for Life - Long Handles",
     "handle": "swpa-bag-for-life-long-handles",
-    "body_html": "<p><b>Material: </b>100% cotton.</p>\n\n<ul>\n\t<li>Carry/shoulder straps (67cm long).</li>\n\t<li>Capacity 10 litres.</li>\n</ul>\n\n<p><b>Weight: </b>140 gsm.</p>\n",
+    "body_html": "<p><b>Material:Â </b>100% cotton.</p>\n\n<ul>\n\t<li>Carry/shoulder straps (67cm long).</li>\n\t<li>Capacity 10 litres.</li>\n</ul>\n\n<p><b>Weight:Â </b>140 gsm.</p>\n",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "tags": [],
@@ -7048,7 +7048,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000012,
     "title": "SWPA \"One Faith, One Nation\" 11oz Mug",
     "handle": "swpa-one-nation-mug",
-    "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the full Southwest Patriots Alliance — One Faith, One Nation, One People crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "body_html": "<p>Heavyweight glossy white 11oz ceramic mug featuring the full Southwest Patriots Alliance â€” One Faith, One Nation, One People crest printed crisp on both sides.</p><ul><li>11oz (325ml) high-gloss white ceramic</li><li>Double-sided full-colour dye-sublimation print (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "tags": [
@@ -7320,7 +7320,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000024,
     "title": "SWPA Ultra-Heavyweight 440gsm Winter Hoodie",
     "handle": "swpa-heavyweight-440gsm-hoodie",
-    "body_html": "<p><strong>Our thickest, heaviest winter hoodie — built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SWPA Classic Crest on the chest and an oversized full-dimension crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Chest crest + oversized back crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
+    "body_html": "<p><strong>Our thickest, heaviest winter hoodie â€” built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SWPA Classic Crest on the chest and an oversized full-dimension crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Chest crest + oversized back crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Hoodies",
     "tags": [
@@ -7483,7 +7483,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000025,
     "title": "SWPA Kids Classic Crest Hoodie",
     "handle": "swpa-kids-classic-hoodie",
-    "body_html": "<p>Warm 280gsm kids pullover hoodie featuring the official SWPA Classic Crest on the chest and large across the back — matching the adult range.</p><ul><li>Double-sided print (Front chest crest + large back crest)</li><li>80% Ringspun Cotton / 20% Polyester soft cotton-faced fabric (280gsm)</li><li>No drawcords (complies with UK/EU child safety regulations)</li><li>Double fabric hood, front kangaroo pouch pocket, ribbed cuffs &amp; hem</li></ul>",
+    "body_html": "<p>Warm 280gsm kids pullover hoodie featuring the official SWPA Classic Crest on the chest and large across the back â€” matching the adult range.</p><ul><li>Double-sided print (Front chest crest + large back crest)</li><li>80% Ringspun Cotton / 20% Polyester soft cotton-faced fabric (280gsm)</li><li>No drawcords (complies with UK/EU child safety regulations)</li><li>Double fabric hood, front kangaroo pouch pocket, ribbed cuffs &amp; hem</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Hoodies",
     "tags": [
@@ -7506,11 +7506,11 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Size",
         "position": 2,
         "values": [
-          "Age 3–4",
-          "Age 5–6",
-          "Age 7–8",
-          "Age 9–11",
-          "Age 12–13"
+          "Age 3â€“4",
+          "Age 5â€“6",
+          "Age 7â€“8",
+          "Age 9â€“11",
+          "Age 12â€“13"
         ]
       }
     ],
@@ -7556,9 +7556,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002501,
         "product_id": 15980001000025,
-        "title": "Deep Black / Age 3–4",
+        "title": "Deep Black / Age 3â€“4",
         "option1": "Deep Black",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH001B-DBL-3-4",
         "price": "31.99",
@@ -7578,9 +7578,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002502,
         "product_id": 15980001000025,
-        "title": "Deep Black / Age 5–6",
+        "title": "Deep Black / Age 5â€“6",
         "option1": "Deep Black",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH001B-DBL-5-6",
         "price": "31.99",
@@ -7600,9 +7600,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002503,
         "product_id": 15980001000025,
-        "title": "Deep Black / Age 7–8",
+        "title": "Deep Black / Age 7â€“8",
         "option1": "Deep Black",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH001B-DBL-7-8",
         "price": "31.99",
@@ -7622,9 +7622,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002504,
         "product_id": 15980001000025,
-        "title": "Deep Black / Age 9–11",
+        "title": "Deep Black / Age 9â€“11",
         "option1": "Deep Black",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH001B-DBL-9-11",
         "price": "31.99",
@@ -7644,9 +7644,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002505,
         "product_id": 15980001000025,
-        "title": "Deep Black / Age 12–13",
+        "title": "Deep Black / Age 12â€“13",
         "option1": "Deep Black",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH001B-DBL-12-13",
         "price": "31.99",
@@ -7666,9 +7666,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002506,
         "product_id": 15980001000025,
-        "title": "Candyfloss Pink / Age 3–4",
+        "title": "Candyfloss Pink / Age 3â€“4",
         "option1": "Candyfloss Pink",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH001B-CFP-3-4",
         "price": "31.99",
@@ -7688,9 +7688,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002507,
         "product_id": 15980001000025,
-        "title": "Candyfloss Pink / Age 5–6",
+        "title": "Candyfloss Pink / Age 5â€“6",
         "option1": "Candyfloss Pink",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH001B-CFP-5-6",
         "price": "31.99",
@@ -7710,9 +7710,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002508,
         "product_id": 15980001000025,
-        "title": "Candyfloss Pink / Age 7–8",
+        "title": "Candyfloss Pink / Age 7â€“8",
         "option1": "Candyfloss Pink",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH001B-CFP-7-8",
         "price": "31.99",
@@ -7732,9 +7732,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002509,
         "product_id": 15980001000025,
-        "title": "Candyfloss Pink / Age 9–11",
+        "title": "Candyfloss Pink / Age 9â€“11",
         "option1": "Candyfloss Pink",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH001B-CFP-9-11",
         "price": "31.99",
@@ -7754,9 +7754,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002510,
         "product_id": 15980001000025,
-        "title": "Candyfloss Pink / Age 12–13",
+        "title": "Candyfloss Pink / Age 12â€“13",
         "option1": "Candyfloss Pink",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH001B-CFP-12-13",
         "price": "31.99",
@@ -7776,9 +7776,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002511,
         "product_id": 15980001000025,
-        "title": "Digital Lavender / Age 3–4",
+        "title": "Digital Lavender / Age 3â€“4",
         "option1": "Digital Lavender",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH001B-DTL-3-4",
         "price": "31.99",
@@ -7798,9 +7798,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002512,
         "product_id": 15980001000025,
-        "title": "Digital Lavender / Age 5–6",
+        "title": "Digital Lavender / Age 5â€“6",
         "option1": "Digital Lavender",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH001B-DTL-5-6",
         "price": "31.99",
@@ -7820,9 +7820,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002513,
         "product_id": 15980001000025,
-        "title": "Digital Lavender / Age 7–8",
+        "title": "Digital Lavender / Age 7â€“8",
         "option1": "Digital Lavender",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH001B-DTL-7-8",
         "price": "31.99",
@@ -7842,9 +7842,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002514,
         "product_id": 15980001000025,
-        "title": "Digital Lavender / Age 9–11",
+        "title": "Digital Lavender / Age 9â€“11",
         "option1": "Digital Lavender",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH001B-DTL-9-11",
         "price": "31.99",
@@ -7864,9 +7864,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002515,
         "product_id": 15980001000025,
-        "title": "Digital Lavender / Age 12–13",
+        "title": "Digital Lavender / Age 12â€“13",
         "option1": "Digital Lavender",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH001B-DTL-12-13",
         "price": "31.99",
@@ -7915,11 +7915,11 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Size",
         "position": 2,
         "values": [
-          "Age 3–4",
-          "Age 5–6",
-          "Age 7–8",
-          "Age 9–11",
-          "Age 12–13"
+          "Age 3â€“4",
+          "Age 5â€“6",
+          "Age 7â€“8",
+          "Age 9â€“11",
+          "Age 12â€“13"
         ]
       }
     ],
@@ -7965,9 +7965,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002601,
         "product_id": 15980001000026,
-        "title": "Deep Black / Age 3–4",
+        "title": "Deep Black / Age 3â€“4",
         "option1": "Deep Black",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH030B-DBL-3-4",
         "price": "27.99",
@@ -7987,9 +7987,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002602,
         "product_id": 15980001000026,
-        "title": "Deep Black / Age 5–6",
+        "title": "Deep Black / Age 5â€“6",
         "option1": "Deep Black",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH030B-DBL-5-6",
         "price": "27.99",
@@ -8009,9 +8009,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002603,
         "product_id": 15980001000026,
-        "title": "Deep Black / Age 7–8",
+        "title": "Deep Black / Age 7â€“8",
         "option1": "Deep Black",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH030B-DBL-7-8",
         "price": "27.99",
@@ -8031,9 +8031,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002604,
         "product_id": 15980001000026,
-        "title": "Deep Black / Age 9–11",
+        "title": "Deep Black / Age 9â€“11",
         "option1": "Deep Black",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH030B-DBL-9-11",
         "price": "27.99",
@@ -8053,9 +8053,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002605,
         "product_id": 15980001000026,
-        "title": "Deep Black / Age 12–13",
+        "title": "Deep Black / Age 12â€“13",
         "option1": "Deep Black",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH030B-DBL-12-13",
         "price": "27.99",
@@ -8075,9 +8075,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002606,
         "product_id": 15980001000026,
-        "title": "Baby Pink / Age 3–4",
+        "title": "Baby Pink / Age 3â€“4",
         "option1": "Baby Pink",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH030B-BPI-3-4",
         "price": "27.99",
@@ -8097,9 +8097,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002607,
         "product_id": 15980001000026,
-        "title": "Baby Pink / Age 5–6",
+        "title": "Baby Pink / Age 5â€“6",
         "option1": "Baby Pink",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH030B-BPI-5-6",
         "price": "27.99",
@@ -8119,9 +8119,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002608,
         "product_id": 15980001000026,
-        "title": "Baby Pink / Age 7–8",
+        "title": "Baby Pink / Age 7â€“8",
         "option1": "Baby Pink",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH030B-BPI-7-8",
         "price": "27.99",
@@ -8141,9 +8141,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002609,
         "product_id": 15980001000026,
-        "title": "Baby Pink / Age 9–11",
+        "title": "Baby Pink / Age 9â€“11",
         "option1": "Baby Pink",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH030B-BPI-9-11",
         "price": "27.99",
@@ -8163,9 +8163,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002610,
         "product_id": 15980001000026,
-        "title": "Baby Pink / Age 12–13",
+        "title": "Baby Pink / Age 12â€“13",
         "option1": "Baby Pink",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH030B-BPI-12-13",
         "price": "27.99",
@@ -8185,9 +8185,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002611,
         "product_id": 15980001000026,
-        "title": "Digital Lavender / Age 3–4",
+        "title": "Digital Lavender / Age 3â€“4",
         "option1": "Digital Lavender",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "JH030B-DTL-3-4",
         "price": "27.99",
@@ -8207,9 +8207,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002612,
         "product_id": 15980001000026,
-        "title": "Digital Lavender / Age 5–6",
+        "title": "Digital Lavender / Age 5â€“6",
         "option1": "Digital Lavender",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "JH030B-DTL-5-6",
         "price": "27.99",
@@ -8229,9 +8229,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002613,
         "product_id": 15980001000026,
-        "title": "Digital Lavender / Age 7–8",
+        "title": "Digital Lavender / Age 7â€“8",
         "option1": "Digital Lavender",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "JH030B-DTL-7-8",
         "price": "27.99",
@@ -8251,9 +8251,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002614,
         "product_id": 15980001000026,
-        "title": "Digital Lavender / Age 9–11",
+        "title": "Digital Lavender / Age 9â€“11",
         "option1": "Digital Lavender",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "JH030B-DTL-9-11",
         "price": "27.99",
@@ -8273,9 +8273,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002615,
         "product_id": 15980001000026,
-        "title": "Digital Lavender / Age 12–13",
+        "title": "Digital Lavender / Age 12â€“13",
         "option1": "Digital Lavender",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "JH030B-DTL-12-13",
         "price": "27.99",
@@ -8322,11 +8322,11 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Size",
         "position": 2,
         "values": [
-          "Age 3–4",
-          "Age 5–6",
-          "Age 7–8",
-          "Age 9–11",
-          "Age 12–13"
+          "Age 3â€“4",
+          "Age 5â€“6",
+          "Age 7â€“8",
+          "Age 9â€“11",
+          "Age 12â€“13"
         ]
       }
     ],
@@ -8354,9 +8354,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002701,
         "product_id": 15980001000027,
-        "title": "Solid Charcoal / Age 3–4",
+        "title": "Solid Charcoal / Age 3â€“4",
         "option1": "Solid Charcoal",
-        "option2": "Age 3–4",
+        "option2": "Age 3â€“4",
         "option3": null,
         "sku": "AT002J-SOC-3-4",
         "price": "18.99",
@@ -8376,9 +8376,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002702,
         "product_id": 15980001000027,
-        "title": "Solid Charcoal / Age 5–6",
+        "title": "Solid Charcoal / Age 5â€“6",
         "option1": "Solid Charcoal",
-        "option2": "Age 5–6",
+        "option2": "Age 5â€“6",
         "option3": null,
         "sku": "AT002J-SOC-5-6",
         "price": "18.99",
@@ -8398,9 +8398,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002703,
         "product_id": 15980001000027,
-        "title": "Solid Charcoal / Age 7–8",
+        "title": "Solid Charcoal / Age 7â€“8",
         "option1": "Solid Charcoal",
-        "option2": "Age 7–8",
+        "option2": "Age 7â€“8",
         "option3": null,
         "sku": "AT002J-SOC-7-8",
         "price": "18.99",
@@ -8420,9 +8420,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002704,
         "product_id": 15980001000027,
-        "title": "Solid Charcoal / Age 9–11",
+        "title": "Solid Charcoal / Age 9â€“11",
         "option1": "Solid Charcoal",
-        "option2": "Age 9–11",
+        "option2": "Age 9â€“11",
         "option3": null,
         "sku": "AT002J-SOC-9-11",
         "price": "18.99",
@@ -8442,9 +8442,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002705,
         "product_id": 15980001000027,
-        "title": "Solid Charcoal / Age 12–13",
+        "title": "Solid Charcoal / Age 12â€“13",
         "option1": "Solid Charcoal",
-        "option2": "Age 12–13",
+        "option2": "Age 12â€“13",
         "option3": null,
         "sku": "AT002J-SOC-12-13",
         "price": "18.99",
@@ -8469,7 +8469,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000028,
     "title": "SWPA Organic Baby Bodysuit",
     "handle": "swpa-baby-bodysuit",
-    "body_html": "<p>Ultra-soft 100% organic ringspun combed cotton babygrow featuring the official Southwest Patriots Alliance crest printed on the front.</p><ul><li>Front DTF print (gentle, crisp, baby-safe finish — no back print)</li><li>100% Organic Ringspun Combed Cotton (210gsm)</li><li>Easy snap placket at the shoulder &amp; snap closure at the bottom</li><li>1×1 rib binding at neck collar and leg openings</li></ul>",
+    "body_html": "<p>Ultra-soft 100% organic ringspun combed cotton babygrow featuring the official Southwest Patriots Alliance crest printed on the front.</p><ul><li>Front DTF print (gentle, crisp, baby-safe finish â€” no back print)</li><li>100% Organic Ringspun Combed Cotton (210gsm)</li><li>Easy snap placket at the shoulder &amp; snap closure at the bottom</li><li>1Ã—1 rib binding at neck collar and leg openings</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "T-Shirts",
     "tags": [
@@ -8493,10 +8493,10 @@ const ALL_PRODUCTS: Product[] = [
         "name": "Size",
         "position": 2,
         "values": [
-          "0–3 Months",
-          "3–6 Months",
-          "6–12 Months",
-          "12–18 Months"
+          "0â€“3 Months",
+          "3â€“6 Months",
+          "6â€“12 Months",
+          "12â€“18 Months"
         ]
       }
     ],
@@ -8533,9 +8533,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002801,
         "product_id": 15980001000028,
-        "title": "Black / 0–3 Months",
+        "title": "Black / 0â€“3 Months",
         "option1": "Black",
-        "option2": "0–3 Months",
+        "option2": "0â€“3 Months",
         "option3": null,
         "sku": "STUB103-BLK-0-3",
         "price": "17.99",
@@ -8555,9 +8555,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002802,
         "product_id": 15980001000028,
-        "title": "Black / 3–6 Months",
+        "title": "Black / 3â€“6 Months",
         "option1": "Black",
-        "option2": "3–6 Months",
+        "option2": "3â€“6 Months",
         "option3": null,
         "sku": "STUB103-BLK-3-6",
         "price": "17.99",
@@ -8577,9 +8577,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002803,
         "product_id": 15980001000028,
-        "title": "Black / 6–12 Months",
+        "title": "Black / 6â€“12 Months",
         "option1": "Black",
-        "option2": "6–12 Months",
+        "option2": "6â€“12 Months",
         "option3": null,
         "sku": "STUB103-BLK-6-12",
         "price": "17.99",
@@ -8599,9 +8599,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002804,
         "product_id": 15980001000028,
-        "title": "Black / 12–18 Months",
+        "title": "Black / 12â€“18 Months",
         "option1": "Black",
-        "option2": "12–18 Months",
+        "option2": "12â€“18 Months",
         "option3": null,
         "sku": "STUB103-BLK-12-18",
         "price": "17.99",
@@ -8621,9 +8621,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002805,
         "product_id": 15980001000028,
-        "title": "Blue Soul / 0–3 Months",
+        "title": "Blue Soul / 0â€“3 Months",
         "option1": "Blue Soul",
-        "option2": "0–3 Months",
+        "option2": "0â€“3 Months",
         "option3": null,
         "sku": "STUB103-BLS-0-3",
         "price": "17.99",
@@ -8643,9 +8643,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002806,
         "product_id": 15980001000028,
-        "title": "Blue Soul / 3–6 Months",
+        "title": "Blue Soul / 3â€“6 Months",
         "option1": "Blue Soul",
-        "option2": "3–6 Months",
+        "option2": "3â€“6 Months",
         "option3": null,
         "sku": "STUB103-BLS-3-6",
         "price": "17.99",
@@ -8665,9 +8665,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002807,
         "product_id": 15980001000028,
-        "title": "Blue Soul / 6–12 Months",
+        "title": "Blue Soul / 6â€“12 Months",
         "option1": "Blue Soul",
-        "option2": "6–12 Months",
+        "option2": "6â€“12 Months",
         "option3": null,
         "sku": "STUB103-BLS-6-12",
         "price": "17.99",
@@ -8687,9 +8687,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002808,
         "product_id": 15980001000028,
-        "title": "Blue Soul / 12–18 Months",
+        "title": "Blue Soul / 12â€“18 Months",
         "option1": "Blue Soul",
-        "option2": "12–18 Months",
+        "option2": "12â€“18 Months",
         "option3": null,
         "sku": "STUB103-BLS-12-18",
         "price": "17.99",
@@ -8709,9 +8709,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002809,
         "product_id": 15980001000028,
-        "title": "Cotton Pink / 0–3 Months",
+        "title": "Cotton Pink / 0â€“3 Months",
         "option1": "Cotton Pink",
-        "option2": "0–3 Months",
+        "option2": "0â€“3 Months",
         "option3": null,
         "sku": "STUB103-CPK-0-3",
         "price": "17.99",
@@ -8731,9 +8731,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002810,
         "product_id": 15980001000028,
-        "title": "Cotton Pink / 3–6 Months",
+        "title": "Cotton Pink / 3â€“6 Months",
         "option1": "Cotton Pink",
-        "option2": "3–6 Months",
+        "option2": "3â€“6 Months",
         "option3": null,
         "sku": "STUB103-CPK-3-6",
         "price": "17.99",
@@ -8753,9 +8753,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002811,
         "product_id": 15980001000028,
-        "title": "Cotton Pink / 6–12 Months",
+        "title": "Cotton Pink / 6â€“12 Months",
         "option1": "Cotton Pink",
-        "option2": "6–12 Months",
+        "option2": "6â€“12 Months",
         "option3": null,
         "sku": "STUB103-CPK-6-12",
         "price": "17.99",
@@ -8775,9 +8775,9 @@ const ALL_PRODUCTS: Product[] = [
       {
         "id": 610002812,
         "product_id": 15980001000028,
-        "title": "Cotton Pink / 12–18 Months",
+        "title": "Cotton Pink / 12â€“18 Months",
         "option1": "Cotton Pink",
-        "option2": "12–18 Months",
+        "option2": "12â€“18 Months",
         "option3": null,
         "sku": "STUB103-CPK-12-18",
         "price": "17.99",
@@ -8802,7 +8802,7 @@ const ALL_PRODUCTS: Product[] = [
     "id": 15980001000029,
     "title": "SWPA Women's Ultra-Heavyweight 440gsm Winter Hoodie",
     "handle": "swpa-womens-heavyweight-440gsm-hoodie",
-    "body_html": "<p><strong>Our thickest, heaviest winter hoodie — built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SW Patriots Women Lioness crest on the chest and an oversized full-dimension Lioness crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Left chest Lioness crest + oversized back Lioness crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
+    "body_html": "<p><strong>Our thickest, heaviest winter hoodie â€” built at an ultra-heavy 440gsm weight</strong> (nearly 60% thicker than standard hoodies). Features the official SW Patriots Women Lioness crest on the chest and an oversized full-dimension Lioness crest across the back.</p><ul><li>Ultra-thick 440gsm brushed inner fleece (70% Ringspun Cotton / 30% Recycled Polyester)</li><li>Double-sided print (Left chest Lioness crest + oversized back Lioness crest)</li><li>Oversized boxy streetwear fit with heavy ribbed cuffs &amp; hem</li><li>Structured three-panel double fabric hood (no drawcords)</li><li>Kangaroo pouch pocket with built-in inner phone pocket</li><li>Qualifies automatically for FREE Tracked UK Delivery</li></ul>",
     "vendor": "SWPA Merch",
     "product_type": "Hoodies",
     "tags": [
