@@ -23,16 +23,29 @@ import {
   Loader2,
   ChevronDown,
   ChevronUp,
+  BarChart3,
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  Trash2,
 } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
 import {
   CAMPAIGN_PRESETS,
+  CampaignAnalyticsRow,
   CampaignPayload,
   VipContact,
   buildCampaignEmailHtml,
 } from '@/lib/campaign-email';
 
 const PW_STORAGE_KEY = 'swpa_admin_pw_v1';
+
+function maskEmail(email: string): string {
+  const [local, domain] = email.split('@');
+  if (!local || !domain) return '***';
+  const head = local.slice(0, 2);
+  return `${head}${'*'.repeat(Math.max(2, local.length - 2))}@${domain}`;
+}
 
 export default function AdminCampaignsPage() {
   const [password, setPassword] = useState('');
@@ -41,9 +54,14 @@ export default function AdminCampaignsPage() {
   const [loadingAudience, setLoadingAudience] = useState(false);
 
   const [contacts, setContacts] = useState<VipContact[]>([]);
+  const [analytics, setAnalytics] = useState<CampaignAnalyticsRow[]>([]);
   const [totalActive, setTotalActive] = useState(0);
+  const [totalVipOptInOnly, setTotalVipOptInOnly] = useState(0);
   const [totalUnsubscribed, setTotalUnsubscribed] = useState(0);
   const [showContactsList, setShowContactsList] = useState(false);
+  const [revealEmails, setRevealEmails] = useState(false);
+  const [audienceMode, setAudienceMode] = useState<'all_pecr' | 'vip_only'>('all_pecr');
+  const [erasingEmail, setErasingEmail] = useState<string | null>(null);
 
   const [newEmailsInput, setNewEmailsInput] = useState('');
   const [addingContacts, setAddingContacts] = useState(false);
@@ -77,7 +95,9 @@ export default function AdminCampaignsPage() {
         return false;
       }
       setContacts(Array.isArray(data?.contacts) ? data.contacts : []);
+      setAnalytics(Array.isArray(data?.analytics) ? data.analytics : []);
       setTotalActive(Number(data?.totalActive || 0));
+      setTotalVipOptInOnly(Number(data?.totalVipOptInOnly || 0));
       setTotalUnsubscribed(Number(data?.totalUnsubscribed || 0));
       setUnlocked(true);
       try {
@@ -199,6 +219,25 @@ export default function AdminCampaignsPage() {
     }
   };
 
+  const handleForgetContact = async (email: string) => {
+    setErasingEmail(email);
+    try {
+      await fetch('/api/admin/campaigns', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': password,
+        },
+        body: JSON.stringify({ action: 'forget_contact', email }),
+      });
+      await fetchAudience(password);
+    } finally {
+      setErasingEmail(null);
+    }
+  };
+
+  const targetRecipientCount = audienceMode === 'vip_only' ? totalVipOptInOnly : totalActive;
+
   const handleSendBlast = async () => {
     setSendingBlast(true);
     setBlastResult(null);
@@ -209,15 +248,16 @@ export default function AdminCampaignsPage() {
           'Content-Type': 'application/json',
           'x-admin-password': password,
         },
-        body: JSON.stringify({ action: 'send', campaign }),
+        body: JSON.stringify({ action: 'send', audienceMode, campaign }),
       });
       const data: any = await res.json();
       if (res.ok && data?.ok) {
         setBlastResult({
           ok: true,
-          text: `Campaign sent to ${data.sentCount} of ${data.totalRecipients} active VIPs via Resend!`,
+          text: `Campaign sent to ${data.sentCount} of ${data.totalRecipients} eligible recipients via Resend!`,
         });
         setConfirmBlast(false);
+        await fetchAudience(password);
       } else {
         setBlastResult({
           ok: false,
@@ -396,29 +436,110 @@ export default function AdminCampaignsPage() {
         )}
 
         {showContactsList && (
-          <div className="max-h-56 overflow-y-auto border-t border-[#242830] pt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            {contacts.length === 0 ? (
-              <p className="text-xs text-[#9ca3af]">No VIP contacts found yet.</p>
-            ) : (
-              contacts.map((c) => (
-                <div
-                  key={c.email}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${
-                    c.unsubscribed
-                      ? 'bg-[#1a1012] border-[#4c1d24] text-[#9ca3af] line-through'
-                      : 'bg-[#0b0d10] border-[#242830] text-white'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <div className="font-semibold truncate">{c.email}</div>
-                    {c.name && <div className="text-[10px] text-[#9ca3af] truncate">{c.name}</div>}
+          <div className="border-t border-[#242830] pt-3 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#9ca3af]">
+              <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                GDPR Protected: PII is never embedded in HTML, served no-store, and masked by default.
+              </span>
+              <button
+                type="button"
+                onClick={() => setRevealEmails((v) => !v)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#181b22] hover:bg-[#232732] text-white font-bold"
+              >
+                {revealEmails ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                <span>{revealEmails ? 'Mask Emails' : 'Reveal Emails'}</span>
+              </button>
+            </div>
+            <div className="max-h-56 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {contacts.length === 0 ? (
+                <p className="text-xs text-[#9ca3af]">No VIP contacts found yet.</p>
+              ) : (
+                contacts.map((c) => (
+                  <div
+                    key={c.email}
+                    className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${
+                      c.unsubscribed
+                        ? 'bg-[#1a1012] border-[#4c1d24] text-[#9ca3af] line-through'
+                        : 'bg-[#0b0d10] border-[#242830] text-white'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="font-semibold truncate">
+                        {revealEmails ? c.email : maskEmail(c.email)}
+                      </div>
+                      {c.name && <div className="text-[10px] text-[#9ca3af] truncate">{c.name}</div>}
+                    </div>
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#181b22] text-[#9ca3af]">
+                        {c.unsubscribed ? 'unsub' : c.source.replace('_', ' ')}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleForgetContact(c.email)}
+                        disabled={erasingEmail === c.email}
+                        title="GDPR Right to Erasure — Unsubscribe & Delete from Resend Audience"
+                        className="p-1 rounded hover:bg-red-950 text-[#9ca3af] hover:text-red-400 transition-colors"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#181b22] text-[#9ca3af] flex-shrink-0">
-                    {c.unsubscribed ? 'unsub' : c.source.replace('_', ' ')}
-                  </span>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Live Campaign Open Rates, Clicks & Responses Tracker */}
+      <div className="bg-[#111318] border border-[#262b33] rounded-xl p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-sky-400" />
+            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+              Live Campaign Analytics (Open Rates, Clicks &amp; Replies)
+            </h2>
+          </div>
+          <span className="text-[11px] text-[#9ca3af]">
+            All customer replies route directly to <strong className="text-white">sales@swpamerch.uk</strong>
+          </span>
+        </div>
+
+        {analytics.length === 0 ? (
+          <p className="text-xs text-[#9ca3af]">
+            No campaigns sent yet. Once you send your first VIP drop or Google Review email, live delivery, open rate (%), and click rate (%) will appear here automatically from Resend.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-[#242830] text-[10px] uppercase tracking-wider text-[#9ca3af]">
+                  <th className="py-2 pr-4">Campaign Subject</th>
+                  <th className="py-2 px-2 text-right">Sent</th>
+                  <th className="py-2 px-2 text-right">Delivered</th>
+                  <th className="py-2 px-2 text-right">Opened</th>
+                  <th className="py-2 px-2 text-right">Open Rate</th>
+                  <th className="py-2 px-2 text-right">Clicked</th>
+                  <th className="py-2 px-2 text-right">Click Rate</th>
+                  <th className="py-2 pl-2 text-right">Bounced</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#1e222a]">
+                {analytics.map((a) => (
+                  <tr key={a.subject} className="text-[#e5e7eb]">
+                    <td className="py-2.5 pr-4 font-bold text-white max-w-xs truncate">{a.subject}</td>
+                    <td className="py-2.5 px-2 text-right">{a.sent}</td>
+                    <td className="py-2.5 px-2 text-right text-emerald-400">{a.delivered}</td>
+                    <td className="py-2.5 px-2 text-right text-sky-400">{a.opened}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-sky-300">{a.openRatePct}%</td>
+                    <td className="py-2.5 px-2 text-right text-amber-300">{a.clicked}</td>
+                    <td className="py-2.5 px-2 text-right font-extrabold text-amber-300">{a.clickRatePct}%</td>
+                    <td className="py-2.5 pl-2 text-right text-red-400">{a.bounced}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
@@ -671,23 +792,65 @@ export default function AdminCampaignsPage() {
               </div>
             )}
 
-            {/* Step 2: Send to All VIPs */}
+            {/* Step 2: GDPR Audience Mode + Send to All VIPs */}
             <div className="border-t border-[#242830] pt-4 space-y-3">
+              <div className="space-y-1.5">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                  GDPR / UK PECR Recipient Scope
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAudienceMode('all_pecr');
+                      setConfirmBlast(false);
+                    }}
+                    className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                      audienceMode === 'all_pecr'
+                        ? 'bg-white text-black border-white font-extrabold'
+                        : 'bg-[#0b0d10] text-[#d1d5db] border-[#2b3038] hover:border-[#6b7280]'
+                    }`}
+                  >
+                    <div>VIPs + Past Buyers ({totalActive})</div>
+                    <div className={`text-[10px] font-normal mt-0.5 ${audienceMode === 'all_pecr' ? 'text-gray-700' : 'text-[#9ca3af]'}`}>
+                      UK PECR Soft Opt-In • Similar products
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAudienceMode('vip_only');
+                      setConfirmBlast(false);
+                    }}
+                    className={`p-2.5 rounded-lg border text-left text-xs transition-all ${
+                      audienceMode === 'vip_only'
+                        ? 'bg-white text-black border-white font-extrabold'
+                        : 'bg-[#0b0d10] text-[#d1d5db] border-[#2b3038] hover:border-[#6b7280]'
+                    }`}
+                  >
+                    <div>Explicit VIP Opt-Ins Only ({totalVipOptInOnly})</div>
+                    <div className={`text-[10px] font-normal mt-0.5 ${audienceMode === 'vip_only' ? 'text-gray-700' : 'text-[#9ca3af]'}`}>
+                      Newsletter &amp; manually added VIPs
+                    </div>
+                  </button>
+                </div>
+              </div>
+
               {!confirmBlast ? (
                 <button
                   type="button"
                   onClick={() => setConfirmBlast(true)}
-                  disabled={totalActive === 0 || sendingBlast}
+                  disabled={targetRecipientCount === 0 || sendingBlast}
                   className="w-full py-3.5 rounded-lg bg-[#c8102e] hover:bg-[#a60d26] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Campaign to All {totalActive} Active VIPs</span>
+                  <span>Send Campaign to {targetRecipientCount} Recipients</span>
                 </button>
               ) : (
                 <div className="rounded-lg border-2 border-[#c8102e] bg-[#220a0e] p-4 space-y-3">
                   <p className="text-xs text-white leading-relaxed">
-                    <strong>Confirm VIP Blast:</strong> This will immediately email{' '}
-                    <strong className="text-amber-300">{totalActive} active VIPs</strong> with subject{' '}
+                    <strong>Confirm GDPR-Compliant Blast:</strong> This will immediately email{' '}
+                    <strong className="text-amber-300">{targetRecipientCount} active recipients</strong> (with 1-click unsubscribe &amp; open/click tracking) with subject{' '}
                     <strong className="text-white">&ldquo;{campaign.subject}&rdquo;</strong>. Have you checked your test email first?
                   </p>
                   <div className="flex items-center gap-2">
@@ -698,7 +861,7 @@ export default function AdminCampaignsPage() {
                       className="flex-1 py-2.5 rounded-lg bg-[#c8102e] hover:bg-[#a60d26] text-white font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50"
                     >
                       {sendingBlast ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                      <span>{sendingBlast ? 'Sending Batch...' : `Yes — Send to ${totalActive} VIPs Now`}</span>
+                      <span>{sendingBlast ? 'Sending Batch...' : `Yes — Send to ${targetRecipientCount} Now`}</span>
                     </button>
                     <button
                       type="button"

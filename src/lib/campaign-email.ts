@@ -29,6 +29,19 @@ export interface VipContact {
   addedAt?: string;
 }
 
+export interface CampaignAnalyticsRow {
+  subject: string;
+  lastSentAt: string;
+  sent: number;
+  delivered: number;
+  opened: number;
+  clicked: number;
+  bounced: number;
+  complained: number;
+  openRatePct: number;
+  clickRatePct: number;
+}
+
 export const CAMPAIGN_PRESETS: CampaignPreset[] = [
   {
     id: 'defund-bbc-drop',
@@ -78,6 +91,25 @@ export const CAMPAIGN_PRESETS: CampaignPreset[] = [
       ctaLabel: 'SHOP ALL BESTSELLERS →',
       ctaUrl: 'https://swpamerch.uk/collections/all',
       urgencyNote: 'Spend £60+ for FREE UK Tracked Delivery • Apple Pay, Google Pay & Card accepted.',
+    },
+  },
+  {
+    id: 'google-review-request',
+    name: 'Google Review + 10% Off Thank You',
+    description: 'Ask past buyers & VIPs for a 30-second Google review (boosts SEO & trust) with a 10% thank-you code.',
+    payload: {
+      subject: 'Quick favour? Leave us a 30-second Google review (+ 10% off next order)',
+      preheader: 'Your review helps a small UK brand grow — grab 10% off your next order as a thank you.',
+      badgeText: 'THANK YOU FOR SUPPORTING US',
+      headline: 'HOW WAS YOUR GEAR?',
+      introCopy:
+        'As an independent UK brand, every single Google review makes a massive difference and helps other supporters shop with confidence. If you loved your order, tap below to leave a quick 30-second review — and use code WELCOME10 for 10% off your next drop!',
+      productHandles: [],
+      promoCode: 'WELCOME10',
+      promoLabel: 'THANK YOU — 10% OFF YOUR NEXT ORDER',
+      ctaLabel: 'LEAVE A 5-STAR GOOGLE REVIEW →',
+      ctaUrl: 'https://g.page/r/CYj49VVbXsrMEBM/review',
+      urgencyNote: 'Got feedback or need help with an order? Just hit Reply to this email and we will sort it personally.',
     },
   },
   {
@@ -444,6 +476,27 @@ export async function upsertResendVipContact(
         unsubscribed: Boolean(opts?.unsubscribed),
       }),
     });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function deleteResendVipContact(email: string): Promise<boolean> {
+  const apiKey = (process.env.RESEND_API_KEY || '').trim();
+  if (!apiKey || apiKey === 're_test') return false;
+
+  const audienceId = await getOrCreateVipAudienceId();
+  if (!audienceId) return false;
+
+  try {
+    const res = await fetch(
+      `https://api.resend.com/audiences/${audienceId}/contacts/${encodeURIComponent(email.trim().toLowerCase())}`,
+      {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${apiKey}` },
+      }
+    );
     return res.ok;
   } catch {
     return false;

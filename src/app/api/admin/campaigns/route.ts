@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import {
+  CampaignAnalyticsRow,
   CampaignPayload,
   VipContact,
   buildCampaignEmailHtml,
   buildUnsubscribeUrl,
+  deleteResendVipContact,
   getOrCreateVipAudienceId,
   upsertResendVipContact,
 } from '@/lib/campaign-email';
@@ -11,23 +13,32 @@ import { stripeRequest, isStripeConfigured } from '@/lib/stripe';
 
 export const runtime = 'edge';
 
+const NO_CACHE_HEADERS = {
+  'Cache-Control': 'no-store, private, max-age=0',
+  Pragma: 'no-cache',
+};
+
 const EXCLUDED_EMAILS = new Set([
   'sales@swpamerch.uk',
   'swpamerch@gmail.com',
   'noreply@swpamerch.uk',
 ]);
 
+function jsonPrivate(data: unknown, status = 200) {
+  return NextResponse.json(data, { status, headers: NO_CACHE_HEADERS });
+}
+
 function checkAdminAuth(req: Request): NextResponse | null {
   const configuredPassword = (process.env.ADMIN_DASHBOARD_PASSWORD || '').trim();
   if (!configuredPassword) {
-    return NextResponse.json(
+    return jsonPrivate(
       { error: 'ADMIN_DASHBOARD_PASSWORD is not configured in Cloudflare environment variables.' },
-      { status: 503 }
+      503
     );
   }
   const headerPw = (req.headers.get('x-admin-password') || '').trim();
   if (!headerPw || headerPw !== configuredPassword) {
-    return NextResponse.json({ error: 'Invalid admin password.' }, { status: 401 });
+    return jsonPrivate({ error: 'Invalid admin password.' }, 401);
   }
   return null;
 }
@@ -36,21 +47,34 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function isTransactionalSubject(subject: string): boolean {
+  const s = subject.toLowerCase();
+  return (
+    s.includes('order confirmed') ||
+    s.includes('dispatched') ||
+    s.includes('new order #') ||
+    s.includes('new stripe order') ||
+    s.includes('welcome10') ||
+    s.includes('new vip signup') ||
+    s.includes('return / refund request') ||
+    s.startsWith('[test]')
+  );
+}
+
 /**
- * Harvests and deduplicates all VIP emails from:
- *  1. Resend Audience ("SWPA VIPs") — authoritative for unsubscribed status & manual additions
- *  2. Resend recent sent emails (/emails) — recovers every past VIP signup + order confirmation email
- *  3. Stripe Checkout Sessions — recovers every past Stripe buyer email + name
+ * Harvests and deduplicates all VIP emails + computes live open/click analytics from Resend.
  */
-async function collectAllVipContacts(): Promise<{
+async function collectAudienceAndAnalytics(): Promise<{
   audienceId: string | null;
   contacts: VipContact[];
+  analytics: CampaignAnalyticsRow[];
 }> {
   const map = new Map<string, VipContact>();
+  const analyticsMap = new Map<string, CampaignAnalyticsRow>();
   const apiKey = (process.env.RESEND_API_KEY || '').trim();
   const audienceId = await getOrCreateVipAudienceId();
 
-  // 1. Resend Audience contacts (highest priority — carries unsubscribed flag)
+  // 1. Resend Audience contacts (authoritative for unsubscribed status & explicit opt-ins)
   if (apiKey && audienceId) {
     try {
       const res = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
@@ -78,7 +102,7 @@ async function collectAllVipContacts(): Promise<{
     }
   }
 
-  // 2. Resend sent emails history (recovers historical VIP signups & order buyers)
+  // 2. Resend sent emails history (recovers historical VIP signups, buyers & live campaign open/click stats)
   if (apiKey) {
     try {
       const res = await fetch('https://api.resend.com/emails?limit=100', {
@@ -89,12 +113,54 @@ async function collectAllVipContacts(): Promise<{
         const data: any = await res.json();
         const rows: any[] = Array.isArray(data?.data) ? data.data : [];
         for (const row of rows) {
-          const subject = String(row?.subject || '').toLowerCase();
+          const subjectRaw = String(row?.subject || '').trim();
+          const subject = subjectRaw.toLowerCase();
           const toList: string[] = Array.isArray(row?.to)
             ? row.to
             : typeof row?.to === 'string'
               ? [row.to]
               : [];
+
+          // A) Track campaign analytics (delivered / opened / clicked / bounced / complained)
+          if (subjectRaw && !isTransactionalSubject(subjectRaw)) {
+            const event = String(row?.last_event || '').toLowerCase();
+            let stat = analyticsMap.get(subjectRaw);
+            if (!stat) {
+              stat = {
+                subject: subjectRaw,
+                lastSentAt: String(row?.created_at || ''),
+                sent: 0,
+                delivered: 0,
+                opened: 0,
+                clicked: 0,
+                bounced: 0,
+                complained: 0,
+                openRatePct: 0,
+                clickRatePct: 0,
+              };
+              analyticsMap.set(subjectRaw, stat);
+            }
+            stat.sent += 1;
+            if (row?.created_at && String(row.created_at) > stat.lastSentAt) {
+              stat.lastSentAt = String(row.created_at);
+            }
+            if (event === 'clicked') {
+              stat.clicked += 1;
+              stat.opened += 1;
+              stat.delivered += 1;
+            } else if (event === 'opened') {
+              stat.opened += 1;
+              stat.delivered += 1;
+            } else if (event === 'delivered') {
+              stat.delivered += 1;
+            } else if (event === 'bounced' || event === 'delivery_delayed') {
+              stat.bounced += 1;
+            } else if (event === 'complained') {
+              stat.complained += 1;
+            }
+          }
+
+          // B) Recover historical VIP signups & buyers
           const isVipWelcome = subject.includes('welcome10') || subject.includes('vip');
           const isOrderEmail = subject.includes('order confirmed') || subject.includes('dispatched');
           if (!isVipWelcome && !isOrderEmail) continue;
@@ -118,7 +184,7 @@ async function collectAllVipContacts(): Promise<{
     }
   }
 
-  // 3. Stripe paid Checkout Sessions (recovers buyers + customer names)
+  // 3. Stripe paid Checkout Sessions (UK PECR Soft Opt-In buyers)
   if (isStripeConfigured()) {
     try {
       const sessions = await stripeRequest<{ data?: any[] }>(
@@ -154,37 +220,49 @@ async function collectAllVipContacts(): Promise<{
     (b.addedAt || '').localeCompare(a.addedAt || '')
   );
 
-  return { audienceId, contacts };
+  const analytics = Array.from(analyticsMap.values())
+    .map((a) => {
+      const denom = a.delivered > 0 ? a.delivered : a.sent;
+      return {
+        ...a,
+        openRatePct: denom > 0 ? Math.round((a.opened / denom) * 1000) / 10 : 0,
+        clickRatePct: denom > 0 ? Math.round((a.clicked / denom) * 1000) / 10 : 0,
+      };
+    })
+    .sort((a, b) => b.lastSentAt.localeCompare(a.lastSentAt));
+
+  return { audienceId, contacts, analytics };
 }
 
 /**
  * GET /api/admin/campaigns
- * Returns all deduplicated VIP contacts (active + unsubscribed) from Resend & Stripe.
+ * Returns authenticated-only VIP contacts + live campaign open/click analytics (no-store, private).
  */
 export async function GET(req: Request) {
   const authError = checkAdminAuth(req);
   if (authError) return authError;
 
-  const { audienceId, contacts } = await collectAllVipContacts();
+  const { audienceId, contacts, analytics } = await collectAudienceAndAnalytics();
   const active = contacts.filter((c) => !c.unsubscribed);
+  const vipOnlyActive = active.filter(
+    (c) => c.source === 'resend_audience' || c.source === 'vip_signup' || c.source === 'manual'
+  );
   const unsubscribed = contacts.filter((c) => c.unsubscribed);
 
-  return NextResponse.json({
+  return jsonPrivate({
     ok: true,
     audienceId,
     totalActive: active.length,
+    totalVipOptInOnly: vipOnlyActive.length,
     totalUnsubscribed: unsubscribed.length,
     contacts,
+    analytics,
   });
 }
 
 /**
  * POST /api/admin/campaigns
- * Actions:
- *  - preview: returns exact HTML for live preview
- *  - add_contact: adds 1+ manual emails into the Resend VIP Audience
- *  - test: sends a single [TEST] campaign email to testEmail
- *  - send: sends campaign to all active VIPs (+ optional extraEmails) via Resend Batch API
+ * Actions: preview | add_contact | forget_contact | test | send
  */
 export async function POST(req: Request) {
   const authError = checkAdminAuth(req);
@@ -213,34 +291,42 @@ export async function POST(req: Request) {
       if (ok) added.push(email);
       else failed.push(email);
     }
-    return NextResponse.json({ ok: true, added, failed });
+    return jsonPrivate({ ok: true, added, failed });
+  }
+
+  // GDPR Article 17: Right to Erasure (marks unsubscribed + deletes from Resend Audience)
+  if (action === 'forget_contact') {
+    const email = String(body?.email || '').trim().toLowerCase();
+    if (!isValidEmail(email)) {
+      return jsonPrivate({ error: 'Valid email is required.' }, 400);
+    }
+    await upsertResendVipContact(email, { unsubscribed: true });
+    await deleteResendVipContact(email);
+    return jsonPrivate({ ok: true, erased: email });
   }
 
   const payload: CampaignPayload = body?.campaign;
   if (!payload || !payload.subject || !payload.headline) {
-    return NextResponse.json(
-      { error: 'Campaign subject and headline are required.' },
-      { status: 400 }
-    );
+    return jsonPrivate({ error: 'Campaign subject and headline are required.' }, 400);
   }
 
   if (action === 'preview') {
     const unsub = await buildUnsubscribeUrl('preview@swpamerch.uk');
     const html = buildCampaignEmailHtml(payload, unsub);
-    return NextResponse.json({ ok: true, html });
+    return jsonPrivate({ ok: true, html });
   }
 
   if (!apiKey || apiKey === 're_test') {
-    return NextResponse.json(
+    return jsonPrivate(
       { error: 'RESEND_API_KEY is not configured in Cloudflare environment variables.' },
-      { status: 503 }
+      503
     );
   }
 
   if (action === 'test') {
     const testEmail = String(body?.testEmail || '').trim().toLowerCase();
     if (!isValidEmail(testEmail)) {
-      return NextResponse.json({ error: 'Please enter a valid test email address.' }, { status: 400 });
+      return jsonPrivate({ error: 'Please enter a valid test email address.' }, 400);
     }
     const unsub = await buildUnsubscribeUrl(testEmail);
     const html = buildCampaignEmailHtml(payload, unsub);
@@ -259,29 +345,38 @@ export async function POST(req: Request) {
         html,
         headers: {
           'List-Unsubscribe': `<${unsub}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
       }),
     });
 
     if (!res.ok) {
       const errText = await res.text();
-      return NextResponse.json({ ok: false, error: `Resend error: ${errText}` }, { status: 502 });
+      return jsonPrivate({ ok: false, error: `Resend error: ${errText}` }, 502);
     }
     const data = await res.json();
-    return NextResponse.json({ ok: true, testEmail, data });
+    return jsonPrivate({ ok: true, testEmail, data });
   }
 
   if (action === 'send') {
-    const { contacts } = await collectAllVipContacts();
+    const audienceMode: 'vip_only' | 'all_pecr' =
+      body?.audienceMode === 'vip_only' ? 'vip_only' : 'all_pecr';
+
+    const { contacts } = await collectAudienceAndAnalytics();
     const unsubscribedSet = new Set(
       contacts.filter((c) => c.unsubscribed).map((c) => c.email.toLowerCase())
     );
 
-    const recipientSet = new Set<string>(
-      contacts.filter((c) => !c.unsubscribed).map((c) => c.email.toLowerCase())
-    );
+    const eligible = contacts.filter((c) => {
+      if (c.unsubscribed) return false;
+      if (audienceMode === 'vip_only') {
+        return c.source === 'resend_audience' || c.source === 'vip_signup' || c.source === 'manual';
+      }
+      return true;
+    });
 
-    // Also include any extra manually pasted emails (unless unsubscribed)
+    const recipientSet = new Set<string>(eligible.map((c) => c.email.toLowerCase()));
+
     const extraRaw: string[] = Array.isArray(body?.extraEmails)
       ? body.extraEmails
       : String(body?.extraEmails || '')
@@ -296,13 +391,12 @@ export async function POST(req: Request) {
 
     const recipients = Array.from(recipientSet);
     if (recipients.length === 0) {
-      return NextResponse.json(
-        { error: 'No active VIP recipients found. Add at least one email first.' },
-        { status: 400 }
+      return jsonPrivate(
+        { error: 'No eligible active recipients found for the selected GDPR audience mode.' },
+        400
       );
     }
 
-    // Send via Resend Batch API in chunks of 100 (each email gets its own signed 1-click unsubscribe link)
     let sentCount = 0;
     let failedCount = 0;
     const errors: string[] = [];
@@ -320,6 +414,7 @@ export async function POST(req: Request) {
             html: buildCampaignEmailHtml(payload, unsub),
             headers: {
               'List-Unsubscribe': `<${unsub}>`,
+              'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
             },
           };
         })
@@ -342,8 +437,9 @@ export async function POST(req: Request) {
       }
     }
 
-    return NextResponse.json({
+    return jsonPrivate({
       ok: failedCount === 0,
+      audienceMode,
       totalRecipients: recipients.length,
       sentCount,
       failedCount,
@@ -351,5 +447,5 @@ export async function POST(req: Request) {
     });
   }
 
-  return NextResponse.json({ error: 'Unknown campaign action.' }, { status: 400 });
+  return jsonPrivate({ error: 'Unknown campaign action.' }, 400);
 }
