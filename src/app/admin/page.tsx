@@ -3,8 +3,10 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import {
   Lock,
+  Mail,
   RefreshCw,
   Download,
   Copy,
@@ -850,6 +852,13 @@ export default function PrivateAdminDashboard() {
               </option>
             ))}
           </select>
+          <Link
+            href="/admin/campaigns"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-[#c8102e] hover:bg-[#a60d26] border border-[#ff4d6d]/40 text-xs font-extrabold text-white uppercase tracking-wider"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>VIP Campaigns</span>
+          </Link>
           <button
             onClick={() => fetchOrders(authedPassword)}
             disabled={loading || autoSyncing}

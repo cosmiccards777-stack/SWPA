@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendVipSignupEmails } from '@/lib/email';
+import { upsertResendVipContact } from '@/lib/campaign-email';
 
 export const runtime = 'edge';
 
@@ -12,7 +13,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
-    await sendVipSignupEmails(email);
+    await Promise.allSettled([
+      sendVipSignupEmails(email),
+      upsertResendVipContact(email, { unsubscribed: false }),
+    ]);
 
     return NextResponse.json({
       success: true,
