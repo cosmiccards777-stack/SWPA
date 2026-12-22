@@ -8,6 +8,22 @@ export const STORE_PAUSED = false;
 // Maximum allowed order total per checkout (£ GBP). Set to null/Infinity when ready to lift.
 export const MAX_ORDER_TOTAL_GBP = 200;
 
+// Pending-approval products hidden from storefront, collections, sitemap, and checkout until approved.
+export const DRAFT_PRODUCT_HANDLES = new Set<string>([
+  'back-english-farmers-hoodie',
+  'back-english-farmers-t-shirt',
+  'back-english-farmers-cap',
+  'back-english-farmers-mug',
+  'back-english-farmers-leg-joggers',
+  'back-english-farmers-cuffed-joggers',
+  'free-speech-hoodie',
+  'free-speech-t-shirt',
+  'free-speech-cap',
+  'free-speech-mug',
+  'free-speech-leg-joggers',
+  'free-speech-cuffed-joggers',
+]);
+
 export function isStorePaused(now: number = Date.now()): boolean {
   return STORE_PAUSED && now < STORE_REOPEN_TIMESTAMP;
 }

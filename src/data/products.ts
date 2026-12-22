@@ -1,3 +1,5 @@
+import { DRAFT_PRODUCT_HANDLES } from '@/lib/store-status';
+
 export interface ProductVariant {
   id: number;
   title: string;
@@ -10898,7 +10900,9 @@ const ALL_PRODUCTS: Product[] = [
   }
 ];
 
-export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((p) => !PAUSED_HANDLES.has(p.handle));
+export const PRODUCTS: Product[] = ALL_PRODUCTS.filter(
+  (p) => !PAUSED_HANDLES.has(p.handle) && !DRAFT_PRODUCT_HANDLES.has(p.handle)
+);
 
 export function getProductByHandle(handle: string): Product | undefined {
   return PRODUCTS.find((p) => p.handle === handle);

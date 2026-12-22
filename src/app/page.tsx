@@ -44,23 +44,19 @@ function sizedImg(src: string | undefined, width: number) {
 export default function HomePage() {
   const imageFor = (handle: string) => sizedImg(PRODUCTS.find((p) => p.handle === handle)?.featuredImage, 600);
 
-  // Featured: new independent drops + hand-picked mix across men's, women's and categories
+  // Featured: active drops + hand-picked mix across men's, women's and categories
   const FEATURED_HANDLES = [
-    'back-english-farmers-hoodie',
-    'back-english-farmers-t-shirt',
-    'free-speech-hoodie',
-    'free-speech-t-shirt',
     'defund-bbc-hoodie',
     'defund-bbc-t-shirt',
     'defund-bbc-cap',
     'defund-bbc-mug',
-    'back-english-farmers-cap',
-    'free-speech-cap',
-    'back-english-farmers-cuffed-joggers',
-    'free-speech-cuffed-joggers',
+    'defund-bbc-leg-joggers',
+    'defund-bbc-cuffed-joggers',
     'original-swpa-night-patrol-hoodie',
     'awdis-college-hoodie-swpa-womens-night-patrol-hoodie',
     'swpa-classic-t-shirt',
+    'awdis-college-hoodie-7691-7691',
+    'awdis-college-hoodie-black-night-patrol-hoodie-mens',
     'swpa-snood',
   ];
   const featured = FEATURED_HANDLES.map((h) => PRODUCTS.find((p) => p.handle === h)).filter(
