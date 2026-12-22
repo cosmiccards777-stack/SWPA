@@ -44,6 +44,32 @@ export interface CampaignAnalyticsRow {
 
 export const CAMPAIGN_PRESETS: CampaignPreset[] = [
   {
+    id: 'farmers-and-free-speech-drop',
+    name: 'NEW DROP: Back English Farmers + Free Speech',
+    description: 'High-converting launch email showcasing both new St George’s red & white collections.',
+    payload: {
+      subject: 'JUST DROPPED: Back English Farmers & Free Speech Collections',
+      preheader: 'Bold English flag red & white heavyweight hoodies, tees, DTF caps, joggers & mugs — UK printed & tracked.',
+      badgeText: 'VIP EARLY ACCESS • 2 NEW DROPS LIVE',
+      headline: 'BACK ENGLISH FARMERS & FREE SPEECH',
+      introCopy:
+        'Two brand-new independent collections just landed — featuring bold St George’s red & white heritage artwork on heavyweight 280gsm hoodies, 180gsm ringspun tees, DTF surf caps, unisex joggers, and pitch-black ceramic mugs. Printed right here in the UK and dispatched tracked.',
+      productHandles: [
+        'back-english-farmers-hoodie',
+        'free-speech-hoodie',
+        'back-english-farmers-t-shirt',
+        'free-speech-t-shirt',
+        'back-english-farmers-cap',
+        'free-speech-cap',
+      ],
+      promoCode: 'WELCOME10',
+      promoLabel: 'VIP 10% OFF YOUR ORDER — PLUS FREE UK DELIVERY OVER £60',
+      ctaLabel: 'SHOP THE NEW DROPS →',
+      ctaUrl: 'https://swpamerch.uk/collections/all',
+      urgencyNote: 'Orders over £60 automatically unlock FREE Royal Mail 24 Tracked UK delivery.',
+    },
+  },
+  {
     id: 'defund-bbc-drop',
     name: 'NEW DROP: Defund The BBC (6 Pieces)',
     description: 'High-converting launch email showcasing the full 6-piece Defund The BBC collection.',

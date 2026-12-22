@@ -78,6 +78,48 @@ export const PRODUCT_DESIGN_MAP: Record<string, InkthreadableDesignSpec> = {
   'defund-bbc-cuffed-joggers': [
     { title: 'Printing Front Right Leg', src: `${SITE_DESIGN_BASE}/defund-bbc-joggers-leg.png` },
   ],
+  // Independent Back English Farmers Range (Zero SWPA branding)
+  'back-english-farmers-hoodie': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/back-english-farmers-hoodie-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/back-english-farmers-hoodie-back.png` },
+  ],
+  'back-english-farmers-t-shirt': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/back-english-farmers-tee-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/back-english-farmers-hoodie-back.png` },
+  ],
+  'back-english-farmers-cap': [
+    { title: 'Printing Front - DTF', src: `${SITE_DESIGN_BASE}/back-english-farmers-cap-front.png` },
+  ],
+  'back-english-farmers-mug': [
+    { title: 'Printing Mug', src: `${SITE_DESIGN_BASE}/back-english-farmers-mug-wrap.png` },
+  ],
+  'back-english-farmers-leg-joggers': [
+    { title: 'Printing DTF - Front Right Leg', src: `${SITE_DESIGN_BASE}/back-english-farmers-joggers-leg.png` },
+  ],
+  'back-english-farmers-cuffed-joggers': [
+    { title: 'Printing Front Right Leg', src: `${SITE_DESIGN_BASE}/back-english-farmers-joggers-leg.png` },
+  ],
+  // Independent Free Speech Is Not A Crime Range (Zero SWPA branding)
+  'free-speech-hoodie': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/free-speech-hoodie-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/free-speech-hoodie-back.png` },
+  ],
+  'free-speech-t-shirt': [
+    { title: 'Printing Front', src: `${SITE_DESIGN_BASE}/free-speech-tee-front.png` },
+    { title: 'Printing Back', src: `${SITE_DESIGN_BASE}/free-speech-hoodie-back.png` },
+  ],
+  'free-speech-cap': [
+    { title: 'Printing Front - DTF', src: `${SITE_DESIGN_BASE}/free-speech-cap-front.png` },
+  ],
+  'free-speech-mug': [
+    { title: 'Printing Mug', src: `${SITE_DESIGN_BASE}/free-speech-mug-wrap.png` },
+  ],
+  'free-speech-leg-joggers': [
+    { title: 'Printing DTF - Front Right Leg', src: `${SITE_DESIGN_BASE}/free-speech-joggers-leg.png` },
+  ],
+  'free-speech-cuffed-joggers': [
+    { title: 'Printing Front Right Leg', src: `${SITE_DESIGN_BASE}/free-speech-joggers-leg.png` },
+  ],
   'swpa-kids-classic-hoodie': [
     { title: 'Printing Front DTG', src: `${R2_BASE}/7033-7033-front.png` },
     { title: 'Printing Back DTG', src: `${R2_BASE}/7033-7033-back.png` },
@@ -183,6 +225,10 @@ export const PRINT_INSTRUCTIONS_MAP: Record<string, string> = {
   'swpa-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
   'defund-bbc-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
   'defund-bbc-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
+  'back-english-farmers-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
+  'back-english-farmers-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
+  'free-speech-leg-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: DTF - Front Right Leg (100x390mm).',
+  'free-speech-cuffed-joggers': 'DECORATION: PRINTING / DTF ONLY (DO NOT EMBROIDER). Placement: Front Right Leg (100x390mm).',
   'swpa-snood': 'DECORATION: FULL-BLEED DYE SUBLIMATION (300x550mm). Pitch-black wrap with centered SWPA crest.',
 };
 

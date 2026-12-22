@@ -634,6 +634,1838 @@ const ALL_PRODUCTS: Product[] = [
     "startingPrice": "44.99"
   },
   {
+    "id": 15980001000051,
+    "title": "Back English Farmers Heavyweight Hoodie",
+    "handle": "back-english-farmers-hoodie",
+    "body_html": "<p><strong>Heavyweight 2-Sided Statement Hoodie.</strong> Features bold St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; front kangaroo pouch pocket</li><li>Soft cotton-faced fabric with twin-needle stitching &mdash; unisex men&rsquo;s &amp; women&rsquo;s fit</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "X-Small",
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large",
+          "4X-Large",
+          "5X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000501,
+        "product_id": 15980001000051,
+        "position": 1,
+        "alt": "Back English Farmers Hoodie Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-hoodie-front.webp"
+      },
+      {
+        "id": 159800010000502,
+        "product_id": 15980001000051,
+        "position": 2,
+        "alt": "Back English Farmers Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-hoodie-back.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050001,
+        "product_id": 15980001000051,
+        "title": "X-Small",
+        "option1": "X-Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XS",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050002,
+        "product_id": 15980001000051,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-S",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050003,
+        "product_id": 15980001000051,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-M",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050004,
+        "product_id": 15980001000051,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-L",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050005,
+        "product_id": 15980001000051,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050006,
+        "product_id": 15980001000051,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-2XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050007,
+        "product_id": 15980001000051,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-3XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050008,
+        "product_id": 15980001000051,
+        "title": "4X-Large",
+        "option1": "4X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-4XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610050009,
+        "product_id": 15980001000051,
+        "title": "5X-Large",
+        "option1": "5X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-5XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000501,
+          "product_id": 15980001000051,
+          "position": 1,
+          "alt": "Back English Farmers Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-hoodie-front.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-hoodie-front.webp",
+    "startingPrice": "39.99"
+  },
+  {
+    "id": 15980001000052,
+    "title": "Back English Farmers Classic T-Shirt",
+    "handle": "back-english-farmers-t-shirt",
+    "body_html": "<p><strong>Premium 2-Sided Ringspun Cotton T-Shirt.</strong> Features bold St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>100% ringspun combed organic cotton (180gsm)</li><li>Classic crew neck fit with taped neck and shoulders</li><li>Soft-touch breathable finish &mdash; unisex men&rsquo;s &amp; women&rsquo;s fit</li></ul>",
+    "vendor": "Independent",
+    "product_type": "T-Shirts",
+    "tags": [
+      "T-Shirt",
+      "Tees",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000503,
+        "product_id": 15980001000052,
+        "position": 1,
+        "alt": "Back English Farmers T-Shirt Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+      },
+      {
+        "id": 159800010000504,
+        "product_id": 15980001000052,
+        "position": 2,
+        "alt": "Back English Farmers T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-t-shirt-back.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050101,
+        "product_id": 15980001000052,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-S",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610050102,
+        "product_id": 15980001000052,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-M",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610050103,
+        "product_id": 15980001000052,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-L",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610050104,
+        "product_id": 15980001000052,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610050105,
+        "product_id": 15980001000052,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-2XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610050106,
+        "product_id": 15980001000052,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-3XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000503,
+          "product_id": 15980001000052,
+          "position": 1,
+          "alt": "Back English Farmers T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-t-shirt-front.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-t-shirt-front.webp",
+    "startingPrice": "21.99"
+  },
+  {
+    "id": 15980001000053,
+    "title": "Back English Farmers Classic Surf Cap",
+    "handle": "back-english-farmers-cap",
+    "body_html": "<p><strong>Structured 5-Panel DTF Printed Cap.</strong> Features crisp, durable Direct-to-Film (DTF) printed St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork across the front crown.</p><ul><li>High-definition DTF front print (crisp detail &amp; fast UK dispatch &mdash; not embroidered)</li><li>100% cotton mid-weight structured 5-panel surf cap</li><li>Curved peak with tonal stitched eyelets</li><li>Adjustable strap closure &mdash; One Size Fits Most</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Cap",
+      "Hat",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "One Size"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000505,
+        "product_id": 15980001000053,
+        "position": 1,
+        "alt": "Back English Farmers Black Surf Cap",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-cap-black.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050201,
+        "product_id": 15980001000053,
+        "title": "One Size",
+        "option1": "One Size",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1114-BLK",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000505,
+          "product_id": 15980001000053,
+          "position": 1,
+          "alt": "Back English Farmers Black Surf Cap",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cap-black.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-cap-black.webp",
+    "startingPrice": "24.99"
+  },
+  {
+    "id": 15980001000054,
+    "title": "Back English Farmers 11oz Ceramic Mug",
+    "handle": "back-english-farmers-mug",
+    "body_html": "<p><strong>Heavyweight 11oz Gloss Ceramic Mug.</strong> Full-bleed pitch-black wraparound print featuring bold St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork on both sides.</p><ul><li>11oz (325ml) high-gloss ceramic with crisp white interior &amp; handle</li><li>Double-sided full-colour dye-sublimation black wrap (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Gift",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000506,
+        "product_id": 15980001000054,
+        "position": 1,
+        "alt": "Back English Farmers 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-mug.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050301,
+        "product_id": 15980001000054,
+        "title": "11oz",
+        "option1": "11oz",
+        "option2": null,
+        "option3": null,
+        "sku": "MUG-CER-WHI",
+        "price": "12.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000506,
+          "product_id": 15980001000054,
+          "position": 1,
+          "alt": "Back English Farmers 11oz Ceramic Mug",
+          "width": 1200,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-mug.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-mug.webp",
+    "startingPrice": "12.99"
+  },
+  {
+    "id": 15980001000055,
+    "title": "Back English Farmers Heavyweight Joggers",
+    "handle": "back-english-farmers-leg-joggers",
+    "body_html": "<p><strong>Heavyweight 280gsm Straight-Leg Statement Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s fit featuring bold St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork printed on the upper front right leg.</p><ul><li>Crisp DTF upper right thigh print (no embroidery delays)</li><li>Heavyweight 280gsm soft cotton-faced fleece</li><li>Elasticated waistband with inner drawcord &amp; side entry pockets</li><li>Straight hem leg opening &mdash; unisex fit for men &amp; women</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000507,
+        "product_id": 15980001000055,
+        "position": 1,
+        "alt": "Back English Farmers Heavyweight Joggers",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-leg-joggers.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050401,
+        "product_id": 15980001000055,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-S",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610050402,
+        "product_id": 15980001000055,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-M",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610050403,
+        "product_id": 15980001000055,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-L",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610050404,
+        "product_id": 15980001000055,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610050405,
+        "product_id": 15980001000055,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-2XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610050406,
+        "product_id": 15980001000055,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-3XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000507,
+          "product_id": 15980001000055,
+          "position": 1,
+          "alt": "Back English Farmers Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-leg-joggers.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-leg-joggers.webp",
+    "startingPrice": "35.99"
+  },
+  {
+    "id": 15980001000056,
+    "title": "Back English Farmers Premium Cuffed Joggers",
+    "handle": "back-english-farmers-cuffed-joggers",
+    "body_html": "<p><strong>Premium 300gsm Organic Cotton Cuffed Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s tapered fit with elasticated ankle cuffs and bold St George&rsquo;s red &amp; white &ldquo;BACK ENGLISH FARMERS&rdquo; heritage tractor &amp; shield artwork printed on the upper front right leg.</p><ul><li>High-definition upper right thigh print (fast UK dispatch)</li><li>Heavyweight 300gsm brushed organic cotton fleece</li><li>Elasticated ribbed ankle cuffs &amp; metal-tipped drawstrings</li><li>Deep side pockets &amp; back pocket &mdash; unisex fit for men &amp; women</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Cuffed Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000508,
+        "product_id": 15980001000056,
+        "position": 1,
+        "alt": "Back English Farmers Premium Cuffed Joggers",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610050501,
+        "product_id": 15980001000056,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-S",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610050502,
+        "product_id": 15980001000056,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-M",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610050503,
+        "product_id": 15980001000056,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-L",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610050504,
+        "product_id": 15980001000056,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610050505,
+        "product_id": 15980001000056,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-2XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610050506,
+        "product_id": 15980001000056,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-3XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000508,
+          "product_id": 15980001000056,
+          "position": 1,
+          "alt": "Back English Farmers Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/back-english-farmers-cuffed-joggers.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/back-english-farmers-cuffed-joggers.webp",
+    "startingPrice": "44.99"
+  },
+  {
+    "id": 15980001000061,
+    "title": "Free Speech Is Not A Crime Heavyweight Hoodie",
+    "handle": "free-speech-hoodie",
+    "body_html": "<p><strong>Heavyweight 2-Sided Statement Hoodie.</strong> Features bold St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>Heavyweight 280gsm 80% ringspun cotton / 20% polyester</li><li>Double fabric hood with self-colour drawcords &amp; front kangaroo pouch pocket</li><li>Soft cotton-faced fabric with twin-needle stitching &mdash; unisex men&rsquo;s &amp; women&rsquo;s fit</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Hoodies",
+    "tags": [
+      "Hoodie",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "X-Small",
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large",
+          "4X-Large",
+          "5X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000601,
+        "product_id": 15980001000061,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime Hoodie Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-hoodie-front.webp"
+      },
+      {
+        "id": 159800010000602,
+        "product_id": 15980001000061,
+        "position": 2,
+        "alt": "Free Speech Is Not A Crime Hoodie Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-hoodie-back.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060001,
+        "product_id": 15980001000061,
+        "title": "X-Small",
+        "option1": "X-Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XS",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060002,
+        "product_id": 15980001000061,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-S",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060003,
+        "product_id": 15980001000061,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-M",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060004,
+        "product_id": 15980001000061,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-L",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060005,
+        "product_id": 15980001000061,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060006,
+        "product_id": 15980001000061,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-2XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060007,
+        "product_id": 15980001000061,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-3XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060008,
+        "product_id": 15980001000061,
+        "title": "4X-Large",
+        "option1": "4X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-4XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      },
+      {
+        "id": 610060009,
+        "product_id": 15980001000061,
+        "title": "5X-Large",
+        "option1": "5X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH001-DBL-5XL",
+        "price": "39.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000601,
+          "product_id": 15980001000061,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Hoodie Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-hoodie-front.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-hoodie-front.webp",
+    "startingPrice": "39.99"
+  },
+  {
+    "id": 15980001000062,
+    "title": "Free Speech Is Not A Crime Classic T-Shirt",
+    "handle": "free-speech-t-shirt",
+    "body_html": "<p><strong>Premium 2-Sided Ringspun Cotton T-Shirt.</strong> Features bold St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic printed on the left chest and oversized across the back.</p><ul><li><strong>2-Sided Custom Print:</strong> Left chest graphic + oversized full-width back print</li><li>100% ringspun combed organic cotton (180gsm)</li><li>Classic crew neck fit with taped neck and shoulders</li><li>Soft-touch breathable finish &mdash; unisex men&rsquo;s &amp; women&rsquo;s fit</li></ul>",
+    "vendor": "Independent",
+    "product_type": "T-Shirts",
+    "tags": [
+      "T-Shirt",
+      "Tees",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000603,
+        "product_id": 15980001000062,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime T-Shirt Front",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-t-shirt-front.webp"
+      },
+      {
+        "id": 159800010000604,
+        "product_id": 15980001000062,
+        "position": 2,
+        "alt": "Free Speech Is Not A Crime T-Shirt Back",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-t-shirt-back.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060101,
+        "product_id": 15980001000062,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-S",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610060102,
+        "product_id": 15980001000062,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-M",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610060103,
+        "product_id": 15980001000062,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-L",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610060104,
+        "product_id": 15980001000062,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610060105,
+        "product_id": 15980001000062,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-2XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      },
+      {
+        "id": 610060106,
+        "product_id": 15980001000062,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STTU964-BLK-3XL",
+        "price": "21.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000603,
+          "product_id": 15980001000062,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime T-Shirt Front",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-t-shirt-front.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-t-shirt-front.webp",
+    "startingPrice": "21.99"
+  },
+  {
+    "id": 15980001000063,
+    "title": "Free Speech Is Not A Crime Classic Surf Cap",
+    "handle": "free-speech-cap",
+    "body_html": "<p><strong>Structured 5-Panel DTF Printed Cap.</strong> Features crisp, durable Direct-to-Film (DTF) printed St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic across the front crown.</p><ul><li>High-definition DTF front print (crisp detail &amp; fast UK dispatch &mdash; not embroidered)</li><li>100% cotton mid-weight structured 5-panel surf cap</li><li>Curved peak with tonal stitched eyelets</li><li>Adjustable strap closure &mdash; One Size Fits Most</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Cap",
+      "Hat",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "One Size"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000605,
+        "product_id": 15980001000063,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime Black Surf Cap",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-cap-black.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060201,
+        "product_id": 15980001000063,
+        "title": "One Size",
+        "option1": "One Size",
+        "option2": null,
+        "option3": null,
+        "sku": "AS-1114-BLK",
+        "price": "24.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000605,
+          "product_id": 15980001000063,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Black Surf Cap",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cap-black.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-cap-black.webp",
+    "startingPrice": "24.99"
+  },
+  {
+    "id": 15980001000064,
+    "title": "Free Speech Is Not A Crime 11oz Ceramic Mug",
+    "handle": "free-speech-mug",
+    "body_html": "<p><strong>Heavyweight 11oz Gloss Ceramic Mug.</strong> Full-bleed pitch-black wraparound print featuring bold St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic on both sides.</p><ul><li>11oz (325ml) high-gloss ceramic with crisp white interior &amp; handle</li><li>Double-sided full-colour dye-sublimation black wrap (visible for left &amp; right-handed drinkers)</li><li>Dishwasher and microwave safe</li><li>Dispatched in smash-proof protective packaging</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Accessories",
+    "tags": [
+      "Accessories",
+      "Mug",
+      "Gift",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "11oz"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000606,
+        "product_id": 15980001000064,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime 11oz Ceramic Mug",
+        "width": 1200,
+        "height": 1200,
+        "src": "/images/products/free-speech-mug.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060301,
+        "product_id": 15980001000064,
+        "title": "11oz",
+        "option1": "11oz",
+        "option2": null,
+        "option3": null,
+        "sku": "MUG-CER-WHI",
+        "price": "12.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000606,
+          "product_id": 15980001000064,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime 11oz Ceramic Mug",
+          "width": 1200,
+          "height": 1200,
+          "src": "/images/products/free-speech-mug.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-mug.webp",
+    "startingPrice": "12.99"
+  },
+  {
+    "id": 15980001000065,
+    "title": "Free Speech Is Not A Crime Heavyweight Joggers",
+    "handle": "free-speech-leg-joggers",
+    "body_html": "<p><strong>Heavyweight 280gsm Straight-Leg Statement Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s fit featuring bold St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic printed on the upper front right leg.</p><ul><li>Crisp DTF upper right thigh print (no embroidery delays)</li><li>Heavyweight 280gsm soft cotton-faced fleece</li><li>Elasticated waistband with inner drawcord &amp; side entry pockets</li><li>Straight hem leg opening &mdash; unisex fit for men &amp; women</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000607,
+        "product_id": 15980001000065,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-leg-joggers.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060401,
+        "product_id": 15980001000065,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-S",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610060402,
+        "product_id": 15980001000065,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-M",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610060403,
+        "product_id": 15980001000065,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-L",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610060404,
+        "product_id": 15980001000065,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610060405,
+        "product_id": 15980001000065,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-2XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      },
+      {
+        "id": 610060406,
+        "product_id": 15980001000065,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "JH128-DBL-3XL",
+        "price": "35.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000607,
+          "product_id": 15980001000065,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Heavyweight Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-leg-joggers.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-leg-joggers.webp",
+    "startingPrice": "35.99"
+  },
+  {
+    "id": 15980001000066,
+    "title": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+    "handle": "free-speech-cuffed-joggers",
+    "body_html": "<p><strong>Premium 300gsm Organic Cotton Cuffed Joggers.</strong> Unisex men&rsquo;s &amp; women&rsquo;s tapered fit with elasticated ankle cuffs and bold St George&rsquo;s red &amp; white &ldquo;FREE SPEECH IS NOT A CRIME&rdquo; statement graphic printed on the upper front right leg.</p><ul><li>High-definition upper right thigh print (fast UK dispatch)</li><li>Heavyweight 300gsm brushed organic cotton fleece</li><li>Elasticated ribbed ankle cuffs &amp; metal-tipped drawstrings</li><li>Deep side pockets &amp; back pocket &mdash; unisex fit for men &amp; women</li></ul>",
+    "vendor": "Independent",
+    "product_type": "Joggers",
+    "tags": [
+      "Joggers",
+      "Cuffed Joggers",
+      "Bottoms",
+      "Men's",
+      "Women's",
+      "Unisex",
+      "Statement"
+    ],
+    "options": [
+      {
+        "name": "Size",
+        "position": 1,
+        "values": [
+          "Small",
+          "Medium",
+          "Large",
+          "X-Large",
+          "2X-Large",
+          "3X-Large"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "id": 159800010000608,
+        "product_id": 15980001000066,
+        "position": 1,
+        "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+        "width": 1024,
+        "height": 1200,
+        "src": "/images/products/free-speech-cuffed-joggers.webp"
+      }
+    ],
+    "variants": [
+      {
+        "id": 610060501,
+        "product_id": 15980001000066,
+        "title": "Small",
+        "option1": "Small",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-S",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610060502,
+        "product_id": 15980001000066,
+        "title": "Medium",
+        "option1": "Medium",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-M",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610060503,
+        "product_id": 15980001000066,
+        "title": "Large",
+        "option1": "Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-L",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610060504,
+        "product_id": 15980001000066,
+        "title": "X-Large",
+        "option1": "X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610060505,
+        "product_id": 15980001000066,
+        "title": "2X-Large",
+        "option1": "2X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-2XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      },
+      {
+        "id": 610060506,
+        "product_id": 15980001000066,
+        "title": "3X-Large",
+        "option1": "3X-Large",
+        "option2": null,
+        "option3": null,
+        "sku": "STBU185-BLK-3XL",
+        "price": "44.99",
+        "requires_shipping": true,
+        "taxable": true,
+        "available": true,
+        "featured_image": {
+          "id": 159800010000608,
+          "product_id": 15980001000066,
+          "position": 1,
+          "alt": "Free Speech Is Not A Crime Premium Cuffed Joggers",
+          "width": 1024,
+          "height": 1200,
+          "src": "/images/products/free-speech-cuffed-joggers.webp"
+        }
+      }
+    ],
+    "featuredImage": "/images/products/free-speech-cuffed-joggers.webp",
+    "startingPrice": "44.99"
+  },
+  {
     "id": 15975639318912,
     "title": "Original SWPA NIGHT PATROL HOODIE.",
     "handle": "original-swpa-night-patrol-hoodie",

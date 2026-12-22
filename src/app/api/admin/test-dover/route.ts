@@ -101,6 +101,56 @@ export async function POST(req: Request) {
 
   const testType = (new URL(req.url).searchParams.get('test') || '').trim();
 
+  if (testType === 'new-drops') {
+    const orderId = `SWPA-NEW-DROPS-TEST-${Date.now()}`;
+    const result = await submitOrderToInkthreadable({
+      orderId,
+      disableAutoPay: true,
+      shippingMethod: 'recorded',
+      shipping: {
+        fullName: 'SWPA Test Order',
+        address1: '10 Downing Street',
+        city: 'London',
+        postcode: 'SW1A 2AA',
+        countryCode: 'GB',
+        email: 'sales@swpamerch.uk',
+      },
+      items: [
+        { handle: 'back-english-farmers-hoodie', sku: 'JH001-DBL-L', quantity: 1, title: 'Back English Farmers Heavyweight Hoodie', size: 'Large', color: 'Deep Black', price: 39.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-hoodie-front.png', backMockup: 'https://swpamerch.uk/images/products/back-english-farmers-hoodie-back.png' },
+        { handle: 'back-english-farmers-t-shirt', sku: 'STTU964-BLK-L', quantity: 1, title: 'Back English Farmers Classic T-Shirt', size: 'Large', color: 'Black', price: 21.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-t-shirt-front.png', backMockup: 'https://swpamerch.uk/images/products/back-english-farmers-t-shirt-back.png' },
+        { handle: 'back-english-farmers-cap', sku: 'AS-1114-BLK', quantity: 1, title: 'Back English Farmers Surf Cap', size: 'One Size', color: 'Black', price: 24.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-cap-black.png' },
+        { handle: 'back-english-farmers-mug', sku: 'MUG-CER-WHI', quantity: 1, title: 'Back English Farmers 11oz Ceramic Mug', size: '11oz', color: 'Black', price: 12.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-mug.png' },
+        { handle: 'back-english-farmers-leg-joggers', sku: 'JH128-DBL-L', quantity: 1, title: 'Back English Farmers Heavyweight Joggers', size: 'Large', color: 'Deep Black', price: 35.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-leg-joggers.png' },
+        { handle: 'back-english-farmers-cuffed-joggers', sku: 'STBU185-BLK-L', quantity: 1, title: 'Back English Farmers Premium Cuffed Joggers', size: 'Large', color: 'Black', price: 44.99, mockup: 'https://swpamerch.uk/images/products/back-english-farmers-cuffed-joggers.png' },
+        { handle: 'free-speech-hoodie', sku: 'JH001-DBL-L', quantity: 1, title: 'Free Speech Is Not A Crime Heavyweight Hoodie', size: 'Large', color: 'Deep Black', price: 39.99, mockup: 'https://swpamerch.uk/images/products/free-speech-hoodie-front.png', backMockup: 'https://swpamerch.uk/images/products/free-speech-hoodie-back.png' },
+        { handle: 'free-speech-t-shirt', sku: 'STTU964-BLK-L', quantity: 1, title: 'Free Speech Is Not A Crime Classic T-Shirt', size: 'Large', color: 'Black', price: 21.99, mockup: 'https://swpamerch.uk/images/products/free-speech-t-shirt-front.png', backMockup: 'https://swpamerch.uk/images/products/free-speech-t-shirt-back.png' },
+        { handle: 'free-speech-cap', sku: 'AS-1114-BLK', quantity: 1, title: 'Free Speech Is Not A Crime Surf Cap', size: 'One Size', color: 'Black', price: 24.99, mockup: 'https://swpamerch.uk/images/products/free-speech-cap-black.png' },
+        { handle: 'free-speech-mug', sku: 'MUG-CER-WHI', quantity: 1, title: 'Free Speech Is Not A Crime 11oz Ceramic Mug', size: '11oz', color: 'Black', price: 12.99, mockup: 'https://swpamerch.uk/images/products/free-speech-mug.png' },
+        { handle: 'free-speech-leg-joggers', sku: 'JH128-DBL-L', quantity: 1, title: 'Free Speech Is Not A Crime Heavyweight Joggers', size: 'Large', color: 'Deep Black', price: 35.99, mockup: 'https://swpamerch.uk/images/products/free-speech-leg-joggers.png' },
+        { handle: 'free-speech-cuffed-joggers', sku: 'STBU185-BLK-L', quantity: 1, title: 'Free Speech Is Not A Crime Premium Cuffed Joggers', size: 'Large', color: 'Black', price: 44.99, mockup: 'https://swpamerch.uk/images/products/free-speech-cuffed-joggers.png' },
+      ],
+    });
+
+    let verifiedInInkthreadable: ReturnType<typeof formatOrder> | null = null;
+    if (result.success && result.inkthreadableOrderId) {
+      try {
+        verifiedInInkthreadable = await fetchInkOrderById(result.inkthreadableOrderId);
+      } catch {
+        verifiedInInkthreadable = null;
+      }
+    }
+
+    return NextResponse.json({
+      ok: result.success,
+      test: 'new-drops',
+      dryRun: true,
+      autoPayDisabled: true,
+      orderId,
+      submitResult: result,
+      verifiedInInkthreadable,
+    });
+  }
+
   if (testType === 'defund-bbc') {
     const orderId = `SWPA-DEFUND-BBC-TEST-${Date.now()}`;
     const result = await submitOrderToInkthreadable({
