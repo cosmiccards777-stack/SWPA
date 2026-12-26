@@ -223,7 +223,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/collections/all"
-            className="text-xs font-extrabold uppercase tracking-wider text-[#c5c9cf] hover:text-white font-sans"
+            className="whitespace-nowrap text-xs font-extrabold uppercase tracking-wider text-[#c5c9cf] hover:text-white font-sans"
           >
             View all {PRODUCTS.length} products →
           </Link>
