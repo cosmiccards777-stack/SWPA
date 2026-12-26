@@ -1,14 +1,19 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Star, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Star, ExternalLink, CheckCircle2, Camera } from 'lucide-react';
+import {
+  GOOGLE_MAPS_URL,
+  GOOGLE_REVIEW_URL,
+  GoogleReviewItem,
+  VERIFIED_GOOGLE_REVIEWS,
+  VERIFIED_GOOGLE_STATS,
+} from '@/data/reviews';
+import ReviewCardGrid from '@/components/ReviewCardGrid';
 
-interface GoogleReviewItem {
+interface CustomerPhoto {
+  url: string;
   authorName: string;
-  authorPhoto?: string;
-  rating: number;
-  text: string;
-  relativeTime: string;
 }
 
 interface GoogleReviewsResponse {
@@ -16,21 +21,40 @@ interface GoogleReviewsResponse {
   rating: number;
   userRatingCount: number;
   reviews: GoogleReviewItem[];
+  customerPhotos?: CustomerPhoto[];
   reviewUrl: string;
   mapsUrl?: string;
 }
 
-const GOOGLE_REVIEW_URL = 'https://g.page/r/CYj49VVbXsrMEBM/review';
-
 export default function GoogleReviewsSection() {
-  const [data, setData] = useState<GoogleReviewsResponse | null>(null);
+  const [data, setData] = useState<GoogleReviewsResponse>({
+    live: false,
+    rating: VERIFIED_GOOGLE_STATS.rating,
+    userRatingCount: VERIFIED_GOOGLE_STATS.userRatingCount,
+    reviews: VERIFIED_GOOGLE_REVIEWS,
+    customerPhotos: [],
+    reviewUrl: GOOGLE_REVIEW_URL,
+    mapsUrl: GOOGLE_MAPS_URL,
+  });
 
   useEffect(() => {
     let active = true;
     fetch('/api/reviews/google')
       .then((r) => r.json())
       .then((json: GoogleReviewsResponse) => {
-        if (active) setData(json);
+        if (!active || !json) return;
+        setData((prev) => ({
+          live: Boolean(json.live),
+          rating: typeof json.rating === 'number' ? json.rating : prev.rating,
+          userRatingCount:
+            typeof json.userRatingCount === 'number' && json.userRatingCount > 0
+              ? json.userRatingCount
+              : prev.userRatingCount,
+          reviews: Array.isArray(json.reviews) && json.reviews.length > 0 ? json.reviews : prev.reviews,
+          customerPhotos: Array.isArray(json.customerPhotos) ? json.customerPhotos : [],
+          reviewUrl: json.reviewUrl || prev.reviewUrl,
+          mapsUrl: json.mapsUrl || prev.mapsUrl,
+        }));
       })
       .catch(() => {});
     return () => {
@@ -38,9 +62,10 @@ export default function GoogleReviewsSection() {
     };
   }, []);
 
-  const rating = data?.rating ?? 5.0;
-  const count = data?.userRatingCount ?? 1;
-  const reviews = data?.reviews ?? [];
+  const rating = data.rating;
+  const count = data.userRatingCount;
+  const reviews = data.reviews;
+  const customerPhotos = data.customerPhotos || [];
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,82 +85,72 @@ export default function GoogleReviewsSection() {
                   <Star key={n} className="w-4 h-4 fill-[#fbbc04] text-[#fbbc04]" />
                 ))}
               </div>
-              <span className="text-xs text-[#9ca3af] font-sans">
+              <a
+                href={data.mapsUrl || GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-[#c5c9cf] hover:text-white underline underline-offset-2 font-sans"
+              >
                 ({count} {count === 1 ? 'review' : 'reviews'})
-              </span>
+              </a>
             </div>
           </div>
 
           <a
-            href={data?.reviewUrl || GOOGLE_REVIEW_URL}
+            href={data.reviewUrl || GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-gray-200 text-black text-xs font-extrabold uppercase tracking-wider transition-colors whitespace-nowrap font-sans"
           >
-            <span>Leave a Google Review</span>
+            <span>Leave a Photo Review</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {reviews.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {reviews.slice(0, 6).map((rev, idx) => (
-              <div
-                key={`${rev.authorName}-${idx}`}
-                className="rounded-lg bg-[#0b0d11] border border-[#232730] p-4 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {rev.authorPhoto ? (
-                        <img
-                          src={rev.authorPhoto}
-                          alt={rev.authorName}
-                          className="w-8 h-8 rounded-full object-cover border border-[#373c44] shrink-0"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : (
-                        <div className="w-8 h-8 rounded-full bg-[#1e222b] border border-[#373c44] flex items-center justify-center text-xs font-black text-white shrink-0">
-                          {rev.authorName.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-white truncate font-sans">{rev.authorName}</div>
-                        <div className="text-[10px] text-[#8f959d] font-sans">{rev.relativeTime}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-0.5 shrink-0">
-                      {Array.from({ length: rev.rating }).map((_, i) => (
-                        <Star key={i} className="w-3 h-3 fill-[#fbbc04] text-[#fbbc04]" />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-xs text-[#d1d5db] leading-relaxed font-sans line-clamp-5">
-                    &ldquo;{rev.text}&rdquo;
-                  </p>
-                </div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400/90 font-sans">
-                  Verified Google Review
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-lg bg-[#0b0d11] border border-[#232730] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">
-            <p className="text-[#d1d5db] leading-relaxed">
-              Already received your SWPA gear? Share a quick photo and review on Google — every review helps our UK brand grow!
-            </p>
-            <a
-              href={GOOGLE_REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-400 hover:text-emerald-300 font-bold uppercase tracking-wider whitespace-nowrap underline underline-offset-2"
-            >
-              View &amp; Write on Google →
-            </a>
+        <ReviewCardGrid reviews={reviews.slice(0, 6)} mapsUrl={data.mapsUrl || GOOGLE_MAPS_URL} />
+
+        {/* Additional Customer Photos Uploaded to Google Maps */}
+        {customerPhotos.length > 0 && (
+          <div className="pt-2 space-y-2.5">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans">
+              <Camera className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Customer Photos on Google</span>
+            </div>
+            <div className="flex gap-2.5 overflow-x-auto pb-1 snap-x snap-mandatory">
+              {customerPhotos.map((photo, idx) => (
+                <a
+                  key={`${photo.url}-${idx}`}
+                  href={data.mapsUrl || GOOGLE_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="snap-start shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-lg overflow-hidden border border-[#2d323d] bg-[#08090a] hover:border-white transition-colors"
+                >
+                  <img
+                    src={photo.url}
+                    alt={`Customer photo by ${photo.authorName}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         )}
+
+        <div className="rounded-lg bg-[#0b0d11] border border-[#232730] px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-sans">
+          <p className="text-[#c5c9cf] leading-relaxed">
+            Received your SWPA gear? Snap a quick photo in your hoodie or tee and drop a Google review — customer photos appear right here on our store!
+          </p>
+          <a
+            href={data.reviewUrl || GOOGLE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-emerald-400 hover:text-emerald-300 font-bold uppercase tracking-wider whitespace-nowrap underline underline-offset-2"
+          >
+            Add Photo Review on Google →
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -2,26 +2,25 @@
 
 import React, { useEffect, useState } from 'react';
 import { Star, ExternalLink, CheckCircle2, Send } from 'lucide-react';
-
-interface GoogleReviewItem {
-  authorName: string;
-  authorPhoto?: string;
-  rating: number;
-  text: string;
-  relativeTime: string;
-}
+import {
+  GOOGLE_MAPS_URL,
+  GOOGLE_REVIEW_URL,
+  GoogleReviewItem,
+  VERIFIED_GOOGLE_REVIEWS,
+  VERIFIED_GOOGLE_STATS,
+} from '@/data/reviews';
+import ReviewCardGrid from '@/components/ReviewCardGrid';
 
 interface ProductReviewsProps {
   productTitle: string;
   handle: string;
 }
 
-const GOOGLE_REVIEW_URL = 'https://g.page/r/CYj49VVbXsrMEBM/review';
-
 export default function ProductReviews({ productTitle, handle }: ProductReviewsProps) {
-  const [googleReviews, setGoogleReviews] = useState<GoogleReviewItem[]>([]);
-  const [googleRating, setGoogleRating] = useState<number>(5.0);
-  const [googleCount, setGoogleCount] = useState<number>(1);
+  const [googleReviews, setGoogleReviews] = useState<GoogleReviewItem[]>(VERIFIED_GOOGLE_REVIEWS.slice(0, 3));
+  const [googleRating, setGoogleRating] = useState<number>(VERIFIED_GOOGLE_STATS.rating);
+  const [googleCount, setGoogleCount] = useState<number>(VERIFIED_GOOGLE_STATS.userRatingCount);
+  const [mapsUrl, setMapsUrl] = useState<string>(GOOGLE_MAPS_URL);
 
   const [rating, setRating] = useState<number>(5);
   const [name, setName] = useState('');
@@ -35,8 +34,13 @@ export default function ProductReviews({ productTitle, handle }: ProductReviewsP
       .then((r) => r.json())
       .then((data) => {
         if (typeof data?.rating === 'number') setGoogleRating(data.rating);
-        if (typeof data?.userRatingCount === 'number') setGoogleCount(data.userRatingCount);
-        if (Array.isArray(data?.reviews)) setGoogleReviews(data.reviews.slice(0, 3));
+        if (typeof data?.userRatingCount === 'number' && data.userRatingCount > 0) {
+          setGoogleCount(data.userRatingCount);
+        }
+        if (Array.isArray(data?.reviews) && data.reviews.length > 0) {
+          setGoogleReviews(data.reviews.slice(0, 3));
+        }
+        if (data?.mapsUrl) setMapsUrl(data.mapsUrl);
       })
       .catch(() => {});
   }, []);
@@ -107,42 +111,7 @@ export default function ProductReviews({ productTitle, handle }: ProductReviewsP
       </div>
 
       {googleReviews.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {googleReviews.map((rev, idx) => (
-            <div
-              key={`${rev.authorName}-${idx}`}
-              className="rounded-lg bg-[#111318] border border-[#262a33] p-4 space-y-2"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  {rev.authorPhoto ? (
-                    <img
-                      src={rev.authorPhoto}
-                      alt={rev.authorName}
-                      className="w-7 h-7 rounded-full object-cover border border-[#373c44] shrink-0"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                  ) : (
-                    <div className="w-7 h-7 rounded-full bg-[#1e222b] flex items-center justify-center text-xs font-black text-white shrink-0">
-                      {rev.authorName.charAt(0).toUpperCase()}
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate">{rev.authorName}</div>
-                    <div className="text-[10px] text-[#8f959d]">{rev.relativeTime}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-0.5 shrink-0">
-                  {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-[#fbbc04] text-[#fbbc04]" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-xs text-[#d1d5db] leading-relaxed line-clamp-4">&ldquo;{rev.text}&rdquo;</p>
-            </div>
-          ))}
-        </div>
+        <ReviewCardGrid reviews={googleReviews} mapsUrl={mapsUrl} compact />
       )}
 
       {/* Leave a Product Review Form */}
