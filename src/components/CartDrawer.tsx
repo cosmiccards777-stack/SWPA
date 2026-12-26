@@ -7,6 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { PRODUCTS } from '@/data/products';
 import { calculateDiscounts } from '@/lib/promos';
 import { isStorePaused, isHolidayScheduleActive, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
+import CompleteYourOrder from '@/components/CompleteYourOrder';
 
 const STICKER_HANDLES = [
   'swpa-weatherproof-car-sticker-3-4in',
@@ -46,15 +47,7 @@ export default function CartDrawer() {
   const progressPercent = Math.min(100, (netSubtotal / freeShippingThreshold) * 100);
   const drawerTotal = netSubtotal + ukShippingFee;
 
-  const cartHandles = useMemo(() => new Set(items.map((i) => i.handle)), [items]);
-  const upsellProducts = useMemo(() => {
-    const candidates = ['swpa-snood', 'swpa-weatherproof-car-sticker-3-4in', 'swpa-bottle-opener-keyring'];
-    return candidates
-      .filter((h) => !cartHandles.has(h))
-      .map((h) => PRODUCTS.find((p) => p.handle === h))
-      .filter((p): p is (typeof PRODUCTS)[number] => Boolean(p))
-      .slice(0, 2);
-  }, [cartHandles]);
+  const cartHandles = useMemo(() => items.map((i) => i.handle), [items]);
 
   const stickerCountInCart = items.reduce(
     (sum, it) => (it.handle.includes('sticker') ? sum + it.quantity : sum),
@@ -239,12 +232,21 @@ export default function CartDrawer() {
               })
             )}
 
-            {/* 1-Click Impulse Add-Ons (Zero Extra Shipping!) */}
-            {items.length > 0 && (upsellProducts.length > 0 || stickerCountInCart < 4) && (
+            {/* 1-Click Mobile-First Impulse Add-Ons & Zero-Impression Accessory Cross-Sell */}
+            {items.length > 0 && (
               <div className="pt-3 mt-2 border-t border-[#23262a] space-y-2.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ffc439]" />
-                  <span>Complete Your Parcel (No Extra Postage)</span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#c5c9cf] font-sans">
+                    <Sparkles className="w-3.5 h-3.5 text-[#ffc439]" />
+                    <span>Complete Your Order</span>
+                  </div>
+                  <Link
+                    href="/collections/accessories"
+                    onClick={() => setIsDrawerOpen(false)}
+                    className="text-[10px] font-bold uppercase tracking-wider text-[#aeb2b8] hover:text-white font-sans"
+                  >
+                    View All →
+                  </Link>
                 </div>
 
                 {stickerCountInCart < 4 && (
@@ -255,32 +257,20 @@ export default function CartDrawer() {
                     </div>
                     <button
                       type="button"
+                      disabled={isStorePaused()}
                       onClick={addFourStickerPack}
-                      className="px-3 py-1.5 rounded bg-white hover:bg-gray-200 text-black text-[11px] font-black uppercase tracking-wider flex-shrink-0"
+                      className="px-3 py-1.5 rounded bg-white hover:bg-gray-200 text-black text-[11px] font-black uppercase tracking-wider flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       + Add Pack
                     </button>
                   </div>
                 )}
 
-                {upsellProducts.map((p) => (
-                  <div key={p.id} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#141618] border border-[#262a30]">
-                    <div className="w-10 h-10 bg-[#08090a] rounded overflow-hidden flex-shrink-0">
-                      <img src={p.featuredImage} alt={p.title} className="w-full h-full object-contain" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-bold text-white truncate">{p.title}</p>
-                      <p className="text-[11px] text-[#c5c9cf] font-semibold">£{p.startingPrice}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => addQuickItem(p)}
-                      className="px-2.5 py-1.5 rounded bg-[#23272f] hover:bg-white hover:text-black text-white text-[11px] font-bold uppercase tracking-wider border border-[#3a3f47] transition-colors flex-shrink-0"
-                    >
-                      + Add
-                    </button>
-                  </div>
-                ))}
+                <CompleteYourOrder
+                  variant="cart"
+                  excludeHandles={cartHandles}
+                  onNavigate={() => setIsDrawerOpen(false)}
+                />
               </div>
             )}
           </div>

@@ -95,8 +95,8 @@ export default function CollectionPage({ params }: Props) {
             <span className="text-[#c5c9cf]">{collection.title}</span>
           </nav>
           <div className="swpa-patriot-accent mb-5" style={{ width: '120px', height: '6px' }} />
-          <h1 className="text-5xl sm:text-6xl font-normal text-white uppercase tracking-wider font-bebas leading-none">
-            {collection.title}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white uppercase tracking-wider font-bebas leading-tight max-w-4xl">
+            {collection.h1 || collection.title}
           </h1>
           <p className="mt-3 text-sm text-[#c5c9cf] max-w-2xl font-sans">{collection.description}</p>
         </div>

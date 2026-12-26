@@ -11,6 +11,8 @@ import { getCategory, CATEGORY_LABELS } from '@/data/collections';
 import { useCart } from '@/context/CartContext';
 import SizeGuideModal from '@/components/SizeGuideModal';
 import ProductReviews from '@/components/ProductReviews';
+import CompleteYourOrder from '@/components/CompleteYourOrder';
+import DropAlertInline from '@/components/DropAlertInline';
 import {
   ShieldCheck,
   Truck,
@@ -438,6 +440,10 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
           )}
         </div>
       </div>
+
+      <CompleteYourOrder variant="product" excludeHandles={[product.handle]} />
+
+      <DropAlertInline />
 
       <ProductReviews productTitle={product.title} handle={product.handle} />
 

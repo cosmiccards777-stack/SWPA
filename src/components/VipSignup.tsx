@@ -46,13 +46,13 @@ export default function VipSignup() {
           <div className="lg:col-span-7 space-y-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-400 font-sans">
               <Tag className="w-3.5 h-3.5" />
-              <span>SWPA VIP Dispatch List</span>
+              <span>SWPA VIP Drop &amp; Dispatch List</span>
             </div>
             <h3 className="text-3xl sm:text-4xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
-              GET 10% OFF YOUR FIRST ORDER
+              EARLY ACCESS TO LIMITED DROPS + 10% OFF
             </h3>
             <p className="text-xs sm:text-sm text-[#c5c9cf] font-sans leading-relaxed max-w-xl">
-              Join our supporter mailing list for instant <strong className="text-white">10% off</strong> your order plus first access whenever new SWPA hoodies, tees, and accessories drop.
+              Join our supporter mailing list for instant <strong className="text-white">10% off (WELCOME10)</strong> plus early-access alerts for exclusive releases like the <strong className="text-white">Dover 400 Hoodie</strong> before they sell out.
             </p>
           </div>
 

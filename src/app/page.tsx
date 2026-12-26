@@ -132,12 +132,12 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="space-y-1 max-w-2xl mx-auto">
+          <div className="space-y-1.5 max-w-3xl mx-auto">
             <p className="text-xs sm:text-sm font-extrabold tracking-[0.22em] text-[#c5c9cf] uppercase font-sans">
               SWPA Merchandise
             </p>
-            <h1 className="text-5xl sm:text-7xl font-normal text-white uppercase tracking-wider font-bebas leading-tight">
-              SWPA MERCH
+            <h1 className="text-3xl sm:text-5xl font-normal text-white uppercase tracking-wider font-bebas leading-tight">
+              Official SWPA Merch — South West Patriots Alliance UK Store
             </h1>
           </div>
 

@@ -29,6 +29,7 @@ export function getGender(p: Product): Gender {
 export interface Collection {
   slug: string;
   title: string;
+  h1?: string;
   navLabel: string;
   description: string;
   filter: (p: Product) => boolean;
@@ -52,6 +53,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'all',
     title: 'All Products',
+    h1: 'Shop All Official SWPA Merch & Patriotic UK Apparel',
     navLabel: 'Shop All',
     description: 'The full SWPA range — apparel, kids & baby, accessories and car stickers.',
     filter: () => true,
@@ -59,6 +61,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'mens',
     title: "Men's",
+    h1: "Men's Official SWPA Hoodies, Tees & UK Streetwear",
     navLabel: "Men's",
     description: "Men's and unisex SWPA apparel — Night Patrol hoodies, tees, polos, joggers and stretch cargos.",
     // Men's = men's-cut + unisex adult apparel. Never women's or kids/baby items.
@@ -67,6 +70,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'womens',
     title: "Women's",
+    h1: "Women's Official SWPA Hoodies, Tees & Lioness Apparel",
     navLabel: "Women's",
     description: "Women's-fit SWPA apparel — Lioness Edition hoodies, fitted tees, caps and stretch cargo trousers.",
     // Women's = women's-cut adult garments + unisex items explicitly tagged Women's. Never kids/baby items.
@@ -77,6 +81,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'kids',
     title: 'Kids & Baby',
+    h1: 'Kids & Baby Official SWPA Hoodies, Tees & Bodysuits',
     navLabel: 'Kids & Baby',
     description: 'Zero-VAT SWPA hoodies, sweatshirts, t-shirts and organic baby bodysuits for mini patriots.',
     filter: (p) => isKidsOrBaby(p),
@@ -84,6 +89,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'tees',
     title: 'Tees & Polos',
+    h1: 'Official SWPA Crest T-Shirts & Heavyweight Polo Shirts',
     navLabel: 'Tees & Polos',
     description: 'Crest T-shirts and heavyweight organic polo shirts.',
     filter: (p) => getCategory(p) === 'tees',
@@ -91,6 +97,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'hoodies',
     title: 'Hoodies',
+    h1: 'Heavyweight Official SWPA Hoodies — UK Tracked Delivery',
     navLabel: 'Hoodies',
     description: 'Heavyweight pullover and full-zip hoodies featuring the SWPA crest.',
     filter: (p) => getCategory(p) === 'hoodies',
@@ -98,6 +105,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'bottoms',
     title: 'Joggers & Cargo',
+    h1: 'Official SWPA Joggers & Black Stretch Cargo Trousers',
     navLabel: 'Joggers & Cargo',
     description: 'Printed leg joggers, cuffed joggers and stretch cargo trousers featuring the SWPA crest.',
     filter: (p) => getCategory(p) === 'bottoms',
@@ -105,6 +113,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: 'accessories',
     title: 'Accessories',
+    h1: 'SWPA Snoods, Car Stickers, Mugs, Caps & Keyrings',
     navLabel: 'Accessories',
     description: 'Pitch-black SWPA snoods, car stickers, keyrings and tote bags.',
     filter: (p) => getCategory(p) === 'accessories',
