@@ -1,0 +1,9 @@
+# SWPA Merch (https://swpamerch.uk)
+> Official South West Patriots Alliance UK apparel store: Night Patrol hoodies, tees, joggers, caps & accessories with UK tracked delivery and Stripe/PayPal checkout.
+
+## Core Pages
+- https://swpamerch.uk/
+- https://swpamerch.uk/mens
+- https://swpamerch.uk/womens
+- https://swpamerch.uk/hoodies
+- https://swpamerch.uk/bulk-orders

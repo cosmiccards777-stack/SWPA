@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-import { Inter, Bebas_Neue } from 'next/font/google';
+import { Inter, Bebas_Neue, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import Header from '@/components/Header';
@@ -14,6 +14,13 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -86,12 +93,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${bebasNeue.variable}`}>
+    <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}>
       <head>
         <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://checkout.stripe.com" />
         
-        <script defer src="https://clearrank.uk/t.js" data-site="swpamerch.uk" />
+        <script defer src="/t.js" data-site="swpamerch.uk" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(SITE_JSON_LD) }} />
       </head>
       <body className="bg-[#050505] text-[#ffffff] min-h-screen flex flex-col font-sans antialiased overflow-x-hidden selection:bg-[#d71920] selection:text-white">

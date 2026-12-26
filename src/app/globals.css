@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  --paper: #050505;
+  --ink: #ffffff;
+  --accent: #c8102e;
   --swpa-red: #c8102e;
   --swpa-blue: #012169;
   --swpa-white: #ffffff;
@@ -69,3 +72,5 @@ h1, h2, h3, h4, .font-bebas, .font-display {
 ::-webkit-scrollbar-thumb:hover {
   background: #737981;
 }
+
+.font-mono { font-family: var(--font-mono), 'JetBrains Mono', monospace; }
