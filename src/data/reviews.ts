@@ -43,6 +43,17 @@ export const VERIFIED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
     text: 'Great quality and fantastic delivery time, very happy with my purchase.',
     relativeTime: 'Dec 2026',
     photos: [],
+    productHandle: 'swpa-dover-400-exclusive-hoodie',
+    productTitle: 'SWPA Dover 400 Exclusive Hoodie — "We Were There"',
+    productImage: '/images/products/dover-400-hoodie-front.webp?v=4',
+    matchedProducts: [
+      {
+        handle: 'swpa-dover-400-exclusive-hoodie',
+        title: 'SWPA Dover 400 Exclusive Hoodie — "We Were There"',
+        image: '/images/products/dover-400-hoodie-front.webp?v=4',
+        price: '44.99',
+      },
+    ],
   },
   {
     authorName: 'Kev stroud',
@@ -61,6 +72,17 @@ export const VERIFIED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
     text: 'Arrived very fast & I was over the moon with what I purchased.',
     relativeTime: 'Dec 2026',
     photos: [],
+    productHandle: 'swpa-snood',
+    productTitle: 'SWPA Snood',
+    productImage: '/images/products/swpa-snood-black.webp',
+    matchedProducts: [
+      {
+        handle: 'swpa-snood',
+        title: 'SWPA Snood',
+        image: '/images/products/swpa-snood-black.webp',
+        price: '14.99',
+      },
+    ],
   },
 ];
 

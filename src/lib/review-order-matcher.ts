@@ -20,24 +20,38 @@ function cleanTokens(raw: string): string[] {
 
 /**
  * Matches a public Google reviewer name (e.g. "Deano Burgess", "Kev stroud", "Jason Reynolds")
- * against an Inkthreadable shipping name ("Dean Burgess", "Kevin Stroud", "Jason Reynolds").
+ * against an Inkthreadable shipping name + optional city/county ("Kevin ... in Stroud").
  */
-function namesMatch(reviewerName: string, buyerName: string): boolean {
-  const r = cleanTokens(reviewerName);
-  const b = cleanTokens(buyerName);
-  if (r.length < 2 || b.length < 2) return false;
-
-  const rLast = r[r.length - 1];
-  const bLast = b[b.length - 1];
-  if (rLast !== bLast) return false;
-
-  const rFirst = r[0];
-  const bFirst = b[0];
+function firstNamesMatch(rFirst: string, bFirst: string): boolean {
+  if (!rFirst || !bFirst) return false;
   if (rFirst === bFirst) return true;
   if (rFirst.length >= 3 && bFirst.length >= 3) {
     if (rFirst.startsWith(bFirst) || bFirst.startsWith(rFirst)) return true;
     if (rFirst.slice(0, 3) === bFirst.slice(0, 3)) return true;
   }
+  return false;
+}
+
+function namesMatch(reviewerName: string, buyerName: string, buyerLocation = ''): boolean {
+  const r = cleanTokens(reviewerName);
+  const b = cleanTokens(buyerName);
+  if (r.length < 2 || b.length < 1) return false;
+
+  const rFirst = r[0];
+  const rLast = r[r.length - 1];
+  const bFirst = b[0];
+  const bLast = b.length >= 2 ? b[b.length - 1] : '';
+
+  if (bLast && rLast === bLast && firstNamesMatch(rFirst, bFirst)) {
+    return true;
+  }
+
+  // Fallback for Google handles like "Kev stroud" (first name + UK town/county)
+  const locTokens = cleanTokens(buyerLocation);
+  if (rLast.length >= 4 && locTokens.includes(rLast) && firstNamesMatch(rFirst, bFirst)) {
+    return true;
+  }
+
   return false;
 }
 
@@ -202,8 +216,8 @@ export async function enrichReviewsWithOrderedProducts(
     const data: any = await res.json();
     const rawOrders: any[] = Array.isArray(data?.orders) ? data.orders : [];
 
-    // Pre-extract buyer name + resolved products per non-test SWPA order
-    const orderRecords: { buyerName: string; products: MatchedReviewProduct[] }[] = [];
+    // Pre-extract buyer name + city/county + resolved products per non-test SWPA order
+    const orderRecords: { buyerName: string; buyerLocation: string; products: MatchedReviewProduct[] }[] = [];
     for (const entry of rawOrders) {
       const o = entry?.order || entry;
       if (!o || String(o?.deleted).toLowerCase() === 'true') continue;
@@ -216,6 +230,7 @@ export async function enrichReviewsWithOrderedProducts(
           .filter(Boolean)
           .join(' ') ||
         String(addr?.name || '').trim();
+      const buyerLocation = [addr?.city, addr?.county].filter(Boolean).join(' ');
       if (!buyerName) continue;
 
       const items = Array.isArray(o?.items) ? o.items.map((it: any) => it?.item || it) : [];
@@ -232,14 +247,17 @@ export async function enrichReviewsWithOrderedProducts(
         }
       }
       if (products.length > 0) {
-        orderRecords.push({ buyerName, products });
+        orderRecords.push({ buyerName, buyerLocation, products });
       }
     }
 
     return reviews.map((rev) => {
       const matchedMap = new Map<string, MatchedReviewProduct>();
+      for (const p of rev.matchedProducts || []) {
+        matchedMap.set(p.handle, p);
+      }
       for (const rec of orderRecords) {
-        if (namesMatch(rev.authorName, rec.buyerName)) {
+        if (namesMatch(rev.authorName, rec.buyerName, rec.buyerLocation)) {
           for (const p of rec.products) {
             if (!matchedMap.has(p.handle)) matchedMap.set(p.handle, p);
           }
