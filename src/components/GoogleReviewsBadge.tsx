@@ -1,14 +1,39 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GOOGLE_MERCHANT_ID } from './GoogleReviewsOptIn';
 
+/**
+ * Lazy-loads the Google Customer Reviews rating badge only once scrolled near the viewport
+ * so third-party platform.js never competes with initial mobile page load / LCP.
+ */
 export default function GoogleReviewsBadge() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const renderedRef = useRef(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (renderedRef.current) return;
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || renderedRef.current) return;
 
     const renderBadge = () => {
       if (renderedRef.current || !containerRef.current || !window.gapi) return;
@@ -41,10 +66,10 @@ export default function GoogleReviewsBadge() {
     script.defer = true;
     script.addEventListener('load', renderBadge, { once: true });
     document.head.appendChild(script);
-  }, []);
+  }, [inView]);
 
   return (
-    <div className="inline-flex flex-col items-start gap-1">
+    <div ref={wrapperRef} className="inline-flex flex-col items-start gap-1 min-h-[44px]">
       <div ref={containerRef} className="min-h-[40px]" />
     </div>
   );

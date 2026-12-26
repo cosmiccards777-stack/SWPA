@@ -27,6 +27,8 @@ export default function VipSignup() {
       }
       try {
         localStorage.setItem('swpa_promo_code', 'WELCOME10');
+        localStorage.setItem('swpa_vip_signed_up', '1');
+        window.dispatchEvent(new Event('swpa:promo-updated'));
       } catch {}
       setStatus('success');
       setMessage('You’re in! Code WELCOME10 (10% off) has been emailed and auto-applied for checkout.');
@@ -76,7 +78,7 @@ export default function VipSignup() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="w-full bg-[#090a0c] border border-[#454a52] rounded pl-10 pr-4 py-3 text-xs text-white placeholder-gray-500 font-sans focus:outline-none focus:border-white"
+                      className="w-full bg-[#090a0c] border border-[#454a52] rounded pl-10 pr-4 py-3 text-base sm:text-xs text-white placeholder-gray-400 font-sans focus:outline-none focus:border-white"
                     />
                   </div>
                   <button

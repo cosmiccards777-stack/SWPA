@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Star, X, ChevronLeft, ChevronRight, Camera, ExternalLink } from 'lucide-react';
+import { Star, X, ChevronLeft, ChevronRight, Camera, ExternalLink, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import type { GoogleReviewItem } from '@/data/reviews';
 import { GOOGLE_MAPS_URL } from '@/data/reviews';
 
@@ -10,6 +10,8 @@ interface ReviewCardGridProps {
   reviews: GoogleReviewItem[];
   mapsUrl?: string;
   compact?: boolean;
+  /** Highlight reviews that match this specific product handle on a product detail page. */
+  highlightHandle?: string;
 }
 
 interface LightboxState {
@@ -29,6 +31,8 @@ function ReviewerAvatar({ name, photo, compact }: { name: string; photo?: string
       <img
         src={photo}
         alt={`${name} Google profile`}
+        width={compact ? 28 : 36}
+        height={compact ? 28 : 36}
         className={`${sizeClass} rounded-full object-cover border border-[#373c44] shrink-0`}
         loading="lazy"
         decoding="async"
@@ -47,7 +51,12 @@ function ReviewerAvatar({ name, photo, compact }: { name: string; photo?: string
   );
 }
 
-export default function ReviewCardGrid({ reviews, mapsUrl, compact = false }: ReviewCardGridProps) {
+export default function ReviewCardGrid({
+  reviews,
+  mapsUrl,
+  compact = false,
+  highlightHandle,
+}: ReviewCardGridProps) {
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
   useEffect(() => {
@@ -77,22 +86,45 @@ export default function ReviewCardGrid({ reviews, mapsUrl, compact = false }: Re
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {reviews.map((rev, idx) => {
-          const photos = Array.isArray(rev.photos) ? rev.photos.filter(Boolean) : [];
+          const customerPhotos = Array.isArray(rev.photos) ? rev.photos.filter(Boolean) : [];
+          const orderedProducts =
+            rev.matchedProducts && rev.matchedProducts.length > 0
+              ? rev.matchedProducts
+              : rev.productHandle && rev.productTitle && rev.productImage
+                ? [{ handle: rev.productHandle, title: rev.productTitle, image: rev.productImage, price: '' }]
+                : [];
+          const isThisItem = Boolean(
+            highlightHandle &&
+              (rev.productHandle === highlightHandle ||
+                orderedProducts.some((p) => p.handle === highlightHandle))
+          );
+
           return (
             <article
               key={`${rev.authorName}-${idx}`}
               className={`rounded-xl ${
-                compact ? 'bg-[#111318] border-[#262a33]' : 'bg-[#0b0d11] border-[#232730]'
+                isThisItem
+                  ? 'bg-[#101815] border-emerald-500/50 ring-1 ring-emerald-500/20'
+                  : compact
+                    ? 'bg-[#111318] border-[#262a33]'
+                    : 'bg-[#0b0d11] border-[#232730]'
               } border p-4 sm:p-5 flex flex-col justify-between gap-3.5 hover:border-[#3c424f] transition-colors`}
             >
               <div className="space-y-3">
+                {isThisItem && (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 font-sans">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>Verified Buyer of This Item</span>
+                  </div>
+                )}
+
                 {/* Reviewer Header */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <ReviewerAvatar name={rev.authorName} photo={rev.authorPhoto} compact={compact} />
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-white truncate font-sans">{rev.authorName}</div>
-                      <div className="text-[10px] text-[#8f959d] font-sans">{rev.relativeTime}</div>
+                      <div className="text-[10px] text-[#a3aab4] font-sans">{rev.relativeTime}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-0.5 shrink-0" aria-label={`${rev.rating} out of 5 stars`}>
@@ -112,19 +144,23 @@ export default function ReviewCardGrid({ reviews, mapsUrl, compact = false }: Re
                 </p>
 
                 {/* Paired Customer Photos (tap to open lightbox) */}
-                {photos.length > 0 && (
+                {customerPhotos.length > 0 && (
                   <div
                     className={`grid gap-2 pt-1 ${
-                      photos.length === 1 ? 'grid-cols-1' : photos.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+                      customerPhotos.length === 1
+                        ? 'grid-cols-1'
+                        : customerPhotos.length === 2
+                          ? 'grid-cols-2'
+                          : 'grid-cols-3'
                     }`}
                   >
-                    {photos.slice(0, 3).map((src, pIdx) => (
+                    {customerPhotos.slice(0, 3).map((src, pIdx) => (
                       <button
                         key={`${src}-${pIdx}`}
                         type="button"
                         onClick={() =>
                           setLightbox({
-                            photos,
+                            photos: customerPhotos,
                             index: pIdx,
                             authorName: rev.authorName,
                             text: rev.text,
@@ -141,12 +177,51 @@ export default function ReviewCardGrid({ reviews, mapsUrl, compact = false }: Re
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                         />
-                        {pIdx === 2 && photos.length > 3 && (
+                        {pIdx === 2 && customerPhotos.length > 3 && (
                           <span className="absolute inset-0 bg-black/65 flex items-center justify-center text-xs font-black text-white font-sans">
-                            +{photos.length - 3}
+                            +{customerPhotos.length - 3}
                           </span>
                         )}
                       </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Auto-Matched Purchased Product Card(s) from Live Inkthreadable Orders */}
+                {orderedProducts.length > 0 && (
+                  <div className="space-y-1.5 pt-1">
+                    {orderedProducts.slice(0, 2).map((prod) => (
+                      <Link
+                        key={prod.handle}
+                        href={`/products/${prod.handle}`}
+                        className="group flex items-center gap-2.5 rounded-lg bg-[#14171e] border border-[#282e39] hover:border-white/50 p-2 transition-colors"
+                      >
+                        <div className="w-12 h-12 rounded-md bg-[#08090a] border border-[#22262e] p-1 shrink-0 overflow-hidden">
+                          <img
+                            src={prod.image}
+                            alt={prod.title}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div className="min-w-0 flex-1 font-sans">
+                          <div className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider text-emerald-400">
+                            <ShoppingBag className="w-2.5 h-2.5" />
+                            <span>Verified Purchase</span>
+                          </div>
+                          <div className="text-[11px] font-bold text-white truncate group-hover:underline">
+                            {prod.title}
+                          </div>
+                          {prod.price && (
+                            <div className="text-[10px] font-semibold text-[#b8bec8]">
+                              £{prod.price} · View Item →
+                            </div>
+                          )}
+                        </div>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -164,19 +239,12 @@ export default function ReviewCardGrid({ reviews, mapsUrl, compact = false }: Re
                   <ExternalLink className="w-2.5 h-2.5" />
                 </a>
 
-                {rev.productHandle && rev.productTitle ? (
-                  <Link
-                    href={`/products/${rev.productHandle}`}
-                    className="text-[10px] font-semibold text-[#c5c9cf] hover:text-white truncate max-w-[130px] underline underline-offset-2 font-sans"
-                  >
-                    {rev.productTitle}
-                  </Link>
-                ) : photos.length > 0 ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] text-[#9ca3af] font-sans">
+                {customerPhotos.length > 0 && (
+                  <span className="inline-flex items-center gap-1 text-[10px] text-[#a3aab4] font-sans">
                     <Camera className="w-3 h-3" />
-                    <span>{photos.length}</span>
+                    <span>{customerPhotos.length}</span>
                   </span>
-                ) : null}
+                )}
               </div>
             </article>
           );

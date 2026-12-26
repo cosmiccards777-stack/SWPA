@@ -28,6 +28,11 @@ export const PROMO_CODES: Record<string, PromoDefinition> = {
     percentOff: 10,
     label: '10% Off (VIP First Order)',
   },
+  VIPDROP14: {
+    code: 'VIPDROP14',
+    percentOff: 14,
+    label: '14% Off (VIP New Product Drop)',
+  },
   FIRST20: {
     code: 'FIRST20',
     percentOff: 20,

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Sparkles, Plus, Check, ArrowRight } from 'lucide-react';
-import { PRODUCTS, Product } from '@/data/products';
+import { PRODUCT_SUMMARIES, ProductSummary } from '@/data/product-summaries';
 import { useCart } from '@/context/CartContext';
 import { isStorePaused } from '@/lib/store-status';
 
@@ -29,18 +29,6 @@ interface CompleteYourOrderProps {
   onNavigate?: () => void;
 }
 
-function resolveOptionValues(p: Product): { size: string | null; color: string | null } {
-  const v = p.variants[0];
-  if (!v) return { size: null, color: null };
-  const opt1Name = (p.options?.[0]?.name || '').toLowerCase();
-  const val1 = v.option1 && v.option1 !== 'Default Title' ? v.option1 : null;
-  const val2 = v.option2 && v.option2 !== 'Default Title' ? v.option2 : null;
-
-  if (opt1Name.includes('size')) return { size: val1, color: val2 };
-  if (opt1Name.includes('col')) return { size: val2, color: val1 };
-  return { size: val2 || val1, color: val2 ? val1 : null };
-}
-
 export default function CompleteYourOrder({
   variant,
   excludeHandles = [],
@@ -53,16 +41,15 @@ export default function CompleteYourOrder({
   const products = useMemo(() => {
     const exclude = new Set(excludeHandles);
     return COMPLETE_ORDER_HANDLES.filter((h) => !exclude.has(h))
-      .map((h) => PRODUCTS.find((p) => p.handle === h))
-      .filter((p): p is Product => Boolean(p));
+      .map((h) => PRODUCT_SUMMARIES.find((p) => p.handle === h))
+      .filter((p): p is ProductSummary => Boolean(p));
   }, [excludeHandles]);
 
   if (products.length === 0) return null;
 
-  const handleQuickAdd = (p: Product) => {
-    const v = p.variants[0];
+  const handleQuickAdd = (p: ProductSummary) => {
+    const v = p.defaultVariant;
     if (!v || paused) return;
-    const { size, color } = resolveOptionValues(p);
     addToCart(
       {
         productId: p.id,
@@ -72,9 +59,9 @@ export default function CompleteYourOrder({
         price: parseFloat(v.price),
         quantity: 1,
         sku: v.sku || 'SWPA-SKU',
-        size,
-        color,
-        image: v.featured_image?.src || p.featuredImage,
+        size: v.size,
+        color: v.color,
+        image: v.image || p.featuredImage,
       },
       variant === 'product'
     );
@@ -88,7 +75,7 @@ export default function CompleteYourOrder({
     return (
       <div className="flex gap-2 overflow-x-auto pb-1.5 -mx-1 px-1 snap-x snap-mandatory">
         {products.map((p) => {
-          const isMulti = p.variants.length > 1;
+          const isMulti = p.variantCount > 1;
           const justAdded = addedHandle === p.handle;
           return (
             <div
@@ -176,7 +163,7 @@ export default function CompleteYourOrder({
       {/* Horizontal swipe carousel on mobile (92% of traffic), tidy grid on desktop */}
       <div className="flex sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-3 overflow-x-auto sm:overflow-visible pb-2 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 snap-x snap-mandatory">
         {products.map((p) => {
-          const isMulti = p.variants.length > 1;
+          const isMulti = p.variantCount > 1;
           const justAdded = addedHandle === p.handle;
           return (
             <div

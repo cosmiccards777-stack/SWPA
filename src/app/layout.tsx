@@ -8,6 +8,7 @@ import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
 import VipSignup from '@/components/VipSignup';
 import ReferralCapture from '@/components/ReferralCapture';
+import StorefrontOverlays from '@/components/StorefrontOverlays';
 import { SITE_URL, OG_IMAGE, jsonLd } from '@/lib/site';
 
 const inter = Inter({
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     title: 'SWPA Merch | Official Store | South West Patriots Alliance',
     description:
       'Official Night Patrol hoodies, tees and supporters gear. UK tracked delivery and secure card checkout.',
-    images: [{ url: OG_IMAGE, width: 1200, height: 1200, alt: 'SWPA Merch – South West Patriots Alliance crest' }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'SWPA Merch – Official South West Patriots Alliance UK Store' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -73,7 +74,7 @@ const SITE_JSON_LD = {
       name: 'SWPA Merch',
       alternateName: 'South West Patriots Alliance',
       url: SITE_URL,
-      logo: OG_IMAGE,
+      logo: `${SITE_URL}/images/products/swpa-crest.jpg`,
       email: 'sales@swpamerch.uk',
     },
     {
@@ -83,6 +84,11 @@ const SITE_JSON_LD = {
       url: SITE_URL,
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-GB',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
     },
   ],
 };
@@ -95,7 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://cdn.shopify.com" crossOrigin="" />
+        <link rel="preload" as="image" href="/images/products/heavy-440gsm-hoodie-front.webp" fetchPriority="high" />
         <link rel="dns-prefetch" href="https://checkout.stripe.com" />
         
         <script defer src="/t.js" data-site="swpamerch.uk" />
@@ -109,6 +115,7 @@ export default function RootLayout({
           <main className="flex-1 w-full overflow-x-hidden">{children}</main>
           <VipSignup />
           <Footer />
+          <StorefrontOverlays />
         </CartProvider>
         <Script
           src="https://static.cloudflareinsights.com/beacon.min.js"

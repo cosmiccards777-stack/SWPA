@@ -5,6 +5,7 @@ import { calculateDiscounts, DiscountableItem, sanitizeBoostAmount } from '@/lib
 import { stripeRequest, StripeApiError, isStripeConfigured } from '@/lib/stripe';
 import { encodeCartMetadata } from '@/lib/stripe-fulfilment';
 import { isStorePaused, STORE_REOPEN_LABEL, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
+import { rasterFallbackUrl } from '@/lib/site';
 
 export const runtime = 'edge';
 
@@ -85,8 +86,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: 'Invalid product pricing' }, { status: 500 });
       }
 
-      const img = (variant.featured_image?.src || product.featuredImage || '').replace(/\.webp(\?.*)?$/i, '.png');
-      const absImg = img.startsWith('/') ? `https://swpamerch.uk${img}` : img;
+      const absImg = rasterFallbackUrl(variant.featured_image?.src || product.featuredImage);
 
       lineItems.push({
         quantity,

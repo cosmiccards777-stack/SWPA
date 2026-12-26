@@ -2497,7 +2497,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2539,7 +2539,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2581,7 +2581,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2623,7 +2623,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2665,7 +2665,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2707,7 +2707,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2749,7 +2749,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2791,7 +2791,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2833,7 +2833,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+          "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
           "variant_ids": [
             60011090215296,
             60011090248064,
@@ -2876,7 +2876,7 @@ const ALL_PRODUCTS: Product[] = [
           60011090444672,
           60011090477440
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+        "src": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
         "width": 1024,
         "height": 1200
       },
@@ -2887,7 +2887,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-30T22:43:11+01:00",
         "product_id": 15975639318912,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-43ae89c323c1f02cb1b66e1cb7e620a4.png?v=1790804591",
+        "src": "/images/products/swpa-mockup-43ae89c323c1f02cb1b66e1cb7e620a4.webp",
         "width": 1024,
         "height": 1200
       }
@@ -2916,7 +2916,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-91c854ae960ebe6e114f8eac9ad14bda.png?v=1790804591",
+    "featuredImage": "/images/products/swpa-mockup-91c854ae960ebe6e114f8eac9ad14bda.webp",
     "startingPrice": "39.99"
   },
   {
@@ -2949,7 +2949,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -2989,7 +2989,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3029,7 +3029,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3069,7 +3069,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3109,7 +3109,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3149,7 +3149,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3189,7 +3189,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
           "variant_ids": [
             59984988897664,
             59984988930432,
@@ -3229,7 +3229,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3271,7 +3271,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3313,7 +3313,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3355,7 +3355,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3397,7 +3397,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3439,7 +3439,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3481,7 +3481,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3523,7 +3523,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3565,7 +3565,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+          "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
           "variant_ids": [
             59984989127040,
             59984989159808,
@@ -3607,7 +3607,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3647,7 +3647,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3687,7 +3687,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3727,7 +3727,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3767,7 +3767,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3807,7 +3807,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3847,7 +3847,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+          "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
           "variant_ids": [
             59984989421952,
             59984989454720,
@@ -3886,7 +3886,7 @@ const ALL_PRODUCTS: Product[] = [
           59984989061504,
           59984989094272
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+        "src": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
         "width": 1024,
         "height": 1200
       },
@@ -3897,7 +3897,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-28T00:48:05+01:00",
         "product_id": 15969930215808,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-47c3b7d471b17eede29a971d82a31d05.png?v=1790552885",
+        "src": "/images/products/swpa-mockup-47c3b7d471b17eede29a971d82a31d05.webp",
         "width": 1024,
         "height": 1200
       },
@@ -3918,7 +3918,7 @@ const ALL_PRODUCTS: Product[] = [
           59984989356416,
           59984989389184
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-8ab5cbaf7de1a69ae77e42d9560686d8.png?v=1790552885",
+        "src": "/images/products/swpa-mockup-8ab5cbaf7de1a69ae77e42d9560686d8.webp",
         "width": 1024,
         "height": 1200
       },
@@ -3937,7 +3937,7 @@ const ALL_PRODUCTS: Product[] = [
           59984989585792,
           59984989618560
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-4fa1efacf8d5c708902554dafff9b14a.png?v=1790552886",
+        "src": "/images/products/swpa-mockup-4fa1efacf8d5c708902554dafff9b14a.webp",
         "width": 1024,
         "height": 1200
       }
@@ -3968,7 +3968,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-c589e027ddb2ddd4c9a55d8b1c452bff.png?v=1790552885",
+    "featuredImage": "/images/products/swpa-mockup-c589e027ddb2ddd4c9a55d8b1c452bff.webp",
     "startingPrice": "39.99"
   },
   {
@@ -4753,7 +4753,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4793,7 +4793,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4833,7 +4833,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4873,7 +4873,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4913,7 +4913,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4953,7 +4953,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -4993,7 +4993,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
           "variant_ids": [
             59984986571136,
             59984986603904,
@@ -5033,7 +5033,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5075,7 +5075,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5117,7 +5117,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5159,7 +5159,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5201,7 +5201,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5243,7 +5243,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5285,7 +5285,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5327,7 +5327,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5369,7 +5369,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+          "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
           "variant_ids": [
             59984986800512,
             59984986833280,
@@ -5411,7 +5411,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5451,7 +5451,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5491,7 +5491,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5531,7 +5531,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5571,7 +5571,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5611,7 +5611,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5651,7 +5651,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+          "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
           "variant_ids": [
             59984987095424,
             59984987128192,
@@ -5690,7 +5690,7 @@ const ALL_PRODUCTS: Product[] = [
           59984986734976,
           59984986767744
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+        "src": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
         "width": 1024,
         "height": 1200
       },
@@ -5701,7 +5701,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-28T00:47:17+01:00",
         "product_id": 15969930150272,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4891e7bc09f36d6d84d0003bc3abadf.png?v=1790552837",
+        "src": "/images/products/swpa-mockup-f4891e7bc09f36d6d84d0003bc3abadf.webp",
         "width": 1024,
         "height": 1200
       },
@@ -5722,7 +5722,7 @@ const ALL_PRODUCTS: Product[] = [
           59984987029888,
           59984987062656
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-734c83ec06bfbbf39c3b197240a63376.png?v=1790552837",
+        "src": "/images/products/swpa-mockup-734c83ec06bfbbf39c3b197240a63376.webp",
         "width": 1024,
         "height": 1200
       },
@@ -5741,7 +5741,7 @@ const ALL_PRODUCTS: Product[] = [
           59984987259264,
           59984987292032
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-b85c1408b8cb529f6229d7d6bdf9f278.png?v=1790552838",
+        "src": "/images/products/swpa-mockup-b85c1408b8cb529f6229d7d6bdf9f278.webp",
         "width": 1024,
         "height": 1200
       }
@@ -5772,7 +5772,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.png?v=1790552837",
+    "featuredImage": "/images/products/swpa-mockup-f4a76dbf9b5fa89c113fabae80c4e5b3.webp",
     "startingPrice": "39.99"
   },
   {
@@ -5805,7 +5805,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -5847,7 +5847,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -5889,7 +5889,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -5931,7 +5931,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -5973,7 +5973,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -6015,7 +6015,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -6057,7 +6057,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -6099,7 +6099,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -6141,7 +6141,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+          "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
           "variant_ids": [
             59984974414208,
             59984974446976,
@@ -6184,7 +6184,7 @@ const ALL_PRODUCTS: Product[] = [
           59984974643584,
           59984974676352
         ],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+        "src": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
         "width": 1024,
         "height": 1200
       },
@@ -6195,7 +6195,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-28T00:42:05+01:00",
         "product_id": 15969929429376,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-774c3284cde1e8b085bffa02c6eae351.png?v=1790552525",
+        "src": "/images/products/swpa-mockup-774c3284cde1e8b085bffa02c6eae351.webp",
         "width": 1024,
         "height": 1200
       }
@@ -6224,7 +6224,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-efa804dec56bc178afae4306ba233204.png?v=1790552525",
+    "featuredImage": "/images/products/swpa-mockup-efa804dec56bc178afae4306ba233204.webp",
     "startingPrice": "39.99"
   },
   {
@@ -6258,7 +6258,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6279,7 +6279,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6300,7 +6300,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6321,7 +6321,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6342,7 +6342,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6363,7 +6363,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6384,7 +6384,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6405,7 +6405,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6426,7 +6426,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990001,
-          "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+          "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Calm Pink"
         },
         "available": true,
@@ -6447,7 +6447,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6468,7 +6468,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6489,7 +6489,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6510,7 +6510,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6531,7 +6531,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6552,7 +6552,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6573,7 +6573,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6594,7 +6594,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6615,7 +6615,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990002,
-          "src": "/images/products/womens-cargo-black.jpg?v=2",
+          "src": "/images/products/womens-cargo-black.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6636,7 +6636,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6657,7 +6657,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6678,7 +6678,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6699,7 +6699,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6720,7 +6720,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6741,7 +6741,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6762,7 +6762,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6783,7 +6783,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6804,7 +6804,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990003,
-          "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+          "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
           "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
         },
         "available": true,
@@ -6818,17 +6818,17 @@ const ALL_PRODUCTS: Product[] = [
     "images": [
       {
         "id": 990001,
-        "src": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+        "src": "/images/products/womens-cargo-calm-pink.webp?v=2",
         "alt": "Women's Stretch Cargo Trousers - Calm Pink"
       },
       {
         "id": 990002,
-        "src": "/images/products/womens-cargo-black.jpg?v=2",
+        "src": "/images/products/womens-cargo-black.webp?v=2",
         "alt": "Women's Stretch Cargo Trousers - Black"
       },
       {
         "id": 990003,
-        "src": "/images/products/womens-cargo-ceil-blue.jpg?v=2",
+        "src": "/images/products/womens-cargo-ceil-blue.webp?v=2",
         "alt": "Women's Stretch Cargo Trousers - Ceil Blue"
       }
     ],
@@ -6858,7 +6858,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "/images/products/womens-cargo-calm-pink.jpg?v=2",
+    "featuredImage": "/images/products/womens-cargo-calm-pink.webp?v=2",
     "startingPrice": "45.99"
   },
   {
@@ -6892,7 +6892,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6913,7 +6913,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6934,7 +6934,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6955,7 +6955,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6976,7 +6976,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -6997,7 +6997,7 @@ const ALL_PRODUCTS: Product[] = [
         "taxable": true,
         "featured_image": {
           "id": 990101,
-          "src": "/images/products/mens-cargo-black.jpg?v=2",
+          "src": "/images/products/mens-cargo-black.webp?v=2",
           "alt": "Men's Black Stretch Cargo Trousers - Black"
         },
         "available": true,
@@ -7011,7 +7011,7 @@ const ALL_PRODUCTS: Product[] = [
     "images": [
       {
         "id": 990101,
-        "src": "/images/products/mens-cargo-black.jpg?v=2",
+        "src": "/images/products/mens-cargo-black.webp?v=2",
         "alt": "Men's Black Stretch Cargo Trousers - SWPA Crest"
       }
     ],
@@ -7036,7 +7036,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "/images/products/mens-cargo-black.jpg?v=2",
+    "featuredImage": "/images/products/mens-cargo-black.webp?v=2",
     "startingPrice": "46.99"
   },
   {
@@ -7076,7 +7076,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Snood - Pitch Black with Centered Crest",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/swpa-snood-black.jpg",
+          "src": "/images/products/swpa-snood-black.webp",
           "variant_ids": [
             59943368327552
           ]
@@ -7103,7 +7103,7 @@ const ALL_PRODUCTS: Product[] = [
         "variant_ids": [
           59943368327552
         ],
-        "src": "/images/products/swpa-snood-black.jpg",
+        "src": "/images/products/swpa-snood-black.webp",
         "width": 1200,
         "height": 1200
       }
@@ -7117,7 +7117,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "/images/products/swpa-snood-black.jpg",
+    "featuredImage": "/images/products/swpa-snood-black.webp",
     "startingPrice": "14.99"
   },
   {
@@ -7168,7 +7168,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-22T03:22:06+01:00",
         "product_id": 15961026691456,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-classic-crest-sew-on-patch_de11e2b5-eede-48d2-83f2-48cf4bf2b41f.png?v=1790043726",
+        "src": "/images/products/swpa-classic-crest-sew-on-patch_de11e2b5-eede-48.webp",
         "width": 1254,
         "height": 1254
       }
@@ -7182,7 +7182,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-classic-crest-sew-on-patch_de11e2b5-eede-48d2-83f2-48cf4bf2b41f.png?v=1790043726",
+    "featuredImage": "/images/products/swpa-classic-crest-sew-on-patch_de11e2b5-eede-48.webp",
     "startingPrice": "4.99"
   },
   {
@@ -7235,7 +7235,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-22T02:43:12+01:00",
         "product_id": 15961044550016,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-stop-the-boats-rectangle-car-sticker.png?v=1790041392",
+        "src": "/images/products/swpa-stop-the-boats-rectangle-car-sticker.webp",
         "width": 1448,
         "height": 1086
       }
@@ -7249,7 +7249,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-stop-the-boats-rectangle-car-sticker.png?v=1790041392",
+    "featuredImage": "/images/products/swpa-stop-the-boats-rectangle-car-sticker.webp",
     "startingPrice": "4.99"
   },
   {
@@ -7301,7 +7301,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-22T02:42:56+01:00",
         "product_id": 15961044484480,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-whose-streets-our-streets-car-sticker.png?v=1790041376",
+        "src": "/images/products/swpa-whose-streets-our-streets-car-sticker.webp",
         "width": 1254,
         "height": 1254
       }
@@ -7315,7 +7315,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-whose-streets-our-streets-car-sticker.png?v=1790041376",
+    "featuredImage": "/images/products/swpa-whose-streets-our-streets-car-sticker.webp",
     "startingPrice": "4.99"
   },
   {
@@ -7368,7 +7368,7 @@ const ALL_PRODUCTS: Product[] = [
         "updated_at": "2026-09-22T02:43:04+01:00",
         "product_id": 15961044517248,
         "variant_ids": [],
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-stop-the-boats-round-car-sticker.png?v=1790041384",
+        "src": "/images/products/swpa-stop-the-boats-round-car-sticker.webp",
         "width": 1254,
         "height": 1254
       }
@@ -7382,7 +7382,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/swpa-stop-the-boats-round-car-sticker.png?v=1790041384",
+    "featuredImage": "/images/products/swpa-stop-the-boats-round-car-sticker.webp",
     "startingPrice": "4.99"
   },
   {
@@ -7406,7 +7406,7 @@ const ALL_PRODUCTS: Product[] = [
         "option3": null,
         "available": true,
         "featured_image": {
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-893edb350b8410a1315c1d59daf14b38.png?v=1790029624",
+          "src": "/images/products/swpa-mockup-893edb350b8410a1315c1d59daf14b38.webp",
           "alt": "SWPA Bag for Life - Long Handles"
         },
         "requires_shipping": true,
@@ -7416,7 +7416,7 @@ const ALL_PRODUCTS: Product[] = [
     "images": [
       {
         "id": 1,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-893edb350b8410a1315c1d59daf14b38.png?v=1790029624",
+        "src": "/images/products/swpa-mockup-893edb350b8410a1315c1d59daf14b38.webp",
         "alt": "SWPA Bag for Life - Long Handles"
       }
     ],
@@ -7429,7 +7429,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-893edb350b8410a1315c1d59daf14b38.png?v=1790029624",
+    "featuredImage": "/images/products/swpa-mockup-893edb350b8410a1315c1d59daf14b38.webp",
     "startingPrice": "11.99"
   },
   {
@@ -7453,7 +7453,7 @@ const ALL_PRODUCTS: Product[] = [
         "option3": null,
         "available": true,
         "featured_image": {
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bbdbb703d2b2b7745ece552a7d7bdecf.png?v=1790029285",
+          "src": "/images/products/swpa-mockup-bbdbb703d2b2b7745ece552a7d7bdecf.webp",
           "alt": "SWPA Bottle Opener Keyring"
         },
         "requires_shipping": true,
@@ -7463,7 +7463,7 @@ const ALL_PRODUCTS: Product[] = [
     "images": [
       {
         "id": 1,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bbdbb703d2b2b7745ece552a7d7bdecf.png?v=1790029285",
+        "src": "/images/products/swpa-mockup-bbdbb703d2b2b7745ece552a7d7bdecf.webp",
         "alt": "SWPA Bottle Opener Keyring"
       }
     ],
@@ -7476,7 +7476,7 @@ const ALL_PRODUCTS: Product[] = [
         ]
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bbdbb703d2b2b7745ece552a7d7bdecf.png?v=1790029285",
+    "featuredImage": "/images/products/swpa-mockup-bbdbb703d2b2b7745ece552a7d7bdecf.webp",
     "startingPrice": "9.99"
   },
   {
@@ -7514,7 +7514,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Pullover Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+        "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
       },
       {
         "id": 86982128140673,
@@ -7545,7 +7545,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       },
       {
@@ -7567,7 +7567,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       },
       {
@@ -7589,7 +7589,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       },
       {
@@ -7611,7 +7611,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       },
       {
@@ -7633,7 +7633,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       },
       {
@@ -7655,11 +7655,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Pullover Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424"
+          "src": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-d82f3dfcb50eff239e3a86199f956afe.png?v=1789638424",
+    "featuredImage": "/images/products/swpa-mockup-d82f3dfcb50eff239e3a86199f956afe.webp",
     "startingPrice": "39.99"
   },
   {
@@ -7696,7 +7696,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Printed Zip-Up Hoodie Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+        "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
       }
     ],
     "variants": [
@@ -7719,7 +7719,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       },
       {
@@ -7741,7 +7741,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       },
       {
@@ -7763,7 +7763,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       },
       {
@@ -7785,7 +7785,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       },
       {
@@ -7807,7 +7807,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       },
       {
@@ -7829,11 +7829,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Zip-Up Hoodie Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604"
+          "src": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7cff930099ccbc518d124ce9797fd172.png?v=1790031604",
+    "featuredImage": "/images/products/swpa-mockup-7cff930099ccbc518d124ce9797fd172.webp",
     "startingPrice": "41.99"
   },
   {
@@ -7872,7 +7872,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic T-Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+        "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
       },
       {
         "id": 86982214582657,
@@ -7903,7 +7903,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       },
       {
@@ -7925,7 +7925,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       },
       {
@@ -7947,7 +7947,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       },
       {
@@ -7969,7 +7969,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       },
       {
@@ -7991,7 +7991,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       },
       {
@@ -8013,11 +8013,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666"
+          "src": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-19ea01b03007700e63351115a35f8aa2.png?v=1789638666",
+    "featuredImage": "/images/products/swpa-mockup-19ea01b03007700e63351115a35f8aa2.webp",
     "startingPrice": "21.99"
   },
   {
@@ -8054,7 +8054,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Fitted T-Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+        "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
       },
       {
         "id": 86982425182593,
@@ -8085,7 +8085,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+          "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
         }
       },
       {
@@ -8107,7 +8107,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+          "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
         }
       },
       {
@@ -8129,7 +8129,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+          "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
         }
       },
       {
@@ -8151,7 +8151,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+          "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
         }
       },
       {
@@ -8173,11 +8173,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Fitted T-Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343"
+          "src": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-0bdd04944c9ad900c6b64ad0a4fc043a.png?v=1789639343",
+    "featuredImage": "/images/products/swpa-mockup-0bdd04944c9ad900c6b64ad0a4fc043a.webp",
     "startingPrice": "24.99"
   },
   {
@@ -8366,7 +8366,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Polo Shirt Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+        "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
       },
       {
         "id": 87060619166081,
@@ -8397,7 +8397,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       },
       {
@@ -8419,7 +8419,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       },
       {
@@ -8441,7 +8441,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       },
       {
@@ -8463,7 +8463,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       },
       {
@@ -8485,7 +8485,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       },
       {
@@ -8507,11 +8507,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Polo Shirt Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444"
+          "src": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-7b612dc40f58625e6eb59397cc0ead1f.png?v=1790029444",
+    "featuredImage": "/images/products/swpa-mockup-7b612dc40f58625e6eb59397cc0ead1f.webp",
     "startingPrice": "34.99"
   },
   {
@@ -8549,7 +8549,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Leg Joggers Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+        "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
       }
     ],
     "variants": [
@@ -8572,7 +8572,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       },
       {
@@ -8594,7 +8594,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       },
       {
@@ -8616,7 +8616,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       },
       {
@@ -8638,7 +8638,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       },
       {
@@ -8660,7 +8660,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       },
       {
@@ -8682,11 +8682,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Leg Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783"
+          "src": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-77ad9ef43ec55bdb195caadb06999525.png?v=1790028783",
+    "featuredImage": "/images/products/swpa-mockup-77ad9ef43ec55bdb195caadb06999525.webp",
     "startingPrice": "35.99"
   },
   {
@@ -8725,7 +8725,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Printed Cuffed Joggers Front",
         "width": 1024,
         "height": 1200,
-        "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+        "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
       }
     ],
     "variants": [
@@ -8748,7 +8748,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       },
       {
@@ -8770,7 +8770,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       },
       {
@@ -8792,7 +8792,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       },
       {
@@ -8814,7 +8814,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       },
       {
@@ -8836,7 +8836,7 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       },
       {
@@ -8858,11 +8858,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Printed Cuffed Joggers Front",
           "width": 1024,
           "height": 1200,
-          "src": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680"
+          "src": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp"
         }
       }
     ],
-    "featuredImage": "https://cdn.shopify.com/s/files/1/1020/0249/1776/files/mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f-3052-4a6f-a263-99512f88ef1b.png?v=1790037680",
+    "featuredImage": "/images/products/swpa-mockup-bdc72bca16406e65c4be13305ca198c4_4e3f061f.webp",
     "startingPrice": "44.99"
   },
   {
@@ -8894,7 +8894,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Crest 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-classic-crest.jpg"
+        "src": "/images/products/mug-classic-crest.webp"
       }
     ],
     "variants": [
@@ -8915,11 +8915,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Crest 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-classic-crest.jpg"
+          "src": "/images/products/mug-classic-crest.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-classic-crest.jpg",
+    "featuredImage": "/images/products/mug-classic-crest.webp",
     "startingPrice": "9.99"
   },
   {
@@ -8953,7 +8953,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-womens-lioness.jpg"
+        "src": "/images/products/mug-womens-lioness.webp"
       }
     ],
     "variants": [
@@ -8974,11 +8974,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-womens-lioness.jpg"
+          "src": "/images/products/mug-womens-lioness.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-womens-lioness.jpg",
+    "featuredImage": "/images/products/mug-womens-lioness.webp",
     "startingPrice": "9.99"
   },
   {
@@ -9010,7 +9010,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-one-nation.jpg"
+        "src": "/images/products/mug-one-nation.webp"
       }
     ],
     "variants": [
@@ -9031,11 +9031,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-one-nation.jpg"
+          "src": "/images/products/mug-one-nation.webp"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-one-nation.jpg",
+    "featuredImage": "/images/products/mug-one-nation.webp",
     "startingPrice": "9.99"
   },
   {

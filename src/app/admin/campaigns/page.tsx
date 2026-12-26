@@ -28,17 +28,34 @@ import {
   Eye,
   EyeOff,
   Trash2,
+  Copy,
+  Save,
+  Calendar,
+  Tag,
+  Palette,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { PRODUCTS } from '@/data/products';
+import { PROMO_CODES, lookupPromoCode } from '@/lib/promos';
 import {
   CAMPAIGN_PRESETS,
   CampaignAnalyticsRow,
   CampaignPayload,
+  CampaignTheme,
   VipContact,
   buildCampaignEmailHtml,
 } from '@/lib/campaign-email';
 
 const PW_STORAGE_KEY = 'swpa_admin_pw_v1';
+const DRAFTS_STORAGE_KEY = 'swpa_campaign_drafts_v1';
+
+interface SavedDraft {
+  id: string;
+  name: string;
+  savedAt: string;
+  payload: CampaignPayload;
+}
 
 function maskEmail(email: string): string {
   const [local, domain] = email.split('@');
@@ -79,6 +96,82 @@ export default function AdminCampaignsPage() {
   const [confirmBlast, setConfirmBlast] = useState(false);
   const [sendingBlast, setSendingBlast] = useState(false);
   const [blastResult, setBlastResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [scheduledAt, setScheduledAt] = useState('');
+  const [copiedHtml, setCopiedHtml] = useState(false);
+  const [savedDrafts, setSavedDrafts] = useState<SavedDraft[]>([]);
+  const [draftMsg, setDraftMsg] = useState('');
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFTS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedDrafts(parsed);
+      }
+    } catch {}
+  }, []);
+
+  const handleSaveDraft = () => {
+    const label = (campaign.subject || 'Untitled Campaign').slice(0, 60);
+    const next: SavedDraft = {
+      id: `draft-${Date.now()}`,
+      name: label,
+      savedAt: new Date().toISOString(),
+      payload: { ...campaign, productHandles: [...campaign.productHandles] },
+    };
+    const updated = [next, ...savedDrafts].slice(0, 12);
+    setSavedDrafts(updated);
+    try {
+      localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(updated));
+    } catch {}
+    setDraftMsg('Draft saved locally.');
+    setTimeout(() => setDraftMsg(''), 2500);
+  };
+
+  const handleDeleteDraft = (id: string) => {
+    const updated = savedDrafts.filter((d) => d.id !== id);
+    setSavedDrafts(updated);
+    try {
+      localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(updated));
+    } catch {}
+  };
+
+  const moveSelectedProduct = (handle: string, dir: -1 | 1) => {
+    setCampaign((prev) => {
+      const idx = prev.productHandles.indexOf(handle);
+      if (idx < 0) return prev;
+      const target = idx + dir;
+      if (target < 0 || target >= prev.productHandles.length) return prev;
+      const copy = [...prev.productHandles];
+      [copy[idx], copy[target]] = [copy[target], copy[idx]];
+      return { ...prev, productHandles: copy };
+    });
+  };
+
+  const selectQuickGroup = (handles: string[]) => {
+    const valid = handles.filter((h) => PRODUCTS.some((p) => p.handle === h));
+    setCampaign((prev) => ({ ...prev, productHandles: valid }));
+  };
+
+  const applyPromoPill = (code: string) => {
+    if (!code) {
+      setCampaign((prev) => ({ ...prev, promoCode: '', promoLabel: '' }));
+      return;
+    }
+    const def = PROMO_CODES[code];
+    setCampaign((prev) => ({
+      ...prev,
+      promoCode: code,
+      promoLabel: def
+        ? `VIP ${def.percentOff}% OFF — ${def.label.toUpperCase()} (AUTO-APPLIED AT CHECKOUT)`
+        : prev.promoLabel,
+    }));
+  };
+
+  const activePromoDef = useMemo(
+    () => lookupPromoCode(campaign.promoCode || ''),
+    [campaign.promoCode]
+  );
 
   const fetchAudience = useCallback(async (pw: string) => {
     setLoadingAudience(true);
@@ -161,8 +254,20 @@ export default function AdminCampaignsPage() {
   }, [productQuery]);
 
   const livePreviewHtml = useMemo(() => {
-    return buildCampaignEmailHtml(campaign, 'https://swpamerch.uk/api/newsletter/unsubscribe?preview=1');
+    return buildCampaignEmailHtml(
+      campaign,
+      'https://swpamerch.uk/api/newsletter/unsubscribe?preview=1',
+      'Jack'
+    );
   }, [campaign]);
+
+  const handleCopyHtml = async () => {
+    try {
+      await navigator.clipboard.writeText(livePreviewHtml);
+      setCopiedHtml(true);
+      setTimeout(() => setCopiedHtml(false), 2000);
+    } catch {}
+  };
 
   const handleAddContacts = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -248,13 +353,20 @@ export default function AdminCampaignsPage() {
           'Content-Type': 'application/json',
           'x-admin-password': password,
         },
-        body: JSON.stringify({ action: 'send', audienceMode, campaign }),
+        body: JSON.stringify({
+          action: 'send',
+          audienceMode,
+          campaign,
+          ...(scheduledAt ? { scheduledAt: new Date(scheduledAt).toISOString() } : {}),
+        }),
       });
       const data: any = await res.json();
       if (res.ok && data?.ok) {
         setBlastResult({
           ok: true,
-          text: `Campaign sent to ${data.sentCount} of ${data.totalRecipients} eligible recipients via Resend!`,
+          text: data.scheduledAt
+            ? `Campaign scheduled for ${new Date(data.scheduledAt).toLocaleString('en-GB')} to ${data.sentCount} of ${data.totalRecipients} eligible recipients via Resend!`
+            : `Campaign sent to ${data.sentCount} of ${data.totalRecipients} eligible recipients via Resend!`,
         });
         setConfirmBlast(false);
         await fetchAudience(password);
@@ -581,7 +693,96 @@ export default function AdminCampaignsPage() {
 
           {/* Copy Fields */}
           <div className="bg-[#111318] border border-[#262b33] rounded-xl p-4 sm:p-5 space-y-4">
-            <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">Email Copy &amp; Offer</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-extrabold uppercase tracking-wider text-white">
+                Email Copy, Theme &amp; VIP Offer
+              </h2>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSaveDraft}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#181b22] hover:bg-[#232732] border border-[#343a46] text-[11px] font-bold text-white inline-flex items-center gap-1.5"
+                >
+                  <Save className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Save Draft</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyHtml}
+                  className="px-2.5 py-1.5 rounded-lg bg-[#181b22] hover:bg-[#232732] border border-[#343a46] text-[11px] font-bold text-white inline-flex items-center gap-1.5"
+                >
+                  <Copy className="w-3.5 h-3.5 text-sky-400" />
+                  <span>{copiedHtml ? 'Copied!' : 'Copy HTML'}</span>
+                </button>
+              </div>
+            </div>
+
+            {draftMsg && <p className="text-xs text-emerald-400 font-semibold">{draftMsg}</p>}
+
+            {savedDrafts.length > 0 && (
+              <div className="rounded-lg bg-[#0b0d10] border border-[#242830] p-2.5 space-y-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                  Saved Drafts ({savedDrafts.length})
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {savedDrafts.map((d) => (
+                    <div
+                      key={d.id}
+                      className="inline-flex items-center gap-1 bg-[#161920] border border-[#2b3038] rounded-md px-2 py-1 text-[11px]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCampaign({ ...d.payload, productHandles: [...d.payload.productHandles] });
+                          setActivePresetId('saved-draft');
+                        }}
+                        className="text-white hover:text-emerald-300 font-semibold max-w-[180px] truncate"
+                      >
+                        {d.name}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteDraft(d.id)}
+                        className="text-[#9ca3af] hover:text-red-400 p-0.5"
+                        aria-label="Delete draft"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Theme Switcher */}
+            <div className="space-y-1.5">
+              <label className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                <Palette className="w-3.5 h-3.5 text-amber-300" />
+                <span>Email Visual Theme</span>
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {(
+                  [
+                    { id: 'festive_crimson', label: 'Festive Crimson & Gold' },
+                    { id: 'dark_steel', label: 'Dark Steel' },
+                    { id: 'patriot_navy', label: 'Patriot Navy' },
+                  ] as { id: CampaignTheme; label: string }[]
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setCampaign({ ...campaign, theme: t.id })}
+                    className={`px-2.5 py-2 rounded-lg border text-[11px] font-bold transition-all ${
+                      (campaign.theme || 'dark_steel') === t.id
+                        ? 'bg-white text-black border-white'
+                        : 'bg-[#0b0d10] text-[#d1d5db] border-[#2b3038] hover:border-[#6b7280]'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
@@ -644,42 +845,116 @@ export default function AdminCampaignsPage() {
               />
             </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
+                  Personal Greeting (supports {'{{first_name}}'})
+                </label>
+                <input
+                  type="text"
+                  value={campaign.greetingLine || ''}
+                  onChange={(e) => setCampaign({ ...campaign, greetingLine: e.target.value })}
+                  placeholder="Hi {{first_name}},"
+                  className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
+                  CTA Destination URL
+                </label>
+                <input
+                  type="text"
+                  value={campaign.ctaUrl}
+                  onChange={(e) => setCampaign({ ...campaign, ctaUrl: e.target.value })}
+                  className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
                 Persuasive Intro Copy
               </label>
               <textarea
-                rows={3}
+                rows={4}
                 value={campaign.introCopy}
                 onChange={(e) => setCampaign({ ...campaign, introCopy: e.target.value })}
                 className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none leading-relaxed"
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
-                  Promo Code (Optional — leave blank to hide)
-                </label>
-                <input
-                  type="text"
-                  value={campaign.promoCode || ''}
-                  onChange={(e) => setCampaign({ ...campaign, promoCode: e.target.value })}
-                  placeholder="e.g. WELCOME10"
-                  className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white font-mono uppercase outline-none"
-                />
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
+                P.S. / Personal Note (Optional callout below products)
+              </label>
+              <textarea
+                rows={2}
+                value={campaign.personalNote || ''}
+                onChange={(e) => setCampaign({ ...campaign, personalNote: e.target.value })}
+                placeholder="P.S. Tap any item above and VIPDROP14 applies automatically..."
+                className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none leading-relaxed"
+              />
+            </div>
+
+            {/* 1-Click Registered Promo Code Pills */}
+            <div className="space-y-2 rounded-lg bg-[#0b0d10] border border-[#242830] p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                  <Tag className="w-3.5 h-3.5" />
+                  <span>1-Click Live Checkout Promo Codes (Auto-Applied in Links!)</span>
+                </span>
+                {activePromoDef && (
+                  <span className="text-[10px] font-extrabold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded-full">
+                    LIVE: -{activePromoDef.percentOff}% Shown on Every Email Card
+                  </span>
+                )}
               </div>
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
-                  Promo Code Headline
-                </label>
-                <input
-                  type="text"
-                  value={campaign.promoLabel || ''}
-                  onChange={(e) => setCampaign({ ...campaign, promoLabel: e.target.value })}
-                  placeholder="VIP 10% OFF YOUR ORDER"
-                  className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none"
-                />
+              <div className="flex flex-wrap gap-1.5">
+                {['VIPDROP14', 'WELCOME10', 'STEEL10', 'FIRST20', ''].map((code) => {
+                  const def = code ? PROMO_CODES[code] : null;
+                  const active = (campaign.promoCode || '').trim().toUpperCase() === code;
+                  return (
+                    <button
+                      key={code || 'none'}
+                      type="button"
+                      onClick={() => applyPromoPill(code)}
+                      className={`px-2.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider border transition-colors ${
+                        active
+                          ? 'bg-emerald-500 text-black border-emerald-400'
+                          : 'bg-[#161920] text-[#d1d5db] border-[#2e3440] hover:border-white'
+                      }`}
+                    >
+                      {code ? `${code} (${def?.percentOff}%)` : 'No Code'}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
+                    Promo Code
+                  </label>
+                  <input
+                    type="text"
+                    value={campaign.promoCode || ''}
+                    onChange={(e) => setCampaign({ ...campaign, promoCode: e.target.value })}
+                    placeholder="e.g. VIPDROP14"
+                    className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white font-mono uppercase outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[#9ca3af] mb-1">
+                    Promo Banner Headline
+                  </label>
+                  <input
+                    type="text"
+                    value={campaign.promoLabel || ''}
+                    onChange={(e) => setCampaign({ ...campaign, promoLabel: e.target.value })}
+                    placeholder="VIP 14% OFF NEW DROP"
+                    className="w-full bg-[#0a0b0d] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none"
+                  />
+                </div>
               </div>
             </div>
 
@@ -713,6 +988,104 @@ export default function AdminCampaignsPage() {
                 />
               </div>
             </div>
+
+            {/* Quick Collection Multi-Select */}
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() =>
+                  selectQuickGroup([
+                    'defund-bbc-hoodie',
+                    'defund-bbc-t-shirt',
+                    'defund-bbc-cap',
+                    'defund-bbc-mug',
+                    'defund-bbc-leg-joggers',
+                    'defund-bbc-cuffed-joggers',
+                  ])
+                }
+                className="px-2.5 py-1 rounded bg-[#181b22] hover:bg-white hover:text-black border border-[#333946] text-[10px] font-extrabold uppercase tracking-wider text-amber-300 transition-colors"
+              >
+                + All 6 Defund BBC
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  selectQuickGroup([
+                    'swpa-heavyweight-440gsm-hoodie',
+                    'original-swpa-night-patrol-hoodie',
+                    'swpa-printed-zip-up-hoodie',
+                    'swpa-classic-t-shirt',
+                    'awdis-college-hoodie-swpa-womens-night-patrol-hoodie',
+                    'swpa-snood',
+                  ])
+                }
+                className="px-2.5 py-1 rounded bg-[#181b22] hover:bg-white hover:text-black border border-[#333946] text-[10px] font-extrabold uppercase tracking-wider text-white transition-colors"
+              >
+                + Top 6 Bestsellers
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  selectQuickGroup([
+                    'swpa-weatherproof-car-sticker-3-4in',
+                    'swpa-bottle-opener-keyring',
+                    'swpa-snood',
+                    'swpa-classic-crest-mug',
+                    'defund-bbc-mug',
+                    'swpa-stainless-travel-mug',
+                  ])
+                }
+                className="px-2.5 py-1 rounded bg-[#181b22] hover:bg-white hover:text-black border border-[#333946] text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 transition-colors"
+              >
+                + Gift Accessories (6)
+              </button>
+              {campaign.productHandles.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => selectQuickGroup([])}
+                  className="px-2.5 py-1 rounded bg-[#1a1012] hover:bg-red-950 border border-[#4c1d24] text-[10px] font-bold uppercase tracking-wider text-red-300"
+                >
+                  Clear All
+                </button>
+              )}
+            </div>
+
+            {/* Selected Order Chips */}
+            {campaign.productHandles.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {campaign.productHandles.map((h, idx) => {
+                  const p = PRODUCTS.find((item) => item.handle === h);
+                  if (!p) return null;
+                  return (
+                    <div
+                      key={h}
+                      className="inline-flex items-center gap-1 rounded-md bg-[#182028] border border-emerald-500/40 px-2 py-1 text-[10px] text-white"
+                    >
+                      <span className="font-mono text-emerald-400">#{idx + 1}</span>
+                      <span className="max-w-[140px] truncate font-semibold">{p.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => moveSelectedProduct(h, -1)}
+                        disabled={idx === 0}
+                        className="p-0.5 text-[#9ca3af] hover:text-white disabled:opacity-30"
+                        aria-label="Move earlier"
+                      >
+                        <ArrowUp className="w-3 h-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveSelectedProduct(h, 1)}
+                        disabled={idx === campaign.productHandles.length - 1}
+                        className="p-0.5 text-[#9ca3af] hover:text-white disabled:opacity-30"
+                        aria-label="Move later"
+                      >
+                        <ArrowDown className="w-3 h-3" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="max-h-72 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2 pr-1">
               {filteredProducts.map((p) => {
@@ -836,6 +1209,31 @@ export default function AdminCampaignsPage() {
                 </div>
               </div>
 
+              {/* Optional Resend Scheduled Delivery */}
+              <div className="rounded-lg bg-[#0b0d10] border border-[#242830] p-3 space-y-1.5">
+                <label className="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-[#9ca3af]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                    <span>Schedule Send Time (Optional — leave blank to send immediately)</span>
+                  </span>
+                  {scheduledAt && (
+                    <button
+                      type="button"
+                      onClick={() => setScheduledAt('')}
+                      className="text-red-400 hover:text-red-300 underline"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </label>
+                <input
+                  type="datetime-local"
+                  value={scheduledAt}
+                  onChange={(e) => setScheduledAt(e.target.value)}
+                  className="w-full bg-[#111318] border border-[#373c44] focus:border-white rounded-lg px-3 py-2 text-xs text-white outline-none"
+                />
+              </div>
+
               {!confirmBlast ? (
                 <button
                   type="button"
@@ -844,13 +1242,21 @@ export default function AdminCampaignsPage() {
                   className="w-full py-3.5 rounded-lg bg-[#c8102e] hover:bg-[#a60d26] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Campaign to {targetRecipientCount} Recipients</span>
+                  <span>
+                    {scheduledAt
+                      ? `Schedule Campaign for ${targetRecipientCount} Recipients`
+                      : `Send Campaign to ${targetRecipientCount} Recipients`}
+                  </span>
                 </button>
               ) : (
                 <div className="rounded-lg border-2 border-[#c8102e] bg-[#220a0e] p-4 space-y-3">
                   <p className="text-xs text-white leading-relaxed">
-                    <strong>Confirm GDPR-Compliant Blast:</strong> This will immediately email{' '}
-                    <strong className="text-amber-300">{targetRecipientCount} active recipients</strong> (with 1-click unsubscribe &amp; open/click tracking) with subject{' '}
+                    <strong>Confirm GDPR-Compliant Blast:</strong> This will{' '}
+                    {scheduledAt
+                      ? `schedule for ${new Date(scheduledAt).toLocaleString('en-GB')} to `
+                      : 'immediately email '}
+                    <strong className="text-amber-300">{targetRecipientCount} active recipients</strong> (personalized with first name, auto-applied{' '}
+                    {campaign.promoCode ? `code ${campaign.promoCode.toUpperCase()}` : 'links'}, 1-click unsubscribe &amp; open/click tracking) with subject{' '}
                     <strong className="text-white">&ldquo;{campaign.subject}&rdquo;</strong>. Have you checked your test email first?
                   </p>
                   <div className="flex items-center gap-2">

@@ -4,7 +4,7 @@ import React, { useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { X, Trash2, Plus, Minus, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { PRODUCTS } from '@/data/products';
+import { PRODUCT_SUMMARIES, ProductSummary } from '@/data/product-summaries';
 import { calculateDiscounts } from '@/lib/promos';
 import { isStorePaused, isHolidayScheduleActive, MAX_ORDER_TOTAL_GBP } from '@/lib/store-status';
 import CompleteYourOrder from '@/components/CompleteYourOrder';
@@ -54,8 +54,8 @@ export default function CartDrawer() {
     0
   );
 
-  const addQuickItem = (product: (typeof PRODUCTS)[number]) => {
-    const v = product.variants[0];
+  const addQuickItem = (product: ProductSummary) => {
+    const v = product.defaultVariant;
     if (!v) return;
     addToCart(
       {
@@ -66,9 +66,9 @@ export default function CartDrawer() {
         price: parseFloat(v.price),
         quantity: 1,
         sku: v.sku || 'SWPA-SKU',
-        size: v.option2 || null,
-        color: v.option1 === 'Default Title' ? null : v.option1,
-        image: v.featured_image?.src || product.featuredImage,
+        size: v.size,
+        color: v.color,
+        image: v.image || product.featuredImage,
       },
       false
     );
@@ -76,7 +76,7 @@ export default function CartDrawer() {
 
   const addFourStickerPack = () => {
     for (const h of STICKER_HANDLES) {
-      const p = PRODUCTS.find((prod) => prod.handle === h);
+      const p = PRODUCT_SUMMARIES.find((prod) => prod.handle === h);
       if (p) addQuickItem(p);
     }
   };

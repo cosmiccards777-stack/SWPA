@@ -2,7 +2,7 @@
 
 export const runtime = 'edge';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PRODUCTS, getProductByHandle, ProductVariant } from '@/data/products';
@@ -43,6 +43,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [addedAnimation, setAddedAnimation] = useState(false);
+
+  // Save to Recently Viewed for returning visitors on the homepage
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('swpa_recently_viewed');
+      const prev: string[] = raw ? JSON.parse(raw) : [];
+      const next = [product.handle, ...(Array.isArray(prev) ? prev.filter((h) => h !== product.handle) : [])].slice(0, 8);
+      localStorage.setItem('swpa_recently_viewed', JSON.stringify(next));
+    } catch {}
+  }, [product.handle]);
 
   // Exclusive Attendee-Only Access Gate (Dover 400 — "We Were There")
   const isDoverExclusive = product.handle === 'swpa-dover-400-exclusive-hoodie';

@@ -312,7 +312,7 @@ export async function POST(req: Request) {
 
   if (action === 'preview') {
     const unsub = await buildUnsubscribeUrl('preview@swpamerch.uk');
-    const html = buildCampaignEmailHtml(payload, unsub);
+    const html = buildCampaignEmailHtml(payload, unsub, 'Jack');
     return jsonPrivate({ ok: true, html });
   }
 
@@ -329,7 +329,7 @@ export async function POST(req: Request) {
       return jsonPrivate({ error: 'Please enter a valid test email address.' }, 400);
     }
     const unsub = await buildUnsubscribeUrl(testEmail);
-    const html = buildCampaignEmailHtml(payload, unsub);
+    const html = buildCampaignEmailHtml(payload, unsub, 'Jack');
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -361,11 +361,23 @@ export async function POST(req: Request) {
   if (action === 'send') {
     const audienceMode: 'vip_only' | 'all_pecr' =
       body?.audienceMode === 'vip_only' ? 'vip_only' : 'all_pecr';
+    const rawSchedule = typeof body?.scheduledAt === 'string' ? body.scheduledAt.trim() : '';
+    const scheduledAtIso =
+      rawSchedule && !Number.isNaN(Date.parse(rawSchedule)) && Date.parse(rawSchedule) > Date.now() + 60_000
+        ? new Date(rawSchedule).toISOString()
+        : undefined;
 
     const { contacts } = await collectAudienceAndAnalytics();
     const unsubscribedSet = new Set(
       contacts.filter((c) => c.unsubscribed).map((c) => c.email.toLowerCase())
     );
+    const firstNameByEmail = new Map<string, string>();
+    for (const c of contacts) {
+      if (c.name) {
+        const first = c.name.trim().split(/\s+/)[0];
+        if (first) firstNameByEmail.set(c.email.toLowerCase(), first);
+      }
+    }
 
     const eligible = contacts.filter((c) => {
       if (c.unsubscribed) return false;
@@ -406,12 +418,14 @@ export async function POST(req: Request) {
       const batchPayload = await Promise.all(
         chunk.map(async (email) => {
           const unsub = await buildUnsubscribeUrl(email);
+          const firstName = firstNameByEmail.get(email);
           return {
             from: 'SWPA Official Store <sales@swpamerch.uk>',
             to: [email],
             reply_to: 'sales@swpamerch.uk',
             subject: payload.subject,
-            html: buildCampaignEmailHtml(payload, unsub),
+            html: buildCampaignEmailHtml(payload, unsub, firstName),
+            ...(scheduledAtIso ? { scheduled_at: scheduledAtIso } : {}),
             headers: {
               'List-Unsubscribe': `<${unsub}>`,
               'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -440,6 +454,7 @@ export async function POST(req: Request) {
     return jsonPrivate({
       ok: failedCount === 0,
       audienceMode,
+      scheduledAt: scheduledAtIso || null,
       totalRecipients: recipients.length,
       sentCount,
       failedCount,

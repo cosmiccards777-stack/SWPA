@@ -1,3 +1,10 @@
+export interface MatchedReviewProduct {
+  handle: string;
+  title: string;
+  image: string;
+  price: string;
+}
+
 export interface GoogleReviewItem {
   authorName: string;
   authorPhoto?: string;
@@ -7,9 +14,12 @@ export interface GoogleReviewItem {
   publishTime?: string;
   /** Customer photos paired with this review (local `/images/reviews/...` or proxied Google photo URLs). */
   photos?: string[];
-  /** Optional product handle & title to link directly to the item they bought. */
+  /** Primary matched product the reviewer purchased (auto-enriched from Inkthreadable orders). */
   productHandle?: string;
   productTitle?: string;
+  productImage?: string;
+  /** All distinct live SWPA products this verified reviewer ordered. */
+  matchedProducts?: MatchedReviewProduct[];
 }
 
 export const GOOGLE_REVIEW_URL = 'https://g.page/r/CYj49VVbXsrMEBM/review';
@@ -21,8 +31,8 @@ export const GOOGLE_MAPS_URL =
  * with live Google Places API reviews, since Google's Places API does not include
  * per-review attached photos inside the `reviews` array).
  *
- * To attach customer photos to any review, save them in `public/images/reviews/`
- * and add their paths to `photos: ['/images/reviews/example.webp']`.
+ * Ordered products & product imagery are auto-matched server-side from live
+ * Inkthreadable orders in `/api/reviews/google` without exposing any customer PII.
  */
 export const VERIFIED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
   {

@@ -6,6 +6,7 @@ import {
   VERIFIED_GOOGLE_REVIEWS,
   VERIFIED_GOOGLE_STATS,
 } from '@/data/reviews';
+import { enrichReviewsWithOrderedProducts } from '@/lib/review-order-matcher';
 
 export const runtime = 'edge';
 
@@ -18,31 +19,28 @@ function normalizeName(name?: string | null): string {
     .replace(/\s+/g, ' ');
 }
 
-function buildFallbackResponse(setupHint?: string) {
-  return {
-    live: false,
-    rating: VERIFIED_GOOGLE_STATS.rating,
-    userRatingCount: VERIFIED_GOOGLE_STATS.userRatingCount,
-    reviews: VERIFIED_GOOGLE_REVIEWS,
-    customerPhotos: [] as { url: string; authorName: string }[],
-    reviewUrl: GOOGLE_REVIEW_URL,
-    mapsUrl: GOOGLE_MAPS_URL,
-    ...(setupHint ? { setupHint } : {}),
-  };
-}
-
 export async function GET() {
   const apiKey = (process.env.GOOGLE_PLACES_API_KEY || '').trim();
   const placeId = (process.env.GOOGLE_PLACE_ID || '').trim();
 
   if (!apiKey || !placeId) {
+    const enrichedSnapshot = await enrichReviewsWithOrderedProducts(VERIFIED_GOOGLE_REVIEWS);
     return NextResponse.json(
-      buildFallbackResponse(
-        'Serving verified Google reviews snapshot. Add GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID in Cloudflare Pages env vars to auto-sync live Google reviews every hour.'
-      ),
+      {
+        live: false,
+        orderMatched: enrichedSnapshot.some((r) => Boolean(r.productHandle)),
+        rating: VERIFIED_GOOGLE_STATS.rating,
+        userRatingCount: VERIFIED_GOOGLE_STATS.userRatingCount,
+        reviews: enrichedSnapshot,
+        customerPhotos: [] as { url: string; authorName: string }[],
+        reviewUrl: GOOGLE_REVIEW_URL,
+        mapsUrl: GOOGLE_MAPS_URL,
+        setupHint:
+          'Serving verified Google reviews enriched with live Inkthreadable order matching. Add GOOGLE_PLACES_API_KEY and GOOGLE_PLACE_ID in Cloudflare Pages env vars to also auto-sync new Google reviews every hour.',
+      },
       {
         headers: {
-          'Cache-Control': 'public, max-age=300, s-maxage=300',
+          'Cache-Control': 'public, max-age=300, s-maxage=1800, stale-while-revalidate=86400',
         },
       }
     );
@@ -61,7 +59,20 @@ export async function GET() {
     if (!res.ok) {
       const errText = await res.text();
       console.error('[Google Places API Error]', res.status, errText);
-      return NextResponse.json(buildFallbackResponse(), { status: 200 });
+      const enrichedFallback = await enrichReviewsWithOrderedProducts(VERIFIED_GOOGLE_REVIEWS);
+      return NextResponse.json(
+        {
+          live: false,
+          orderMatched: enrichedFallback.some((r) => Boolean(r.productHandle)),
+          rating: VERIFIED_GOOGLE_STATS.rating,
+          userRatingCount: VERIFIED_GOOGLE_STATS.userRatingCount,
+          reviews: enrichedFallback,
+          customerPhotos: [],
+          reviewUrl: GOOGLE_REVIEW_URL,
+          mapsUrl: GOOGLE_MAPS_URL,
+        },
+        { status: 200 }
+      );
     }
 
     const data: any = await res.json();
@@ -86,7 +97,6 @@ export async function GET() {
         const normDisplay = normalizeName(display);
         const uri = String(attr?.uri || '').trim();
 
-        // Skip owner-uploaded brand/logo photos so only real customer photos pair with reviews
         if (!normDisplay || normDisplay === businessNameNorm || normDisplay.includes('swpa')) continue;
 
         if (uri) {
@@ -102,7 +112,6 @@ export async function GET() {
       }
     }
 
-    // Lookup manually curated photos & product links by reviewer name
     const curatedByAuthor = new Map<string, GoogleReviewItem>();
     for (const item of VERIFIED_GOOGLE_REVIEWS) {
       curatedByAuthor.set(normalizeName(item.authorName), item);
@@ -132,36 +141,50 @@ export async function GET() {
           photos: matchedPhotos,
           productHandle: curated?.productHandle,
           productTitle: curated?.productTitle,
+          productImage: curated?.productImage,
         };
       })
       .filter((r) => r.text.length > 0);
 
-    const reviews = liveReviews.length > 0 ? liveReviews : VERIFIED_GOOGLE_REVIEWS;
+    const baseReviews = liveReviews.length > 0 ? liveReviews : VERIFIED_GOOGLE_REVIEWS;
+    const enrichedReviews = await enrichReviewsWithOrderedProducts(baseReviews);
+
     const userRatingCount = Math.max(
       Number(data?.userRatingCount || 0),
-      reviews.length,
+      enrichedReviews.length,
       VERIFIED_GOOGLE_STATS.userRatingCount
     );
 
     return NextResponse.json(
       {
         live: true,
+        orderMatched: enrichedReviews.some((r) => Boolean(r.productHandle)),
         rating: Number(data?.rating || VERIFIED_GOOGLE_STATS.rating),
         userRatingCount,
-        reviews,
+        reviews: enrichedReviews,
         customerPhotos: customerPhotos.slice(0, 12),
         reviewUrl: GOOGLE_REVIEW_URL,
         mapsUrl: data?.googleMapsUri || GOOGLE_MAPS_URL,
       },
       {
         headers: {
-          // Auto-refreshes from Google every 1 hour at the Cloudflare edge
+          // Auto-refreshes from Google & Inkthreadable every 1 hour at the Cloudflare edge
           'Cache-Control': 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400',
         },
       }
     );
   } catch (err) {
     console.error('[Google Reviews Fetch Error]', err);
-    return NextResponse.json(buildFallbackResponse());
+    const enrichedFallback = await enrichReviewsWithOrderedProducts(VERIFIED_GOOGLE_REVIEWS);
+    return NextResponse.json({
+      live: false,
+      orderMatched: enrichedFallback.some((r) => Boolean(r.productHandle)),
+      rating: VERIFIED_GOOGLE_STATS.rating,
+      userRatingCount: VERIFIED_GOOGLE_STATS.userRatingCount,
+      reviews: enrichedFallback,
+      customerPhotos: [],
+      reviewUrl: GOOGLE_REVIEW_URL,
+      mapsUrl: GOOGLE_MAPS_URL,
+    });
   }
 }
