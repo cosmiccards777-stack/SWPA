@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendReturnRequestEmail } from '@/lib/email';
+import { checkFormSpam } from '@/lib/antiSpam';
 
 export const runtime = 'edge';
 
@@ -14,6 +15,14 @@ export async function POST(req: Request) {
     const requestType = clip(body?.requestType, 80);
     const itemDetails = clip(body?.itemDetails, 300);
     const reason = clip(body?.reason, 2500);
+
+    const spam = checkFormSpam(req, body || {}, `${name} ${itemDetails} ${reason}`);
+    if (spam.blocked) {
+      return NextResponse.json({
+        success: true,
+        message: 'Request sent! Our UK support team will review your message.',
+      });
+    }
 
     if (
       !name ||

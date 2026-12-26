@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendAmbassadorApplicationEmail } from '@/lib/email';
+import { checkFormSpam } from '@/lib/antiSpam';
 
 export const runtime = 'edge';
 
@@ -13,6 +14,14 @@ export async function POST(req: Request) {
     const audience = String(body?.audience || '').trim();
     const desiredCode = String(body?.desiredCode || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
     const notes = String(body?.notes || '').trim();
+
+    const spam = checkFormSpam(req, body || {}, `${name} ${notes}`);
+    if (spam.blocked) {
+      return NextResponse.json({
+        success: true,
+        message: 'Application received! Our team will review your submission.',
+      });
+    }
 
     if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !handle || !platform) {
       return NextResponse.json({ error: 'Please complete all required fields.' }, { status: 400 });
