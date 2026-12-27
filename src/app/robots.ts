@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/api/', '/checkout', '/cart', '/order-success'],
+        disallow: ['/api/', '/checkout', '/cart', '/order-success'],
       },
     ],
     sitemap: 'https://swpamerch.uk/sitemap.xml',
