@@ -76,6 +76,10 @@ const SITE_JSON_LD = {
       url: SITE_URL,
       logo: `${SITE_URL}/images/products/swpa-crest.jpg`,
       email: 'sales@swpamerch.uk',
+      sameAs: [
+        'https://g.page/r/CYj49VVbXsrMEBM/review',
+        'https://www.google.com/maps/place/SWPAMerch/@51.9239239,-2.1728675,17z/data=!4m8!3m7!1s0x450be4fff0270c57:0xccca5e5b55f5f888!8m2!3d51.9239239!4d-2.1728675!9m1!1b1!16s%2Fg%2F11_1zvddst',
+      ],
     },
     {
       '@type': 'WebSite',

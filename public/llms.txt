@@ -1,16 +1,25 @@
 # SWPA Merch (https://swpamerch.uk)
-> Official South West Patriots Alliance UK apparel store: Night Patrol hoodies, tees, joggers, stretch cargos, caps & accessories with UK tracked delivery and Stripe/PayPal checkout.
 
-## Core Pages
-- https://swpamerch.uk/
-- https://swpamerch.uk/collections/all
-- https://swpamerch.uk/collections/mens
-- https://swpamerch.uk/collections/womens
-- https://swpamerch.uk/collections/hoodies
-- https://swpamerch.uk/collections/tees
-- https://swpamerch.uk/collections/bottoms
-- https://swpamerch.uk/collections/kids
-- https://swpamerch.uk/collections/accessories
-- https://swpamerch.uk/bulk-orders
-- https://swpamerch.uk/ambassadors
-- https://swpamerch.uk/return-policy
+> Official South West Patriots Alliance UK apparel & supporters store — heavyweight Night Patrol hoodies, graphic tees, joggers, stretch cargos, snoods, caps, and accessories with direct UK tracked delivery, verified 5.0-star Google reviews, and secure Stripe/PayPal checkout.
+
+## Storefront & Collections
+- [Home](https://swpamerch.uk/): Featured drops, Night Patrol range, verified Google customer reviews, and UK delivery overview.
+- [Shop All](https://swpamerch.uk/collections/all): Complete SWPA Merch catalogue.
+- [Men's Apparel](https://swpamerch.uk/collections/mens): Heavyweight hoodies, tees, joggers, and cargos.
+- [Women's Apparel](https://swpamerch.uk/collections/womens): Women's hoodies, fitted tees, and supporters gear.
+- [Hoodies](https://swpamerch.uk/collections/hoodies): Night Patrol and exclusive edition hoodies.
+- [T-Shirts](https://swpamerch.uk/collections/tees): Official graphic and crest tees.
+- [Bottoms](https://swpamerch.uk/collections/bottoms): Joggers and stretch cargo trousers.
+- [Kids](https://swpamerch.uk/collections/kids): Youth sizes and supporters apparel.
+- [Accessories](https://swpamerch.uk/collections/accessories): Snoods, caps, beanies, and supporters accessories.
+
+## Orders, Bulk & Community
+- [Bulk Orders](https://swpamerch.uk/bulk-orders): Group, chapter, and event bulk apparel orders across the UK.
+- [Ambassadors](https://swpamerch.uk/ambassadors): SWPA Merch brand ambassador and referral programme.
+- [Returns & Delivery Policy](https://swpamerch.uk/return-policy): UK tracked fulfilment, sizing guidance, and return policy.
+
+## Verified Reviews & Contact
+- Google Business Profile: https://g.page/r/CYj49VVbXsrMEBM/review
+- Sales & Support: sales@swpamerch.uk
+- Full XML Sitemap: https://swpamerch.uk/sitemap.xml
+- Built by [WinClicks.uk](https://winclicks.uk).
