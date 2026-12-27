@@ -101,7 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark overflow-x-hidden ${inter.variable} ${bebasNeue.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preload" as="image" href="/images/products/heavy-440gsm-hoodie-front.webp" />
+        <link rel="preload" as="image" href="/images/products/swpa-crest.webp" />
         <link rel="dns-prefetch" href="https://checkout.stripe.com" />
         
         <script defer src="/t.js" data-site="swpamerch.uk" />

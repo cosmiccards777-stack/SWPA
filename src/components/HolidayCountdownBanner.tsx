@@ -105,39 +105,17 @@ export default function HolidayCountdownBanner() {
 
   return (
     <>
-      <div className="bg-gradient-to-r from-[#2a090d] via-[#4c0d16] to-[#2a090d] border-b border-[#7f1d1d]/70 px-2.5 sm:px-3 py-1.5 sm:py-2 text-center">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-1 text-[10px] sm:text-[11px] font-sans">
-          <span className="inline-flex items-center gap-1 bg-[#c8102e] text-white font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-            <Clock className="w-3 h-3" />
-            {phase.badge}
+      <div className="bg-[#111216] border-b border-white/10 px-3 py-1.5 text-center">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[10px] sm:text-[11px] font-sans">
+          <span className="text-[#e5e7eb] font-medium tracking-wide">
+            Free UK delivery £60+ · Holiday dispatch resumes 4 Jan ({t.days}d {t.hours}h {t.mins}m)
           </span>
-
-          <span className="hidden sm:inline text-[#f3f4f6] font-semibold">
-            {phase.headline}
-          </span>
-          <span className="sm:hidden text-[#f3f4f6] font-semibold">
-            {phase.subnote ? `${phase.subnote}:` : 'Order soon:'}
-          </span>
-
-          <span
-            className="inline-flex items-center gap-1 font-mono font-black text-white bg-black/50 border border-white/15 px-2.5 py-0.5 rounded tracking-wider text-xs"
-            aria-label={`Countdown: ${t.days} days ${t.hours} hours ${t.mins} minutes ${t.secs} seconds`}
-          >
-            <span>{t.days}d</span>
-            <span className="text-[#f87171]">:</span>
-            <span>{t.hours}h</span>
-            <span className="text-[#f87171]">:</span>
-            <span>{t.mins}m</span>
-            <span className="text-[#f87171]">:</span>
-            <span>{t.secs}s</span>
-          </span>
-
           <button
             type="button"
             onClick={() => setShowSchedule(true)}
-            className="text-[10px] font-extrabold uppercase tracking-wider text-[#fcd34d] hover:text-white underline underline-offset-2 transition-colors"
+            className="text-[10px] font-semibold uppercase tracking-wider text-white/80 hover:text-white underline underline-offset-2 transition-colors"
           >
-            Holiday Dates
+            Dates
           </button>
         </div>
       </div>
