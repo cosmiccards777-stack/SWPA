@@ -47,6 +47,9 @@ const REDIRECT_MAP: Record<string, string> = {
   '/collections/frontpage': '/collections/all',
   '/collections': '/collections/all',
   '/products': '/collections/all',
+  '/mens': '/collections/mens',
+  '/womens': '/collections/womens',
+  '/hoodies': '/collections/hoodies',
 
   // Alternate Merchant Center feed path
   '/feeds/google-merchant.xml': '/google-merchant-feed.xml',
@@ -76,10 +79,12 @@ export function middleware(req: NextRequest) {
   const isWww = hostHeader === WWW_HOST;
 
   const normalizedPath = pathname.length > 1 ? pathname.toLowerCase().replace(/\/+$/, '') : '/';
+  const isApiPath = normalizedPath === '/api' || normalizedPath.startsWith('/api/');
   const redirectTarget = REDIRECT_MAP[normalizedPath];
 
-  // Collapse www -> apex AND any retired slug redirect into a single 301 hop.
-  if (isWww || redirectTarget) {
+  // Collapse www -> apex AND any retired slug redirect into a single 301 hop,
+  // while skipping /api/ paths so payment & fulfilment webhooks are never redirected.
+  if ((isWww && !isApiPath) || redirectTarget) {
     const base = isWww ? CANONICAL_ORIGIN : req.nextUrl.origin;
     const destination = new URL(`${redirectTarget || pathname}${search}`, base);
     const res = NextResponse.redirect(destination, 301);
