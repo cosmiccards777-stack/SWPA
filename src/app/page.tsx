@@ -115,11 +115,11 @@ export default function HomePage() {
           <img
             src="/images/products/swpa-crest.webp"
             alt="SWPA Crest"
-            width={80}
-            height={80}
+            width={100}
+            height={100}
             loading="eager"
             fetchPriority="high"
-            className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-lg object-cover bg-black border border-white/15"
+            className="w-20 h-20 sm:w-[100px] sm:h-[100px] mx-auto rounded-lg object-cover bg-black border border-white/15"
           />
 
           <h1 className="text-4xl sm:text-6xl font-normal text-white uppercase tracking-[0.06em] font-bebas leading-[1.02] max-w-3xl mx-auto">
