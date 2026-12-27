@@ -134,7 +134,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
     "vendor": "Independent",
     "product_type": "Accessories",
     "startingPrice": "12.99",
-    "featuredImage": "/images/products/defund-bbc-mug.webp?v=2",
+    "featuredImage": "/images/products/defund-bbc-mug.webp?v=5",
     "colors": [],
     "variantCount": 1,
     "defaultVariant": {
@@ -143,7 +143,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
       "sku": "MUG-CER-WHI",
       "size": "11oz",
       "color": null,
-      "image": "/images/products/defund-bbc-mug.webp?v=2"
+      "image": "/images/products/defund-bbc-mug.webp?v=5"
     },
     "badge": "New Drop",
     "freeUkDelivery": false,
@@ -744,7 +744,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "startingPrice": "9.99",
-    "featuredImage": "/images/products/mug-classic-crest.webp",
+    "featuredImage": "/images/products/mug-classic-crest.webp?v=5",
     "colors": [],
     "variantCount": 1,
     "defaultVariant": {
@@ -753,7 +753,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
       "sku": "MUG-CER-WHI",
       "size": "11oz",
       "color": null,
-      "image": "/images/products/mug-classic-crest.webp"
+      "image": "/images/products/mug-classic-crest.webp?v=5"
     },
     "freeUkDelivery": false,
     "isKids": false
@@ -765,7 +765,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "startingPrice": "9.99",
-    "featuredImage": "/images/products/mug-womens-lioness.webp",
+    "featuredImage": "/images/products/mug-womens-lioness.webp?v=5",
     "colors": [],
     "variantCount": 1,
     "defaultVariant": {
@@ -774,7 +774,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
       "sku": "MUG-CER-WHI",
       "size": "11oz",
       "color": null,
-      "image": "/images/products/mug-womens-lioness.webp"
+      "image": "/images/products/mug-womens-lioness.webp?v=5"
     },
     "freeUkDelivery": false,
     "isKids": false
@@ -786,7 +786,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
     "vendor": "SWPA Merch",
     "product_type": "Accessories",
     "startingPrice": "9.99",
-    "featuredImage": "/images/products/mug-one-nation.webp",
+    "featuredImage": "/images/products/mug-one-nation.webp?v=5",
     "colors": [],
     "variantCount": 1,
     "defaultVariant": {
@@ -795,7 +795,7 @@ export const PRODUCT_SUMMARIES: ProductSummary[] = [
       "sku": "MUG-CER-WHI",
       "size": "11oz",
       "color": null,
-      "image": "/images/products/mug-one-nation.webp"
+      "image": "/images/products/mug-one-nation.webp?v=5"
     },
     "freeUkDelivery": false,
     "isKids": false

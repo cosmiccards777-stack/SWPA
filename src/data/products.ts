@@ -523,13 +523,13 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Defund The BBC 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/defund-bbc-mug.webp?v=2"
+        "src": "/images/products/defund-bbc-mug.webp?v=5"
       }
     ],
     "variants": [
-      { "id": 610004301, "product_id": 15980001000043, "title": "11oz", "option1": "11oz", "option2": null, "option3": null, "sku": "MUG-CER-WHI", "price": "12.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004301, "product_id": 15980001000043, "position": 1, "alt": "Defund The BBC 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/defund-bbc-mug.webp?v=2" } }
+      { "id": 610004301, "product_id": 15980001000043, "title": "11oz", "option1": "11oz", "option2": null, "option3": null, "sku": "MUG-CER-WHI", "price": "12.99", "requires_shipping": true, "taxable": true, "available": true, "featured_image": { "id": 8720004301, "product_id": 15980001000043, "position": 1, "alt": "Defund The BBC 11oz Ceramic Mug", "width": 1200, "height": 1200, "src": "/images/products/defund-bbc-mug.webp?v=5" } }
     ],
-    "featuredImage": "/images/products/defund-bbc-mug.webp?v=2",
+    "featuredImage": "/images/products/defund-bbc-mug.webp?v=5",
     "startingPrice": "12.99"
   },
   {
@@ -1166,7 +1166,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Back English Farmers 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/back-english-farmers-mug.webp"
+        "src": "/images/products/back-english-farmers-mug.webp?v=5"
       }
     ],
     "variants": [
@@ -1189,11 +1189,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Back English Farmers 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/back-english-farmers-mug.webp"
+          "src": "/images/products/back-english-farmers-mug.webp?v=5"
         }
       }
     ],
-    "featuredImage": "/images/products/back-english-farmers-mug.webp",
+    "featuredImage": "/images/products/back-english-farmers-mug.webp?v=5",
     "startingPrice": "12.99"
   },
   {
@@ -2082,7 +2082,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "Free Speech Is Not A Crime 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/free-speech-mug.webp"
+        "src": "/images/products/free-speech-mug.webp?v=5"
       }
     ],
     "variants": [
@@ -2105,11 +2105,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "Free Speech Is Not A Crime 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/free-speech-mug.webp"
+          "src": "/images/products/free-speech-mug.webp?v=5"
         }
       }
     ],
-    "featuredImage": "/images/products/free-speech-mug.webp",
+    "featuredImage": "/images/products/free-speech-mug.webp?v=5",
     "startingPrice": "12.99"
   },
   {
@@ -8894,7 +8894,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Classic Crest 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-classic-crest.webp"
+        "src": "/images/products/mug-classic-crest.webp?v=5"
       }
     ],
     "variants": [
@@ -8915,11 +8915,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Classic Crest 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-classic-crest.webp"
+          "src": "/images/products/mug-classic-crest.webp?v=5"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-classic-crest.webp",
+    "featuredImage": "/images/products/mug-classic-crest.webp?v=5",
     "startingPrice": "9.99"
   },
   {
@@ -8953,7 +8953,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-womens-lioness.webp"
+        "src": "/images/products/mug-womens-lioness.webp?v=5"
       }
     ],
     "variants": [
@@ -8974,11 +8974,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA Women's Lioness 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-womens-lioness.webp"
+          "src": "/images/products/mug-womens-lioness.webp?v=5"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-womens-lioness.webp",
+    "featuredImage": "/images/products/mug-womens-lioness.webp?v=5",
     "startingPrice": "9.99"
   },
   {
@@ -9010,7 +9010,7 @@ const ALL_PRODUCTS: Product[] = [
         "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
         "width": 1200,
         "height": 1200,
-        "src": "/images/products/mug-one-nation.webp"
+        "src": "/images/products/mug-one-nation.webp?v=5"
       }
     ],
     "variants": [
@@ -9031,11 +9031,11 @@ const ALL_PRODUCTS: Product[] = [
           "alt": "SWPA One Faith One Nation 11oz Ceramic Mug",
           "width": 1200,
           "height": 1200,
-          "src": "/images/products/mug-one-nation.webp"
+          "src": "/images/products/mug-one-nation.webp?v=5"
         }
       }
     ],
-    "featuredImage": "/images/products/mug-one-nation.webp",
+    "featuredImage": "/images/products/mug-one-nation.webp?v=5",
     "startingPrice": "9.99"
   },
   {

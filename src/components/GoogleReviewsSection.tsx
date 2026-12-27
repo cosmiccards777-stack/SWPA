@@ -55,7 +55,7 @@ export default function GoogleReviewsSection() {
   }, []);
 
   return (
-    <section id="google-reviews" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24 space-y-5">
+    <section id="google-reviews" className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24 space-y-5">
       <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-3.5">
         <div className="flex items-center gap-3">
           <h2 className="text-2xl sm:text-3xl font-normal text-white uppercase font-bebas tracking-wider leading-none">

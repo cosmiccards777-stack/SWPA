@@ -40,7 +40,7 @@ export default function VipSignup() {
   };
 
   return (
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+    <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-14">
       <div className="border-t border-white/10 pt-10 pb-2 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
           <h3 className="text-2xl sm:text-3xl font-normal text-white uppercase font-bebas tracking-wider leading-none">

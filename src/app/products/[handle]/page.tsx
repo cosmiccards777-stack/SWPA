@@ -122,7 +122,7 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Breadcrumb */}
       <nav className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-[#c5c9cf] mb-5 sm:mb-8 uppercase font-sans">
         <Link href="/" className="hover:text-white transition-colors shrink-0">
@@ -139,11 +139,11 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10">
         {/* Left: Image Gallery */}
         <div className="lg:col-span-7 space-y-3 sm:space-y-4 min-w-0">
-          <div className="aspect-square w-full rounded-xl bg-[#0a0b0d] border-2 border-[#33373e] p-4 sm:p-10 flex items-center justify-center relative overflow-hidden">
+          <div className="aspect-square w-full rounded-xl bg-[#f1f2f4] border border-white/15 p-4 sm:p-8 flex items-center justify-center relative overflow-hidden">
             <img
               src={selectedImage}
               alt={product.title}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-contain mix-blend-multiply"
             />
           </div>
 
@@ -154,16 +154,16 @@ export default function ProductDetailPage({ params }: ProductPageProps) {
                 <button
                   key={img.id}
                   onClick={() => setSelectedImage(img.src)}
-                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#0a0b0d] border-2 overflow-hidden p-1 flex-shrink-0 transition-all ${
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-lg bg-[#f1f2f4] border-2 overflow-hidden p-1.5 flex-shrink-0 transition-all ${
                     selectedImage === img.src
                       ? 'border-white ring-2 ring-white'
-                      : 'border-[#33373e] hover:border-gray-400'
+                      : 'border-white/20 hover:border-white/60'
                   }`}
                 >
                   <img
                     src={img.src}
                     alt={img.alt || product.title}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain mix-blend-multiply"
                   />
                 </button>
               ))}

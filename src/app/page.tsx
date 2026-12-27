@@ -143,8 +143,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Gallery (6 curated studio cards) */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      {/* Featured Gallery (4 curated studio cards) */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-end justify-between border-b border-white/10 pb-3.5">
           <h2 className="text-2xl sm:text-3xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
             Featured
@@ -158,7 +158,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
           {featured.map((product, idx) => (
             <ProductCard key={product.id} product={product} priority={idx < 2} />
           ))}
@@ -166,30 +166,30 @@ export default function HomePage() {
       </section>
 
       {/* Clean Editorial Collections */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-7">
           {EDITORIAL_SPLIT.map((item) => {
             const img = byHandle(item.handle)?.featuredImage;
             return (
               <Link
                 key={item.slug}
                 href={`/collections/${item.slug}`}
-                className="group rounded-lg overflow-hidden border border-white/10 hover:border-white/30 bg-[#0d0e11] transition-colors flex flex-col"
+                className="group rounded-lg overflow-hidden border border-white/15 hover:border-white/40 bg-[#121419] transition-colors flex flex-col"
               >
-                <div className="aspect-[5/4] w-full bg-white p-6 flex items-center justify-center overflow-hidden">
+                <div className="aspect-[5/4] w-full bg-[#f1f2f4] p-4 sm:p-5 flex items-center justify-center overflow-hidden">
                   {img && (
                     <img
                       src={img}
                       alt={item.alt}
-                      width={420}
-                      height={340}
+                      width={520}
+                      height={416}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                      className="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   )}
                 </div>
-                <div className="px-5 py-4 flex items-center justify-between">
+                <div className="px-5 py-4 border-t border-white/10 flex items-center justify-between">
                   <span className="text-2xl sm:text-3xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
                     {item.label}
                   </span>
@@ -200,12 +200,12 @@ export default function HomePage() {
           })}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
           {CATEGORIES.map((c) => (
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className="group rounded-lg border border-white/10 hover:border-white/35 bg-[#0d0e11] px-4 py-4 flex items-center justify-between transition-colors"
+              className="group rounded-lg border border-white/15 hover:border-white/40 bg-[#121419] px-4 py-4 flex items-center justify-between transition-colors"
             >
               <span className="text-lg sm:text-xl font-normal text-white uppercase font-bebas tracking-wider leading-none">
                 {c.label}

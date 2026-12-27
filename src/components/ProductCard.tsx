@@ -64,20 +64,20 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
   return (
     <Link
       href={`/products/${item.handle}`}
-      className="group flex flex-col rounded-lg bg-[#0d0e11] border border-white/10 hover:border-white/30 transition-colors overflow-hidden"
+      className="group flex flex-col rounded-lg bg-[#121419] border border-white/15 hover:border-white/40 transition-colors overflow-hidden"
       onMouseEnter={() => {
         if (item.hoverImage) setShowBack(true);
       }}
       onMouseLeave={() => setShowBack(false)}
     >
-      {/* Seamless studio white image canvas — eliminates harsh white-box-in-black-box framing */}
-      <div className="aspect-[4/5] w-full bg-white p-3 sm:p-5 flex items-center justify-center relative overflow-hidden">
+      {/* Unified soft-stone studio stage with multiply blend so every white backdrop melts seamlessly */}
+      <div className="aspect-[4/5] w-full bg-[#f1f2f4] p-2 sm:p-3 flex items-center justify-center relative overflow-hidden">
         <img
           src={activeSrc}
           alt={item.title}
-          width={400}
-          height={500}
-          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+          width={500}
+          height={625}
+          className="w-full h-full object-contain mix-blend-multiply group-hover:scale-[1.03] transition-transform duration-300"
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
@@ -92,36 +92,37 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
               setShowBack((prev) => !prev);
             }}
             aria-label={showBack ? `Show front of ${item.title}` : `Show back of ${item.title}`}
-            className="absolute bottom-2.5 right-2.5 z-10 w-7 h-7 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+            className="absolute bottom-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
 
-      {/* Minimal editorial meta footer */}
-      <div className="px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col gap-1.5 min-w-0">
-        <div className="flex items-start justify-between gap-2">
-          <p className="text-xs sm:text-[13px] font-medium text-[#f3f4f6] group-hover:text-white line-clamp-1 leading-snug font-sans">
-            {item.title}
-          </p>
-          <span className="text-xs sm:text-[13px] font-semibold text-[#c5c9cf] font-sans shrink-0">
+      {/* Clear, high-contrast meta footer — 2-line readable title + dedicated price row */}
+      <div className="px-3.5 py-3.5 sm:px-4 sm:py-4 border-t border-white/10 flex-1 flex flex-col justify-between gap-2.5 min-w-0">
+        <p className="text-[13px] sm:text-[15px] font-semibold text-white leading-snug line-clamp-2 font-sans">
+          {item.title}
+        </p>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[15px] sm:text-[17px] font-bold text-white tracking-tight font-sans">
             £{item.startingPrice}
           </span>
-        </div>
 
-        {item.colors.length > 1 && (
-          <div className="flex items-center gap-1.5 pt-0.5" aria-label={`${item.colors.length} colours`}>
-            {item.colors.slice(0, 4).map((c) => (
-              <span
-                key={c.name}
-                title={c.name}
-                className="w-2.5 h-2.5 rounded-full border border-white/30"
-                style={{ backgroundColor: c.hex }}
-              />
-            ))}
-          </div>
-        )}
+          {item.colors.length > 1 && (
+            <div className="flex items-center gap-1.5" aria-label={`${item.colors.length} colours`}>
+              {item.colors.slice(0, 4).map((c) => (
+                <span
+                  key={c.name}
+                  title={c.name}
+                  className="w-3 h-3 rounded-full border border-white/35"
+                  style={{ backgroundColor: c.hex }}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </Link>
   );

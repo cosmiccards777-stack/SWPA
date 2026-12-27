@@ -86,33 +86,31 @@ export default function CollectionPage({ params }: Props) {
     <div className="pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(collectionLd) }} />
       {/* Collection header */}
-      <section className="relative overflow-hidden border-b border-[#1c1f24] bg-gradient-to-b from-[#050505] via-[#0b0d11] to-[#050505]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#113f88]/15 blur-[120px] pointer-events-none rounded-full" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <nav className="text-[11px] font-semibold uppercase tracking-wider text-[#8f959d] font-sans mb-4">
+      <section className="border-b border-white/10 bg-[#07080a]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <nav className="text-[11px] font-semibold uppercase tracking-wider text-[#8f959d] font-sans mb-3">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span className="mx-2">/</span>
             <span className="text-[#c5c9cf]">{collection.title}</span>
           </nav>
-          <div className="swpa-patriot-accent mb-5" style={{ width: '120px', height: '6px' }} />
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white uppercase tracking-wider font-bebas leading-tight max-w-4xl">
             {collection.h1 || collection.title}
           </h1>
-          <p className="mt-3 text-sm text-[#c5c9cf] max-w-2xl font-sans">{collection.description}</p>
+          <p className="mt-2.5 text-sm text-[#c5c9cf] max-w-2xl font-sans">{collection.description}</p>
         </div>
       </section>
 
       {/* Sibling collection links */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none font-sans text-[11px] font-bold uppercase tracking-wider">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none font-sans text-xs font-semibold uppercase tracking-wider">
           {COLLECTIONS.map((c) => (
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className={`whitespace-nowrap px-3 py-1.5 rounded-full border transition-colors ${
+              className={`whitespace-nowrap px-3.5 py-1.5 rounded-full border transition-colors ${
                 c.slug === collection.slug
-                  ? 'bg-[#c8102e] border-[#c8102e] text-white'
-                  : 'border-[#373c44] text-[#c5c9cf] hover:text-white hover:border-white'
+                  ? 'bg-white border-white text-black'
+                  : 'border-white/15 text-[#c5c9cf] hover:text-white hover:border-white/40'
               }`}
             >
               {c.navLabel}
@@ -121,7 +119,7 @@ export default function CollectionPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <CollectionView products={products} showTypeFilter={showTypeFilter} />
       </section>
     </div>
